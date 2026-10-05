@@ -1,0 +1,361 @@
+﻿using MiniDDSLibrary;
+using System.Drawing.Imaging;
+using WhiteProjectTools.Support;
+using WhiteProjectTools.WhiteImageTool.Support.Structures;
+
+namespace WhiteProjectTools.WhiteImageTool
+{
+    internal class DDSLoader
+    {
+        public static DDSData LoadDDSData(string imgFile)
+        {
+            var ddsData = new DDSData()
+            {
+                Path = imgFile,
+                Name = Path.GetFileNameWithoutExtension(imgFile)
+            };
+
+            using (var ddsReader = new BinaryReader(new FileStream(imgFile, FileMode.Open, FileAccess.Read, FileShare.Read)))
+            {
+                var ddsMagic = ddsReader.ReadBytesString(4, false);
+
+                if (ddsMagic != "DDS ")
+                {
+                    SharedMethods.ErrorInTask("Specified DDS file is invalid!");
+                }
+
+                _ = ddsReader.BaseStream.Position = 12;
+                ddsData.Height = ddsReader.ReadUInt32();
+                ddsData.Width = ddsReader.ReadUInt32();
+
+                _ = ddsReader.BaseStream.Position = 24;
+                ddsData.Depth = ddsReader.ReadUInt32();
+                ddsData.MipCount = ddsReader.ReadUInt32();
+
+                _ = ddsReader.BaseStream.Position = 84;
+                var formatVal = ddsReader.ReadBytesString(4, false);
+
+                switch (formatVal)
+                {
+                    case "DXT1":
+                        ddsData.Format = DDSFlags.Format.BC1;
+                        break;
+
+                    case "DXT3":
+                        ddsData.Format = DDSFlags.Format.BC2;
+                        break;
+
+                    case "DXT5":
+                        ddsData.Format = DDSFlags.Format.BC3;
+                        break;
+
+                    default:
+                        ddsData.Format = ddsData.MipCount == 1 ? DDSFlags.Format.R8G8B8A8 : DDSFlags.Format.R8G8B8A8_Mips;
+                        break;
+                }
+
+                _ = ddsReader.BaseStream.Position = 112;
+                var caps2 = ddsReader.ReadUInt32();
+
+                switch (caps2)
+                {
+                    case 0:
+                        ddsData.SurfaceType = DDSFlags.SurfaceType.Classic;
+                        break;
+
+                    case 65024:
+                        ddsData.SurfaceType = DDSFlags.SurfaceType.Cubemap;
+                        break;
+
+                    case 2097152:
+                        ddsData.SurfaceType = DDSFlags.SurfaceType.Volumemap;
+                        break;
+
+                    default:
+                        SharedMethods.ErrorInTask("Image Surface type is invalid!");
+                        break;
+                }
+
+                _ = ddsReader.BaseStream.Position = 128;
+                var readLength = ddsReader.BaseStream.Length - 128;
+                ddsData.CmpPixelsData = ddsReader.ReadBytes((int)readLength);
+
+                switch (ddsData.SurfaceType)
+                {
+                    case DDSFlags.SurfaceType.Classic:
+                        LoadCLassicTxtr(ddsData);
+                        break;
+
+                    case DDSFlags.SurfaceType.Cubemap:
+                        LoadCubemapTxtr(ddsData);
+                        break;
+
+                    case DDSFlags.SurfaceType.Volumemap:
+                        LoadVolumeMapTxtr(ddsData);
+                        break;
+                }
+            }
+
+            if (ddsData.DcmpPixelsPngDataList.Count == 0)
+            {
+                SharedMethods.ErrorInTask("Image data was not loaded properly. Please check if the image is in a valid and game supported DDS format!");
+            }
+
+            return ddsData;
+        }
+
+        private static void LoadCLassicTxtr(DDSData ddsData)
+        {
+            ddsData.DcmpPixelsPngDataList = new List<byte[]>();
+
+            var dcmpPixelsData = Array.Empty<byte>();
+
+            switch (ddsData.Format)
+            {
+                case DDSFlags.Format.BC1:
+                    dcmpPixelsData = BC1Decoder.DecompressPixels(ddsData.CmpPixelsData, ddsData.Height, ddsData.Width);
+                    break;
+
+                case DDSFlags.Format.BC2:
+                    dcmpPixelsData = BC2Decoder.DecompressPixels(ddsData.CmpPixelsData, ddsData.Height, ddsData.Width);
+                    break;
+
+                case DDSFlags.Format.BC3:
+                    dcmpPixelsData = BC3Decoder.DecompressPixels(ddsData.CmpPixelsData, ddsData.Height, ddsData.Width);
+                    break;
+
+                case DDSFlags.Format.R8G8B8A8:
+                case DDSFlags.Format.R8G8B8A8_Mips:
+                    dcmpPixelsData = ddsData.CmpPixelsData;
+                    break;
+            }
+
+            ddsData.DcmpPixelsPngDataList.Add(GetPNGData(dcmpPixelsData, ddsData));
+        }
+
+        private static void LoadCubemapTxtr(DDSData ddsData)
+        {
+            ddsData.DcmpPixelsPngDataList = new List<byte[]>();
+
+            var copyIndex = 0;
+
+            for (int i = 0; i < 6; i++)
+            {
+                var ddsDataProc = new DDSData()
+                {
+                    Width = ddsData.Width,
+                    Height = ddsData.Height,
+                    Format = ddsData.Format
+                };
+
+                for (int j = 0; j < ddsData.MipCount; j++)
+                {
+                    var currentMipSize = ComputeMipSize(ddsDataProc);
+
+                    if (j == 0)
+                    {
+                        var processArray = new byte[currentMipSize];
+                        Array.ConstrainedCopy(ddsData.CmpPixelsData, copyIndex, processArray, 0, currentMipSize);
+
+                        var dcmpPixelsData = Array.Empty<byte>();
+
+                        switch (ddsData.Format)
+                        {
+                            case DDSFlags.Format.BC1:
+                                dcmpPixelsData = BC1Decoder.DecompressPixels(processArray, ddsDataProc.Height, ddsDataProc.Width);
+                                break;
+
+                            case DDSFlags.Format.BC2:
+                                dcmpPixelsData = BC2Decoder.DecompressPixels(processArray, ddsDataProc.Height, ddsDataProc.Width);
+                                break;
+
+                            case DDSFlags.Format.BC3:
+                                dcmpPixelsData = BC3Decoder.DecompressPixels(processArray, ddsDataProc.Height, ddsDataProc.Width);
+                                break;
+
+                            case DDSFlags.Format.R8G8B8A8:
+                            case DDSFlags.Format.R8G8B8A8_Mips:
+                                dcmpPixelsData = processArray;
+                                break;
+                        }
+
+                        ddsData.DcmpPixelsPngDataList.Add(GetPNGData(dcmpPixelsData, ddsData));
+                    }
+
+                    copyIndex += currentMipSize;
+                    NextMipHeightWidth(ddsDataProc);
+                }
+            }
+        }
+
+        private static void LoadVolumeMapTxtr(DDSData ddsData)
+        {
+            ddsData.DcmpPixelsPngDataList = new List<byte[]>();
+
+            var copyIndex = 0;
+
+            for (int i = 0; i < ddsData.Depth; i++)
+            {
+                var ddsDataProc = new DDSData()
+                {
+                    Width = ddsData.Width,
+                    Height = ddsData.Height,
+                    Format = ddsData.Format
+                };
+
+                var currentMipSize = ComputeMipSize(ddsDataProc);
+                var processArray = new byte[currentMipSize];
+                Array.ConstrainedCopy(ddsData.CmpPixelsData, copyIndex, processArray, 0, currentMipSize);
+
+                var dcmpPixelsData = Array.Empty<byte>();
+
+                switch (ddsData.Format)
+                {
+                    case DDSFlags.Format.BC1:
+                        dcmpPixelsData = BC1Decoder.DecompressPixels(processArray, ddsDataProc.Height, ddsDataProc.Width);
+                        break;
+
+                    case DDSFlags.Format.BC2:
+                        dcmpPixelsData = BC2Decoder.DecompressPixels(processArray, ddsDataProc.Height, ddsDataProc.Width);
+                        break;
+
+                    case DDSFlags.Format.BC3:
+                        dcmpPixelsData = BC3Decoder.DecompressPixels(processArray, ddsDataProc.Height, ddsDataProc.Width);
+                        break;
+
+                    case DDSFlags.Format.R8G8B8A8:
+                    case DDSFlags.Format.R8G8B8A8_Mips:
+                        dcmpPixelsData = processArray;
+                        break;
+                }
+
+                ddsData.DcmpPixelsPngDataList.Add(GetPNGData(dcmpPixelsData, ddsData));
+
+                copyIndex += currentMipSize;
+            }
+        }
+
+        private static int ComputeMipSize(DDSData ddsDataProc)
+        {
+            int mipSize = 0;
+
+            switch (ddsDataProc.Format)
+            {
+                case DDSFlags.Format.R8G8B8A8:
+                case DDSFlags.Format.R8G8B8A8_Mips:
+                    mipSize = (int)ddsDataProc.Height * (int)ddsDataProc.Width * 4;
+                    break;
+
+                case DDSFlags.Format.BC1:
+                    ddsDataProc.Height += (4 - ddsDataProc.Height % 4) % 4;
+                    ddsDataProc.Width += (4 - ddsDataProc.Width % 4) % 4;
+                    mipSize = (int)ddsDataProc.Height * (int)ddsDataProc.Width * 4 / 8;
+                    break;
+
+                case DDSFlags.Format.BC2:
+                case DDSFlags.Format.BC3:
+                    ddsDataProc.Height += (4 - ddsDataProc.Height % 4) % 4;
+                    ddsDataProc.Width += (4 - ddsDataProc.Width % 4) % 4;
+                    mipSize = (int)ddsDataProc.Height * (int)ddsDataProc.Width * 4 / 4;
+                    break;
+            }
+
+            return mipSize;
+        }
+
+        private static void NextMipHeightWidth(DDSData ddsDataProc)
+        {
+            switch (ddsDataProc.Format)
+            {
+                case DDSFlags.Format.R8G8B8A8:
+                case DDSFlags.Format.R8G8B8A8_Mips:
+                    if (ddsDataProc.Height != 1)
+                    {
+                        ddsDataProc.Height /= 2;
+                    }
+
+                    if (ddsDataProc.Width != 1)
+                    {
+                        ddsDataProc.Width /= 2;
+                    }
+                    break;
+
+                case DDSFlags.Format.BC1:
+                case DDSFlags.Format.BC2:
+                case DDSFlags.Format.BC3:
+                    ddsDataProc.Height /= 2;
+
+                    if (ddsDataProc.Height < 4)
+                    {
+                        ddsDataProc.Height = 4;
+                    }
+
+                    ddsDataProc.Width /= 2;
+
+                    if (ddsDataProc.Width < 4)
+                    {
+                        ddsDataProc.Width = 4;
+                    }
+                    break;
+            }
+        }
+
+        private static byte[] GetPNGData(byte[] dcmpPixelsData, DDSData ddsData)
+        {
+            var pngData = Array.Empty<byte>();
+
+            using (var pixelsData = new MemoryStream(dcmpPixelsData))
+            {
+                using (var pixelReader = new BinaryReader(pixelsData))
+                {
+                    int currentPixel;
+                    byte red = 0;
+                    byte green = 0;
+                    byte blue = 0;
+                    byte alpha = 0;
+                    Color pixelColor;
+
+                    using (var finalImg = new Bitmap((int)ddsData.Width, (int)ddsData.Height))
+                    {
+                        using (var pngStream = new MemoryStream())
+                        {
+                            for (int y = 0; y < ddsData.Height; y++)
+                            {
+                                for (int x = 0; x < ddsData.Width; x++)
+                                {
+                                    currentPixel = (y * (int)ddsData.Width) + x;
+                                    pixelReader.BaseStream.Position = currentPixel * 4;
+
+                                    if (ddsData.Format == DDSFlags.Format.R8G8B8A8 || ddsData.Format == DDSFlags.Format.R8G8B8A8_Mips)
+                                    {
+                                        blue = pixelReader.ReadByte();
+                                        green = pixelReader.ReadByte();
+                                        red = pixelReader.ReadByte();
+                                        alpha = pixelReader.ReadByte();
+                                    }
+                                    else
+                                    {
+                                        red = pixelReader.ReadByte();
+                                        green = pixelReader.ReadByte();
+                                        blue = pixelReader.ReadByte();
+                                        alpha = pixelReader.ReadByte();
+                                    }
+
+                                    pixelColor = Color.FromArgb(alpha, red, green, blue);
+                                    finalImg.SetPixel(x, y, pixelColor);
+                                }
+                            }
+
+                            finalImg.Save(pngStream, ImageFormat.Png);
+
+                            _ = pngStream.Position = 0;
+                            pngData = pngStream.ToArray();
+                        }
+                    }
+                }
+            }
+
+            return pngData;
+        }
+    }
+}

@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="../../MiniDDSLibraryStuff/MiniDDSLibrary/MiniDDSLibrary.csproj" />
+  <Project Path="../dll libraries/IMGBlibrary_Core/IMGBlibrary_Core.csproj" />
+  <Project Path="../dll libraries/WhiteBinTools_Core_dll/WhiteBinTools_Core_dll.csproj" />
   <Project Path="WhiteProjectTools.csproj" />
 </Solution>

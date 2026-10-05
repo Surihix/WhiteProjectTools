@@ -1,0 +1,176 @@
+﻿using WhiteProjectTools.Support;
+using static WhiteProjectTools.WhiteFilelistManager.Support.Structures.ManagerFlags;
+
+namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
+{
+    internal class PathGenMethods
+    {
+        public static readonly List<char> LettersList = new()
+        {
+            'a','b','c','d','e','f','g','h','i','j','k','l','m',
+            'n','o','p','q','r','s','t','u','v','w','x','y','z'
+        };
+
+        public static int DeriveNumFromString(string numberedString)
+        {
+            var foundNumsList = new List<int>();
+
+            for (int i = 0; i < numberedString.Length; i++)
+            {
+                if (numberedString[i] == '.')
+                {
+                    break;
+                }
+
+                if (numberedString[i] == ' ')
+                {
+                    SharedMethods.ErrorInTask("Number contains spaces");
+                    break;
+                }
+
+                if (char.IsDigit(numberedString[i]))
+                {
+                    foundNumsList.Add(int.Parse(Convert.ToString(numberedString[i])));
+                }
+            }
+
+            var foundNumStr = "";
+            foreach (var n in foundNumsList)
+            {
+                foundNumStr += n;
+            }
+
+            var hasParsed = int.TryParse(foundNumStr, out int foundNum);
+
+            if (hasParsed)
+            {
+                return foundNum;
+            }
+            else
+            {
+                return -1;
+            }
+        }
+
+        public static bool CheckDerivedNumber(int derivedNum, int limit)
+        {
+            if (derivedNum == -1)
+            {
+                return false;
+            }
+
+            if (derivedNum <= limit)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        private static void LoadMappingDataToDict(StreamReader zoneMappingReader, Dictionary<string, int> zoneMappingDict)
+        {
+            while (true)
+            {
+                var readline = zoneMappingReader.ReadLine();
+
+                if (string.IsNullOrEmpty(readline) || readline == "\r\n" || readline == "\n")
+                {
+                    break;
+                }
+
+                var readLineData = readline.Split('|');
+                zoneMappingDict.Add(readLineData[0].Trim(), int.Parse(readLineData[1].Trim()));
+            }
+        }
+
+        private static readonly string[] _ExcludedFiles = new string[]
+        {
+            "#id-based_paths.txt", "desktop.ini", "AlbumArtSmall.jpg", "Folder.jpg"
+        };
+
+        public static string[] AdjustPathsForBatchMode(string dirToGeneratePaths)
+        {
+            var filesInDir = Directory.GetFiles(dirToGeneratePaths, "*.*", SearchOption.AllDirectories);
+
+            if (filesInDir.Length == 0)
+            {
+                SharedMethods.ErrorInTask("Specified directory is empty!");
+            }
+
+            var adjustPathStringLength = dirToGeneratePaths.Length + 1;
+            var adjustedPaths = new List<string>();
+
+            for (int i = 0; i < filesInDir.Length; i++)
+            {
+                var currentFilePath = filesInDir[i];
+
+                if (_ExcludedFiles.Contains(currentFilePath))
+                {
+                    continue;
+                }
+
+                currentFilePath = currentFilePath.Remove(0, adjustPathStringLength);
+                adjustedPaths.Add(currentFilePath);
+            }
+
+            return adjustedPaths.ToArray();
+        }
+
+        public static Dictionary<string, int> DeserializeZoneIDMapping(GameID gameID, string virtualPath)
+        {
+            var zoneMappingDict = new Dictionary<string, int>();
+
+            if (!File.Exists("ZoneIDMapping.txt"))
+            {
+                SharedMethods.ErrorInTask($"The path requires 'ZoneIDMapping.txt' file, which is missing next to the program!\nSpecified Path:\n{virtualPath}");
+            }
+
+            using (var zoneMappingReader = new StreamReader("ZoneIDMapping.txt"))
+            {
+                while (true)
+                {
+                    var readline = zoneMappingReader.ReadLine();
+
+                    if (readline == "[XIII-1]")
+                    {
+                        if (gameID == GameID.xiii)
+                        {
+                            LoadMappingDataToDict(zoneMappingReader, zoneMappingDict);
+                            break;
+                        }
+                    }
+                    else if (readline == "[XIII-2]")
+                    {
+                        if (gameID == GameID.xiii2)
+                        {
+                            LoadMappingDataToDict(zoneMappingReader, zoneMappingDict);
+                            break;
+                        }
+                    }
+                    else if (readline == "[XIII-LR]")
+                    {
+                        if (gameID == GameID.xiiilr)
+                        {
+                            LoadMappingDataToDict(zoneMappingReader, zoneMappingDict);
+                            break;
+                        }
+                    }
+
+                    if (zoneMappingReader.EndOfStream)
+                    {
+                        break;
+                    }
+                }
+            }
+
+            if (zoneMappingDict.Count == 0)
+            {
+                SharedMethods.ErrorInTask($"Failed to load ZoneIDMapping data!\nSpecified Path:\n{virtualPath}");
+            }
+
+            return zoneMappingDict;
+        }
+    }
+}

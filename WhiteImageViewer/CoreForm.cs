@@ -1,0 +1,668 @@
+using WhiteProjectTools.Support;
+using WhiteProjectTools.Support.Structures;
+using WhiteProjectTools.WhiteImageViewer.Support.Structures;
+
+namespace WhiteProjectTools.WhiteImageViewer
+{
+    public partial class CoreForm : Form
+    {
+        private static readonly List<DDSData> LoadedDDSDataList = new();
+        private static DDSData CurrentLoadedDDSData = new();
+
+        private static int SelectedImgIndex = 0;
+
+        private static int SelectedFaceIndex = 0;
+        private static int MaxImgFaceIndex = 0;
+
+        private static readonly int _msgLength = 105;
+        public void LogStatus(string msg)
+        {
+            int msgSize;
+            if ((msgSize = msg.Length) < _msgLength)
+            {
+                var padAmount = _msgLength - msgSize;
+                var paddedString = new string(' ', padAmount);
+                msg += paddedString;
+            }
+
+            StatusStripLabel.Text = msg;
+        }
+
+        public CoreForm()
+        {
+            InitializeComponent();
+            ImgGroupTxtBox.BackColor = SystemColors.Window;
+            ImgNameTxtBox.BackColor = SystemColors.Window;
+            LogStatus("Viewer Launched!");
+        }
+
+        private void EnableDisableGUI(bool enabledState)
+        {
+            if (CurrentLoadedDDSData.DcmpPixelsPngDataList != null && CurrentLoadedDDSData.DcmpPixelsPngDataList.Count > 1)
+            {
+                PrevFaceBtn.Enabled = enabledState;
+                NextFaceBtn.Enabled = enabledState;
+            }
+
+            FileToolStripMenuItem.Enabled = enabledState;
+        }
+
+        private void StartProgressbar()
+        {
+            ImgViewerProgressBar.Style = ProgressBarStyle.Marquee;
+        }
+
+        private void StopProgressbar()
+        {
+            ImgViewerProgressBar.Style = ProgressBarStyle.Blocks;
+        }
+
+        private void LoadImageToBox()
+        {
+            using (var pngStream = new MemoryStream(CurrentLoadedDDSData.DcmpPixelsPngDataList[SelectedFaceIndex]))
+            {
+                if (CurrentLoadedDDSData.Width > ImgBox.Width || CurrentLoadedDDSData.Height > ImgBox.Height)
+                {
+                    ImgBox.SizeMode = PictureBoxSizeMode.Zoom;
+                }
+                else
+                {
+                    ImgBox.SizeMode = PictureBoxSizeMode.CenterImage;
+                }
+
+                ImgBox.Image = Image.FromStream(pngStream);
+                ImgBox.ContextMenuStrip = ImgBoxMenuStrip;
+            }
+        }
+
+        private void UpdateInfoDataOnLoad()
+        {
+            ImgNameTxtBox.Text = $"{CurrentLoadedDDSData.Name}.dds";
+            DimensionStatusLabel.Text = $"W x H : {CurrentLoadedDDSData.Width.ToString()} x {CurrentLoadedDDSData.Height.ToString()}";
+            MipsStatusLabel.Text = $"Mips : {CurrentLoadedDDSData.MipCount.ToString()}";
+
+            switch (CurrentLoadedDDSData.Format)
+            {
+                case DDSFlags.Format.BC1:
+                    FormatStatusLabel.Text = "Format : DXT1";
+                    break;
+
+                case DDSFlags.Format.BC2:
+                    FormatStatusLabel.Text = "Format : DXT3";
+                    break;
+
+                case DDSFlags.Format.BC3:
+                    FormatStatusLabel.Text = "Format : DXT5";
+                    break;
+
+                case DDSFlags.Format.R8G8B8A8:
+                case DDSFlags.Format.R8G8B8A8_Mips:
+                    FormatStatusLabel.Text = "Format : R8G8B8A8";
+                    break;
+            }
+
+            switch (CurrentLoadedDDSData.SurfaceType)
+            {
+                case DDSFlags.SurfaceType.Classic:
+                    TypeStatusLabel.Text = "Type : Classic";
+                    break;
+
+                case DDSFlags.SurfaceType.Cubemap:
+                    TypeStatusLabel.Text = "Type : Cubemap";
+                    break;
+
+                case DDSFlags.SurfaceType.Volumemap:
+                    TypeStatusLabel.Text = "Type : Volumemap";
+                    break;
+            }
+        }
+
+        private void LoadUngroupedImage(string headerBlockFile, string platformCode)
+        {
+            ClearViewer();
+            LogStatus("Loading image file....");
+
+            EnableDisableGUI(false);
+            StartProgressbar();
+
+            Task.Run(() =>
+            {
+                var taskErrorException = new TaskErrorException();
+                var hasLoaded = false;
+
+                try
+                {
+                    var ddsData = ImgLoader.LoadImageFile(File.ReadAllBytes(headerBlockFile), Path.GetFileName(headerBlockFile), IMGBSelectOFD.FileName, platformCode);
+                    hasLoaded = true;
+
+                    BeginInvoke(new Action(() =>
+                    {
+                        LoadedDDSDataList.Add(ddsData);
+                        ImgListBox.Items.Add($"{ddsData.Name}.dds");
+
+                        ImgGroupTxtBox.Text = "Ungrouped";
+
+                        CurrentLoadedDDSData = LoadedDDSDataList[0];
+                        ImgListBox.SelectedIndex = SelectedImgIndex;
+                    }));
+                }
+                catch (Exception errorOrEx)
+                {
+                    taskErrorException = SharedMethods.GetTaskErrorException(errorOrEx);
+                    hasLoaded = false;
+                }
+                finally
+                {
+                    if (hasLoaded)
+                    {
+                        BeginInvoke(() =>
+                        {
+                            LogStatus("Finished loading image file!");
+                            EnableDisableGUI(true);
+                            StopProgressbar();
+                        });
+                    }
+                    else
+                    {
+                        BeginInvoke(() =>
+                        {
+                            MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            LogStatus("Failed to load image file!");
+                            EnableDisableGUI(true);
+                            StopProgressbar();
+                        });
+                    }
+                }
+            });
+        }
+
+        private void LoadGroupedImage(List<DDSData> ddsDataList, string groupedFileName)
+        {
+            foreach (var ddsData in ddsDataList)
+            {
+                LoadedDDSDataList.Add(ddsData);
+                ImgListBox.Items.Add($"{ddsData.Name}.dds");
+            }
+
+            ImgGroupTxtBox.Text = $"{Path.GetFileName(groupedFileName)}";
+
+            CurrentLoadedDDSData = LoadedDDSDataList[0];
+            ImgListBox.SelectedIndex = SelectedImgIndex;
+        }
+
+        private static readonly OpenFileDialog IMGBSelectOFD = new()
+        {
+            Title = "Select IMGB file",
+            Filter = "IMGB files (*.imgb)|*.imgb",
+            AutoUpgradeEnabled = true
+        };
+
+        private static string SetPlatformCode()
+        {
+            var compatForm = new CompatForm();
+            compatForm.ShowDialog();
+
+            return compatForm.PlatformCode;
+        }
+
+        #region Open TXB/TXBH_IMGB
+        private void OpenTXBIMGBOption_Click(object sender, EventArgs e)
+        {
+            var hasSelectedBoth = false;
+
+            var txbSelectOFD = new OpenFileDialog()
+            {
+                Title = "Select TXB file",
+                Filter = "TXB files (*.txb;*.txbh)|*.txb;*.txbh",
+                AutoUpgradeEnabled = true
+            };
+
+            if (txbSelectOFD.ShowDialog() == DialogResult.OK)
+            {
+                if (IMGBSelectOFD.ShowDialog() == DialogResult.OK)
+                {
+                    hasSelectedBoth = true;
+                }
+            }
+
+            if (hasSelectedBoth)
+            {
+                var platformCode = SetPlatformCode();
+                LoadUngroupedImage(txbSelectOFD.FileName, platformCode);
+            }
+        }
+        #endregion
+
+        #region Open VTEX_IMGB
+        private void OpenVTEXIMGBOption_Click(object sender, EventArgs e)
+        {
+            var hasSelectedBoth = false;
+
+            var vtexSelectOFD = new OpenFileDialog()
+            {
+                Title = "Select VTEX file",
+                Filter = "VTEX files (*.vtex)|*.vtex",
+                AutoUpgradeEnabled = true
+            };
+
+            if (vtexSelectOFD.ShowDialog() == DialogResult.OK)
+            {
+                if (IMGBSelectOFD.ShowDialog() == DialogResult.OK)
+                {
+                    hasSelectedBoth = true;
+                }
+            }
+
+            if (hasSelectedBoth)
+            {
+                var platformCode = SetPlatformCode();
+                LoadUngroupedImage(vtexSelectOFD.FileName, platformCode);
+            }
+        }
+        #endregion
+
+        #region Open TRB_IMGB
+        private void OpenTRBIMGBoption_Click(object sender, EventArgs e)
+        {
+            var hasSelectedBoth = false;
+
+            var trbSelectOFD = new OpenFileDialog()
+            {
+                Title = "Select TRB file",
+                Filter = "TRB files (*.trb)|*.trb",
+                AutoUpgradeEnabled = true
+            };
+
+            if (trbSelectOFD.ShowDialog() == DialogResult.OK)
+            {
+                if (IMGBSelectOFD.ShowDialog() == DialogResult.OK)
+                {
+                    hasSelectedBoth = true;
+                }
+            }
+
+            if (hasSelectedBoth)
+            {
+                var platformCode = SetPlatformCode();
+
+                ClearViewer();
+                LogStatus("Loading image file(s) from TRB_IMGB....");
+
+                EnableDisableGUI(false);
+                StartProgressbar();
+
+                Task.Run(() =>
+                {
+                    var taskErrorException = new TaskErrorException();
+                    var hasLoaded = false;
+
+                    try
+                    {
+                        var imgHeaderBlocks = TRBHelpers.GetImgHeaderBlocks(trbSelectOFD.FileName);
+                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName, platformCode);
+                        hasLoaded = true;
+
+                        BeginInvoke(new Action(() =>
+                        {
+                            LoadGroupedImage(ddsDataList, trbSelectOFD.FileName);
+                        }));
+                    }
+                    catch (Exception errorOrEx)
+                    {
+                        taskErrorException = SharedMethods.GetTaskErrorException(errorOrEx);
+                        hasLoaded = false;
+                    }
+                    finally
+                    {
+                        if (hasLoaded)
+                        {
+                            BeginInvoke(() =>
+                            {
+                                LogStatus("Finished loading image file(s) from TRB_IMGB!");
+                                EnableDisableGUI(true);
+                                StopProgressbar();
+                            });
+                        }
+                        else
+                        {
+                            BeginInvoke(() =>
+                            {
+                                MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                LogStatus("Failed to load image file(s) from TRB_IMGB!");
+                                EnableDisableGUI(true);
+                                StopProgressbar();
+                            });
+                        }
+                    }
+                });
+            }
+        }
+        #endregion
+
+        #region Open XGR_IMGB
+        private void OpenXGRIMGBOption_Click(object sender, EventArgs e)
+        {
+            var hasSelectedBoth = false;
+
+            var xgrSelectOFD = new OpenFileDialog()
+            {
+                Title = "Select XGR file",
+                Filter = "XGR files (*.xgr)|*.xgr",
+                AutoUpgradeEnabled = true
+            };
+
+            if (xgrSelectOFD.ShowDialog() == DialogResult.OK)
+            {
+                if (IMGBSelectOFD.ShowDialog() == DialogResult.OK)
+                {
+                    hasSelectedBoth = true;
+                }
+            }
+
+            if (hasSelectedBoth)
+            {
+                var platformCode = SetPlatformCode();
+
+                ClearViewer();
+                LogStatus("Loading image file(s) from XGR_IMGB....");
+
+                EnableDisableGUI(false);
+                StartProgressbar();
+
+                Task.Run(() =>
+                {
+                    var taskErrorException = new TaskErrorException();
+                    var hasLoaded = false;
+
+                    try
+                    {
+                        var imgHeaderBlocks = WPDHelpers.GetImgHeaderBlocks(xgrSelectOFD.FileName);
+                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName, platformCode);
+                        hasLoaded = true;
+
+                        BeginInvoke(new Action(() =>
+                        {
+                            LoadGroupedImage(ddsDataList, xgrSelectOFD.FileName);
+                        }));
+                    }
+                    catch (Exception errorOrEx)
+                    {
+                        taskErrorException = SharedMethods.GetTaskErrorException(errorOrEx);
+                        hasLoaded = false;
+                    }
+                    finally
+                    {
+                        if (hasLoaded)
+                        {
+                            BeginInvoke(() =>
+                            {
+                                LogStatus("Finished loading image file(s) from XGR_IMGB!");
+                                EnableDisableGUI(true);
+                                StopProgressbar();
+                            });
+                        }
+                        else
+                        {
+                            BeginInvoke(() =>
+                            {
+                                MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                LogStatus("Failed to load image file(s) from XGR_IMGB!");
+                                EnableDisableGUI(true);
+                                StopProgressbar();
+                            });
+                        }
+                    }
+                });
+            }
+        }
+        #endregion
+
+        #region Open XFV_IMGB
+        private void OpenXFVIMGBOption_Click(object sender, EventArgs e)
+        {
+            var hasSelectedBoth = false;
+
+            var xfvSelectOFD = new OpenFileDialog()
+            {
+                Title = "Select XFV file",
+                Filter = "XFV files (*.xfv)|*.xfv",
+                AutoUpgradeEnabled = true
+            };
+
+            if (xfvSelectOFD.ShowDialog() == DialogResult.OK)
+            {
+                if (IMGBSelectOFD.ShowDialog() == DialogResult.OK)
+                {
+                    hasSelectedBoth = true;
+                }
+            }
+
+            if (hasSelectedBoth)
+            {
+                var platformCode = SetPlatformCode();
+
+                ClearViewer();
+                LogStatus("Loading image file(s) from XFV_IMGB....");
+
+                EnableDisableGUI(false);
+                StartProgressbar();
+
+                Task.Run(() =>
+                {
+                    var taskErrorException = new TaskErrorException();
+                    var hasLoaded = false;
+
+                    try
+                    {
+                        var imgHeaderBlocks = WPDHelpers.GetImgHeaderBlocks(xfvSelectOFD.FileName);
+                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName, platformCode);
+                        hasLoaded = true;
+
+                        BeginInvoke(new Action(() =>
+                        {
+                            LoadGroupedImage(ddsDataList, xfvSelectOFD.FileName);
+                        }));
+                    }
+                    catch (Exception errorOrEx)
+                    {
+                        taskErrorException = SharedMethods.GetTaskErrorException(errorOrEx);
+                        hasLoaded = false;
+                    }
+                    finally
+                    {
+                        if (hasLoaded)
+                        {
+                            BeginInvoke(() =>
+                            {
+                                LogStatus("Finished loading image file(s) from XFV_IMGB!");
+                                EnableDisableGUI(true);
+                                StopProgressbar();
+                            });
+                        }
+                        else
+                        {
+                            BeginInvoke(() =>
+                            {
+                                MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                LogStatus("Failed to load image file(s) from XFV_IMGB!");
+                                EnableDisableGUI(true);
+                                StopProgressbar();
+                            });
+                        }
+                    }
+                });
+            }
+        }
+        #endregion
+
+        #region Save Image As...
+        private void SaveImgAsOption_Click(object sender, EventArgs e)
+        {
+            var saveImgDialog = new SaveFileDialog()
+            {
+                Title = "Save Image file",
+                Filter = "Portable Network Graphics (*.png)|*.png|Direct Draw Surface (*.dds)|*.dds",
+                FileName = CurrentLoadedDDSData.Name,
+                AddExtension = true,
+                OverwritePrompt = true,
+                RestoreDirectory = true,
+                AutoUpgradeEnabled = true
+            };
+
+            if (saveImgDialog.ShowDialog() == DialogResult.OK)
+            {
+                SharedMethods.IfFileExistsDel(saveImgDialog.FileName);
+
+                switch (saveImgDialog.FilterIndex)
+                {
+                    case 1:
+                        var imgType = LoadedDDSDataList[SelectedImgIndex].SurfaceType;
+
+                        if (imgType == DDSFlags.SurfaceType.Cubemap || imgType == DDSFlags.SurfaceType.Volumemap)
+                        {
+                            MessageBox.Show("The loaded image is part of a Cubemap or Volumemap image.\nOnly the currently visible face will be saved as a png file!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
+
+                        ImgBox.Image.Save(saveImgDialog.FileName, System.Drawing.Imaging.ImageFormat.Png);
+                        break;
+
+                    case 2:
+                        using (var ddsStream = new FileStream(saveImgDialog.FileName, FileMode.CreateNew, FileAccess.Write))
+                        {
+                            var imgData = LoadedDDSDataList[SelectedImgIndex].ImageFileData;
+
+                            ddsStream.Seek(0, SeekOrigin.Begin);
+                            ddsStream.Write(imgData, 0, imgData.Length);
+                        }
+                        break;
+                }
+
+                LogStatus("Saved image!");
+            }
+        }
+        #endregion
+
+        private void ClearViewerOption_Click(object sender, EventArgs e)
+        {
+            ClearViewer();
+            LogStatus("Cleared viewer!");
+        }
+
+        private void ClearViewer()
+        {
+            ImgBox.Image = null;
+            DimensionStatusLabel.Text = "W x H : 0 x 0";
+            MipsStatusLabel.Text = "Mips : 0";
+            FormatStatusLabel.Text = "Format : None";
+            TypeStatusLabel.Text = "Type : None";
+            LoadedDDSDataList.Clear();
+            ImgListBox.Items.Clear();
+            ImgNameTxtBox.Text = "Image Name";
+            ImgGroupTxtBox.Text = "Image Group";
+            PrevFaceBtn.Enabled = false;
+            NextFaceBtn.Enabled = false;
+            SelectedImgIndex = 0;
+            SelectedFaceIndex = 0;
+            MaxImgFaceIndex = 0;
+            FaceIndexLabel.Text = "0";
+            FaceTotalLabel.Text = "/0";
+            CurrentLoadedDDSData = new();
+            ImgBox.ContextMenuStrip = null;
+        }
+
+        #region ImgListBox Control
+        private void ImgListBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            SelectedImgIndex = ImgListBox.SelectedIndex;
+            EnableDisableGUI(false);
+
+            ImgControl();
+
+            EnableDisableGUI(true);
+        }
+
+        private void ImgControl()
+        {
+            CurrentLoadedDDSData = LoadedDDSDataList[SelectedImgIndex];
+            SelectedFaceIndex = 0;
+            MaxImgFaceIndex = CurrentLoadedDDSData.DcmpPixelsPngDataList.Count - 1;
+
+            LoadImageToBox();
+            UpdateInfoDataOnLoad();
+
+            FaceIndexLabel.Text = "1";
+            FaceTotalLabel.Text = $"/{CurrentLoadedDDSData.DcmpPixelsPngDataList.Count.ToString()}";
+        }
+        #endregion
+
+        #region Face Control
+        private void NextFaceBtn_Click(object sender, EventArgs e)
+        {
+            if (SelectedFaceIndex + 1 > MaxImgFaceIndex)
+            {
+                return;
+            }
+
+            EnableDisableGUI(false);
+            SelectedFaceIndex++;
+
+            var hasLoaded = false;
+            var taskErrorException = new TaskErrorException();
+
+            try
+            {
+                LoadImageToBox();
+                FaceIndexLabel.Text = (SelectedFaceIndex + 1).ToString();
+                hasLoaded = true;
+            }
+            catch (Exception errorOrEx)
+            {
+                taskErrorException = SharedMethods.GetTaskErrorException(errorOrEx);
+            }
+            finally
+            {
+                if (!hasLoaded)
+                {
+                    MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+
+                EnableDisableGUI(true);
+            }
+        }
+
+        private void PrevFaceBtn_Click(object sender, EventArgs e)
+        {
+            if (SelectedFaceIndex - 1 < 0)
+            {
+                return;
+            }
+
+            EnableDisableGUI(false);
+            SelectedFaceIndex--;
+
+            var hasLoaded = false;
+            var taskErrorException = new TaskErrorException();
+
+            try
+            {
+                LoadImageToBox();
+                FaceIndexLabel.Text = (SelectedFaceIndex + 1).ToString();
+                hasLoaded = true;
+            }
+            catch (Exception errorOrEx)
+            {
+                taskErrorException = SharedMethods.GetTaskErrorException(errorOrEx);
+            }
+            finally
+            {
+                if (!hasLoaded)
+                {
+                    MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+
+                EnableDisableGUI(true);
+            }
+        }
+        #endregion
+    }
+}

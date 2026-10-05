@@ -3,9 +3,19 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
-    <Nullable>enable</Nullable>
+    <Nullable>disable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\MiniDDSLibraryStuff\MiniDDSLibrary\MiniDDSLibrary.csproj" />
+    <ProjectReference Include="..\dll libraries\IMGBlibrary_Core\IMGBlibrary_Core.csproj" />
+    <ProjectReference Include="..\dll libraries\WhiteBinTools_Core_dll\WhiteBinTools_Core_dll.csproj" />
+  </ItemGroup>
 
 </Project>
