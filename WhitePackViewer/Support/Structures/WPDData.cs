@@ -2,7 +2,8 @@
 {
     internal class WPDData
     {
+        public string WPDFile;
         public int WPDItemCount;
-        public WPDItem[]? WPDItems;
+        public WPDItem[] WPDItems;
     }
 }

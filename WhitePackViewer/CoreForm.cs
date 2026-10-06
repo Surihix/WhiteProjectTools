@@ -6,8 +6,16 @@ namespace WhiteProjectTools.WhitePackViewer
 {
     public partial class CoreForm : Form
     {
-        private static WPDData? LoadedWPDData = new();
+        private static WPDData LoadedWPDData = new();
         private static bool HasLoadedWPD = false;
+
+        private void UnloadWPD()
+        {
+            LoadedWPDData = new();
+            HasLoadedWPD = false;
+            WPDTreeView.Nodes.Clear();
+            WPDTreeView.ContextMenuStrip = null;
+        }
 
         public void LogStatus(string msg)
         {
@@ -17,6 +25,7 @@ namespace WhiteProjectTools.WhitePackViewer
         public CoreForm()
         {
             InitializeComponent();
+            UnloadWPD();
             LogStatus("Viewer Opened!");
         }
 
@@ -32,7 +41,7 @@ namespace WhiteProjectTools.WhitePackViewer
             var wpdFileSelect = new OpenFileDialog()
             {
                 Title = "Select a WPD File",
-                Filter = "WPD File (*.bin;*.wdb;*.wpd;*.wpk;*.xfv;*.xgr;*.xwb;*.xwp)|*.bin;*.wdb;*.wpd;*.wpk;*.xfv;*.xgr;*.xwb;*.xwp",
+                Filter = "WPD File (*.bin;*.wpd;*.wpk;*.xfv;*.xgr;*.xwb;*.xwp)|*.bin;*.wpd;*.wpk;*.xfv;*.xgr;*.xwb;*.xwp",
                 AutoUpgradeEnabled = true
             };
 
@@ -107,11 +116,191 @@ namespace WhiteProjectTools.WhitePackViewer
             }
         }
 
-        private void UnloadWPD()
+        private static bool CheckWPDIsLoaded()
         {
-            LoadedWPDData = new();
-            HasLoadedWPD = false;
-            WPDTreeView.Nodes.Clear();
+            if (!HasLoadedWPD)
+            {
+                return false;
+            }
+
+            if (!File.Exists(LoadedWPDData.WPDFile))
+            {
+                MessageBox.Show($"The loaded WPD file is missing! attempted to load:\n\"{LoadedWPDData.WPDFile}\"");
+                return false;
+            }
+
+            return true;
+        }
+
+        private void UnpackLoadedFileOption_Click(object sender, EventArgs e)
+        {
+            if (!CheckWPDIsLoaded())
+            {
+                return;
+            }
+
+            LogStatus("Unpacking WPD file....");
+
+            EnableDisableGUI(false);
+
+            Task.Run(() =>
+            {
+                var taskErrorException = new TaskErrorException();
+                var hasUnpacked = false;
+
+                try
+                {
+                    var unpackDir = Path.Combine(Path.GetDirectoryName(LoadedWPDData.WPDFile), $"_{Path.GetFileName(LoadedWPDData.WPDFile)}");
+                    SharedMethods.IfDirExistsDel(unpackDir);
+                    Directory.CreateDirectory(unpackDir);
+
+                    using (var wpdReader = new BinaryReader(new FileStream(LoadedWPDData.WPDFile, FileMode.Open, FileAccess.Read, FileShare.Read)))
+                    {
+                        foreach (var wpdItem in LoadedWPDData.WPDItems)
+                        {
+                            PackViewerHelpers.UnpackWPDItem(unpackDir, wpdItem, wpdReader);
+                        }
+                    }
+
+                    hasUnpacked = true;
+                }
+                catch (Exception errorOrEx)
+                {
+                    taskErrorException = SharedMethods.GetTaskErrorException(errorOrEx);
+                }
+                finally
+                {
+                    if (hasUnpacked)
+                    {
+                        BeginInvoke(() =>
+                        {
+                            MessageBox.Show("Finished unpacking WPD file!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            LogStatus("Finished unpacking WPD file!");
+                            EnableDisableGUI(true);
+                        });
+                    }
+                    else
+                    {
+                        BeginInvoke(() =>
+                        {
+                            MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            LogStatus("Failed to unpack WPD file!");
+                            EnableDisableGUI(true);
+                        });
+                    }
+                }
+            });
+        }
+
+        private void WPDTreeView_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                if (!CheckWPDIsLoaded())
+                {
+                    WPDTreeView.ContextMenuStrip = null;
+                    return;
+                }
+
+                if (WPDTreeView.SelectedNode == null)
+                {
+                    WPDTreeView.ContextMenuStrip = null;
+                }
+                else
+                {
+                    WPDTreeView.ContextMenuStrip = WPDTreeViewMenuStrip;
+                }
+            }
+        }
+
+        private static string GetSelectedItem(string selectedNodeFullPath)
+        {
+            var selectedNodeSplitData = selectedNodeFullPath.Split('\\');
+
+            string selectedItem;
+            if (selectedNodeSplitData.Length > 1)
+            {
+                selectedItem = selectedNodeSplitData[0];
+            }
+            else
+            {
+                selectedItem = selectedNodeFullPath;
+            }
+
+            return selectedItem;
+        }
+
+        private void SaveItemOption_Click(object sender, EventArgs e)
+        {
+            var saveDirSelect = new FolderBrowserDialog()
+            {
+                Description = "Select directory to save",
+                UseDescriptionForTitle = true,
+                AutoUpgradeEnabled = true
+            };
+
+            if (saveDirSelect.ShowDialog() == DialogResult.OK)
+            {
+                LogStatus("Unpacking item....");
+
+                EnableDisableGUI(false);
+
+                var selectedItem = GetSelectedItem(WPDTreeView.SelectedNode.FullPath);
+
+                Task.Run(() =>
+                {
+                    var taskErrorException = new TaskErrorException();
+                    var hasProcFinished = false;
+                    var hasErrored = false;
+
+                    try
+                    {
+                        using (var wpdReader = new BinaryReader(new FileStream(LoadedWPDData.WPDFile, FileMode.Open, FileAccess.Read, FileShare.Read)))
+                        {
+                            foreach (var wpdItem in LoadedWPDData.WPDItems)
+                            {
+                                var currentItem = $"{wpdItem.Name}.{wpdItem.Extn}";
+
+                                if (currentItem == selectedItem)
+                                {
+                                    PackViewerHelpers.UnpackWPDItem(saveDirSelect.SelectedPath, wpdItem, wpdReader);
+                                }
+                            }
+                        }
+
+                        hasProcFinished = true;
+                    }
+                    catch (Exception errorOrEx)
+                    {
+                        taskErrorException = SharedMethods.GetTaskErrorException(errorOrEx);
+                        hasErrored = true;
+                    }
+                    finally
+                    {
+                        if (hasProcFinished)
+                        {
+                            BeginInvoke(() =>
+                            {
+                                LogStatus("Saved WPD item!");
+                                EnableDisableGUI(true);
+                            });
+                        }
+                        else
+                        {
+                            BeginInvoke(() =>
+                            {
+                                if (hasErrored)
+                                {
+                                    MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                }
+
+                                LogStatus("Failed to unpack WPD item!");
+                                EnableDisableGUI(true);
+                            });
+                        }
+                    }
+                });
+            }
         }
 
         private void UnloadWPDOption_Click(object sender, EventArgs e)

@@ -14,6 +14,28 @@ namespace WhiteProjectTools.WhiteImageViewer
         private static int SelectedFaceIndex = 0;
         private static int MaxImgFaceIndex = 0;
 
+        private void ClearViewer()
+        {
+            ImgBox.Image = null;
+            DimensionStatusLabel.Text = "W x H : 0 x 0";
+            MipsStatusLabel.Text = "Mips : 0";
+            FormatStatusLabel.Text = "Format : None";
+            TypeStatusLabel.Text = "Type : None";
+            LoadedDDSDataList.Clear();
+            ImgListBox.Items.Clear();
+            ImgNameTxtBox.Text = "Image Name";
+            ImgGroupTxtBox.Text = "Image Group";
+            PrevFaceBtn.Enabled = false;
+            NextFaceBtn.Enabled = false;
+            SelectedImgIndex = 0;
+            SelectedFaceIndex = 0;
+            MaxImgFaceIndex = 0;
+            FaceIndexLabel.Text = "0";
+            FaceTotalLabel.Text = "/0";
+            CurrentLoadedDDSData = new();
+            ImgBox.ContextMenuStrip = null;
+        }
+
         private static readonly int _msgLength = 105;
         public void LogStatus(string msg)
         {
@@ -31,6 +53,7 @@ namespace WhiteProjectTools.WhiteImageViewer
         public CoreForm()
         {
             InitializeComponent();
+            ClearViewer();
             ImgGroupTxtBox.BackColor = SystemColors.Window;
             ImgNameTxtBox.BackColor = SystemColors.Window;
             LogStatus("Viewer Launched!");
@@ -546,28 +569,6 @@ namespace WhiteProjectTools.WhiteImageViewer
         {
             ClearViewer();
             LogStatus("Cleared viewer!");
-        }
-
-        private void ClearViewer()
-        {
-            ImgBox.Image = null;
-            DimensionStatusLabel.Text = "W x H : 0 x 0";
-            MipsStatusLabel.Text = "Mips : 0";
-            FormatStatusLabel.Text = "Format : None";
-            TypeStatusLabel.Text = "Type : None";
-            LoadedDDSDataList.Clear();
-            ImgListBox.Items.Clear();
-            ImgNameTxtBox.Text = "Image Name";
-            ImgGroupTxtBox.Text = "Image Group";
-            PrevFaceBtn.Enabled = false;
-            NextFaceBtn.Enabled = false;
-            SelectedImgIndex = 0;
-            SelectedFaceIndex = 0;
-            MaxImgFaceIndex = 0;
-            FaceIndexLabel.Text = "0";
-            FaceTotalLabel.Text = "/0";
-            CurrentLoadedDDSData = new();
-            ImgBox.ContextMenuStrip = null;
         }
 
         #region ImgListBox Control

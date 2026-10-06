@@ -38,7 +38,6 @@
             OpenPackToolBtn = new Button();
             OpenImgViewerBtn = new Button();
             ManagersGrpBox = new GroupBox();
-            OpenBuildManagerBtn = new Button();
             OpenFilelistManagerBtn = new Button();
             OpenArchiveManagerBtn = new Button();
             StatusTxtBox = new TextBox();
@@ -151,7 +150,6 @@
             // 
             // ManagersGrpBox
             // 
-            ManagersGrpBox.Controls.Add(OpenBuildManagerBtn);
             ManagersGrpBox.Controls.Add(OpenFilelistManagerBtn);
             ManagersGrpBox.Controls.Add(OpenArchiveManagerBtn);
             ManagersGrpBox.Font = new Font("Segoe UI", 9.75F);
@@ -162,25 +160,13 @@
             ManagersGrpBox.TabStop = false;
             ManagersGrpBox.Text = "Managers :";
             // 
-            // OpenBuildManagerBtn
-            // 
-            OpenBuildManagerBtn.FlatStyle = FlatStyle.System;
-            OpenBuildManagerBtn.Font = new Font("Segoe UI", 12F);
-            OpenBuildManagerBtn.Location = new Point(115, 87);
-            OpenBuildManagerBtn.Name = "OpenBuildManagerBtn";
-            OpenBuildManagerBtn.Size = new Size(178, 46);
-            OpenBuildManagerBtn.TabIndex = 2;
-            OpenBuildManagerBtn.Text = "Build Manager";
-            OpenBuildManagerBtn.UseVisualStyleBackColor = true;
-            OpenBuildManagerBtn.Click += OpenBuildManagerBtn_Click;
-            // 
             // OpenFilelistManagerBtn
             // 
             OpenFilelistManagerBtn.FlatStyle = FlatStyle.System;
             OpenFilelistManagerBtn.Font = new Font("Segoe UI", 12F);
-            OpenFilelistManagerBtn.Location = new Point(115, 139);
+            OpenFilelistManagerBtn.Location = new Point(104, 120);
             OpenFilelistManagerBtn.Name = "OpenFilelistManagerBtn";
-            OpenFilelistManagerBtn.Size = new Size(178, 46);
+            OpenFilelistManagerBtn.Size = new Size(206, 60);
             OpenFilelistManagerBtn.TabIndex = 1;
             OpenFilelistManagerBtn.Text = "Filelist Manager";
             OpenFilelistManagerBtn.UseVisualStyleBackColor = true;
@@ -190,9 +176,9 @@
             // 
             OpenArchiveManagerBtn.FlatStyle = FlatStyle.System;
             OpenArchiveManagerBtn.Font = new Font("Segoe UI", 12F);
-            OpenArchiveManagerBtn.Location = new Point(115, 35);
+            OpenArchiveManagerBtn.Location = new Point(104, 42);
             OpenArchiveManagerBtn.Name = "OpenArchiveManagerBtn";
-            OpenArchiveManagerBtn.Size = new Size(178, 46);
+            OpenArchiveManagerBtn.Size = new Size(206, 60);
             OpenArchiveManagerBtn.TabIndex = 0;
             OpenArchiveManagerBtn.Text = "Archive Manager";
             OpenArchiveManagerBtn.UseVisualStyleBackColor = true;
@@ -263,6 +249,5 @@
         private Button OpenFilelistManagerBtn;
         private TextBox StatusTxtBox;
         private LinkLabel ClearStatusLinkLabel;
-        private Button OpenBuildManagerBtn;
     }
 }

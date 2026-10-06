@@ -11,6 +11,23 @@ namespace WhiteProjectTools.WhiteImageTool
         private static int SelectedImgFaceIndex = 0;
         private static int MaxImgFaceIndex = 0;
 
+        private void ClearImage()
+        {
+            ImgBox.Image = null;
+            ImgNameTxtBox.Text = "";
+            DimensionStatusLabel.Text = "W x H : 0 x 0";
+            MipsStatusLabel.Text = "Mips : 0";
+            FormatStatusLabel.Text = "Format : None";
+            TypeStatusLabel.Text = "Type : None";
+            FaceIndexLabel.Text = "0";
+            FaceTotalLabel.Text = "/ 0";
+            PrevFaceBtn.Enabled = false;
+            NextFaceBtn.Enabled = false;
+            SelectedImgFaceIndex = 0;
+            MaxImgFaceIndex = 0;
+            LoadedDDSData = new();
+        }
+
         private static readonly int _msgLength = 120;
         public void LogStatus(string msg)
         {
@@ -28,6 +45,7 @@ namespace WhiteProjectTools.WhiteImageTool
         public CoreForm()
         {
             InitializeComponent();
+            ClearImage();
             LogStatus("Tool Opened!");
         }
 
@@ -51,7 +69,6 @@ namespace WhiteProjectTools.WhiteImageTool
         private void StartProgressbar()
         {
             ImgToolProgressBar.Style = ProgressBarStyle.Marquee;
-
         }
 
         private void StopProgressbar()
@@ -276,23 +293,6 @@ namespace WhiteProjectTools.WhiteImageTool
         {
             ClearImage();
             LogStatus("Cleared image!");
-        }
-
-        private void ClearImage()
-        {
-            ImgBox.Image = null;
-            ImgNameTxtBox.Text = "";
-            DimensionStatusLabel.Text = "W x H : 0 x 0";
-            MipsStatusLabel.Text = "Mips : 0";
-            FormatStatusLabel.Text = "Format : None";
-            TypeStatusLabel.Text = "Type : None";
-            FaceIndexLabel.Text = "0";
-            FaceTotalLabel.Text = "/ 0";
-            PrevFaceBtn.Enabled = false;
-            NextFaceBtn.Enabled = false;
-            SelectedImgFaceIndex = 0;
-            MaxImgFaceIndex = 0;
-            LoadedDDSData = new();
         }
         #endregion
 

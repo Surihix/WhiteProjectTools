@@ -11,9 +11,16 @@ namespace WhiteProjectTools.WhiteFilelistManager
 {
     public partial class CoreForm : Form
     {
+        private void ClearViewer()
+        {
+            FilelistTreeViewData.Clear();
+            FilelistTreeView.Nodes.Clear();
+        }
+
         public CoreForm()
         {
             InitializeComponent();
+            ClearViewer();
             AppStatusLabel.Text = "Manager Launched!";
         }
 
@@ -298,12 +305,6 @@ namespace WhiteProjectTools.WhiteFilelistManager
         {
             ClearViewer();
             AppStatusLabel.Text = "Filelist Viewer cleared!";
-        }
-
-        private void ClearViewer()
-        {
-            FilelistTreeViewData.Clear();
-            FilelistTreeView.Nodes.Clear();
         }
 
         private void UnpkFilelistTxtBtn_Click(object sender, EventArgs e)

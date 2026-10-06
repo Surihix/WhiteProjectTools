@@ -8,7 +8,10 @@ namespace WhiteProjectTools.WhitePackViewer
     {
         public static WPDData LoadWPDData(string wpdFile)
         {
-            var wpdData = new WPDData();
+            var wpdData = new WPDData()
+            {
+                WPDFile = wpdFile
+            };
 
             using (var wpdReader = new BinaryReader(new FileStream(wpdFile, FileMode.Open, FileAccess.Read, FileShare.Read)))
             {
@@ -28,22 +31,34 @@ namespace WhiteProjectTools.WhitePackViewer
 
                 wpdData.WPDItems = new WPDItem[wpdData.WPDItemCount];
 
-                _ = wpdReader.BaseStream.Position = 16;
+                var entryInfoPos = 16;
 
                 for (int i = 0; i < wpdData.WPDItemCount; i++)
                 {
-                    var name = wpdReader.ReadBytesString(16, false);
-                    _ = wpdReader.BaseStream.Position += 4;
+                    _ = wpdReader.BaseStream.Position = entryInfoPos;
 
-                    var size = wpdReader.ReadBytesInt32(true);
-                    var extn = wpdReader.ReadBytesString(4, false);
-                    _ = wpdReader.BaseStream.Position += 4;
+                    wpdData.WPDItems[i] = new WPDItem
+                    {
+                        Name = wpdReader.ReadBytesString(16, false),
+                        Offset = wpdReader.ReadBytesInt32(true),
+                        Size = wpdReader.ReadBytesInt32(true),
+                        Extn = wpdReader.ReadBytesString(4, false),
+                    };
 
-                    wpdData.WPDItems[i] = new WPDItem { Name = name, Size = size, Extn = extn};
+                    entryInfoPos += 32;
                 }
             }
 
             return wpdData;
+        }
+
+        public static void UnpackWPDItem(string unpackDir, WPDItem wpdItem, BinaryReader wpdReader)
+        {
+            var currentFile = Path.Combine(unpackDir, $"{wpdItem.Name}.{wpdItem.Extn}");
+            SharedMethods.IfFileExistsDel(currentFile);
+
+            _ = wpdReader.BaseStream.Position = wpdItem.Offset;
+            File.WriteAllBytes(currentFile, wpdReader.ReadBytes(wpdItem.Size));
         }
 
         public static void GenerateTXTData(WPDData wpdData, string txtFile)

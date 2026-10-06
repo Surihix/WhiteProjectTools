@@ -56,13 +56,6 @@ namespace WhiteProjectTools
             whiteArchiveManagerForm.Show();
         }
 
-        private void OpenBuildManagerBtn_Click(object sender, EventArgs e)
-        {
-            LogStatusInfo("Opened WhiteBuildManager");
-            WhiteBuildManager.CoreForm whiteBuildManagerForm = new();
-            whiteBuildManagerForm.Show();
-        }
-
         private void OpenFilelistManagerBtn_Click(object sender, EventArgs e)
         {
             LogStatusInfo("Opened WhiteFilelistManager");

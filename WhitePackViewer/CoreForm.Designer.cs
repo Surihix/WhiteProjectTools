@@ -28,19 +28,24 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             StatusStrip = new StatusStrip();
             StatusStripLabel = new ToolStripStatusLabel();
-            menuStrip1 = new MenuStrip();
+            MenuStrip = new MenuStrip();
             FileOption = new ToolStripMenuItem();
             LoadWPDOption = new ToolStripMenuItem();
+            UnpackLoadedFileOption = new ToolStripMenuItem();
             UnloadWPDOption = new ToolStripMenuItem();
             WPDTreeView = new TreeView();
             GenJsonBtn = new Button();
             GenTxtBtn = new Button();
             PackOrderGenGrpBox = new GroupBox();
+            WPDTreeViewMenuStrip = new ContextMenuStrip(components);
+            SaveItemOption = new ToolStripMenuItem();
             StatusStrip.SuspendLayout();
-            menuStrip1.SuspendLayout();
+            MenuStrip.SuspendLayout();
             PackOrderGenGrpBox.SuspendLayout();
+            WPDTreeViewMenuStrip.SuspendLayout();
             SuspendLayout();
             // 
             // StatusStrip
@@ -59,18 +64,18 @@
             StatusStripLabel.Size = new Size(42, 17);
             StatusStripLabel.Text = "Status:";
             // 
-            // menuStrip1
+            // MenuStrip
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { FileOption });
-            menuStrip1.Location = new Point(0, 0);
-            menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(384, 24);
-            menuStrip1.TabIndex = 0;
-            menuStrip1.Text = "menuStrip1";
+            MenuStrip.Items.AddRange(new ToolStripItem[] { FileOption });
+            MenuStrip.Location = new Point(0, 0);
+            MenuStrip.Name = "MenuStrip";
+            MenuStrip.Size = new Size(384, 24);
+            MenuStrip.TabIndex = 0;
+            MenuStrip.Text = "menuStrip1";
             // 
             // FileOption
             // 
-            FileOption.DropDownItems.AddRange(new ToolStripItem[] { LoadWPDOption, UnloadWPDOption });
+            FileOption.DropDownItems.AddRange(new ToolStripItem[] { LoadWPDOption, UnpackLoadedFileOption, UnloadWPDOption });
             FileOption.Name = "FileOption";
             FileOption.Size = new Size(37, 20);
             FileOption.Text = "File";
@@ -78,14 +83,21 @@
             // LoadWPDOption
             // 
             LoadWPDOption.Name = "LoadWPDOption";
-            LoadWPDOption.Size = new Size(160, 22);
+            LoadWPDOption.Size = new Size(172, 22);
             LoadWPDOption.Text = "Load WPD file...";
             LoadWPDOption.Click += LoadWPDOption_Click;
+            // 
+            // UnpackLoadedFileOption
+            // 
+            UnpackLoadedFileOption.Name = "UnpackLoadedFileOption";
+            UnpackLoadedFileOption.Size = new Size(172, 22);
+            UnpackLoadedFileOption.Text = "Unpack loaded file";
+            UnpackLoadedFileOption.Click += UnpackLoadedFileOption_Click;
             // 
             // UnloadWPDOption
             // 
             UnloadWPDOption.Name = "UnloadWPDOption";
-            UnloadWPDOption.Size = new Size(160, 22);
+            UnloadWPDOption.Size = new Size(172, 22);
             UnloadWPDOption.Text = "Unload WPD file";
             UnloadWPDOption.Click += UnloadWPDOption_Click;
             // 
@@ -95,6 +107,7 @@
             WPDTreeView.Name = "WPDTreeView";
             WPDTreeView.Size = new Size(360, 437);
             WPDTreeView.TabIndex = 1;
+            WPDTreeView.MouseDown += WPDTreeView_MouseDown;
             // 
             // GenJsonBtn
             // 
@@ -127,6 +140,19 @@
             PackOrderGenGrpBox.TabStop = false;
             PackOrderGenGrpBox.Text = "Pack Order Generators :";
             // 
+            // WPDTreeViewMenuStrip
+            // 
+            WPDTreeViewMenuStrip.Items.AddRange(new ToolStripItem[] { SaveItemOption });
+            WPDTreeViewMenuStrip.Name = "WPDTreeViewMenuStrip";
+            WPDTreeViewMenuStrip.Size = new Size(135, 26);
+            // 
+            // SaveItemOption
+            // 
+            SaveItemOption.Name = "SaveItemOption";
+            SaveItemOption.Size = new Size(134, 22);
+            SaveItemOption.Text = "Save Item...";
+            SaveItemOption.Click += SaveItemOption_Click;
+            // 
             // CoreForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -135,17 +161,18 @@
             Controls.Add(PackOrderGenGrpBox);
             Controls.Add(WPDTreeView);
             Controls.Add(StatusStrip);
-            Controls.Add(menuStrip1);
+            Controls.Add(MenuStrip);
             FormBorderStyle = FormBorderStyle.FixedSingle;
-            MainMenuStrip = menuStrip1;
+            MainMenuStrip = MenuStrip;
             MaximizeBox = false;
             Name = "CoreForm";
             Text = "White Pack Viewer";
             StatusStrip.ResumeLayout(false);
             StatusStrip.PerformLayout();
-            menuStrip1.ResumeLayout(false);
-            menuStrip1.PerformLayout();
+            MenuStrip.ResumeLayout(false);
+            MenuStrip.PerformLayout();
             PackOrderGenGrpBox.ResumeLayout(false);
+            WPDTreeViewMenuStrip.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -154,7 +181,7 @@
 
         private StatusStrip StatusStrip;
         private ToolStripStatusLabel StatusStripLabel;
-        private MenuStrip menuStrip1;
+        private MenuStrip MenuStrip;
         private ToolStripMenuItem FileOption;
         private ToolStripMenuItem LoadWPDOption;
         private ToolStripMenuItem UnloadWPDOption;
@@ -162,5 +189,8 @@
         private Button GenJsonBtn;
         private Button GenTxtBtn;
         private GroupBox PackOrderGenGrpBox;
+        private ToolStripMenuItem UnpackLoadedFileOption;
+        private ContextMenuStrip WPDTreeViewMenuStrip;
+        private ToolStripMenuItem SaveItemOption;
     }
 }
