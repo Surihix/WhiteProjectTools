@@ -166,7 +166,7 @@
             MainMenuStrip = MenuStrip;
             MaximizeBox = false;
             Name = "CoreForm";
-            Text = "White Pack Viewer";
+            Text = "WhitePackViewer";
             StatusStrip.ResumeLayout(false);
             StatusStrip.PerformLayout();
             MenuStrip.ResumeLayout(false);
