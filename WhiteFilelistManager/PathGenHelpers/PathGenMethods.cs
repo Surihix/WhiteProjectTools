@@ -5,12 +5,6 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 {
     internal class PathGenMethods
     {
-        public static readonly List<char> LettersList = new()
-        {
-            'a','b','c','d','e','f','g','h','i','j','k','l','m',
-            'n','o','p','q','r','s','t','u','v','w','x','y','z'
-        };
-
         public static int DeriveNumFromString(string numberedString)
         {
             var foundNumsList = new List<int>();
@@ -171,6 +165,16 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             }
 
             return zoneMappingDict;
+        }
+
+        public static void InvalidRootDirectory(string virtualPath)
+        {
+            SharedMethods.ErrorInTask($"Valid root directory is not specified for the specified game id.\nSpecified Path:\n{virtualPath}");
+        }
+
+        public static void InvalidMinimumPathLength(string virtualPath)
+        {
+            SharedMethods.ErrorInTask($"Specified root directory does not contain sufficient subdirectories.\nSpecified Path:\n{virtualPath}");
         }
     }
 }

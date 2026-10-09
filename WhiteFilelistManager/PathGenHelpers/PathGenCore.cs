@@ -101,7 +101,12 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                         zoneMappingDict = _ZoneIDMappingDictBatch;
                     }
 
-                    SharedMethods.ErrorInTask("Unimplemented!");
+                    if (virtualPathData.Length < 5)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
+
+                    fileCodeOutput = WhiteAcDir.ProcessAcPath(virtualPathData, virtualPath, gameID, zoneMappingDict);
                     break;
 
                 case "event":
@@ -121,12 +126,12 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                 case "movie_win":
                     if (virtualPathData[0] == "movie" && gameID != GameID.xiiilr)
                     {
-                        InvalidRootDirectory(virtualPath);
+                        PathGenMethods.InvalidRootDirectory(virtualPath);
                     }
 
                     if (virtualPathData[0] == "movie_win" && gameID == GameID.xiii2)
                     {
-                        InvalidRootDirectory(virtualPath);
+                        PathGenMethods.InvalidRootDirectory(virtualPath);
                     }
 
                     fileCodeOutput = WhiteMovieDir.ProcessMoviePath(virtualPath);
@@ -145,6 +150,8 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     {
                         zoneMappingDict = _ZoneIDMappingDictBatch;
                     }
+
+                    SharedMethods.ErrorInTask("Unimplemented!");
                     break;
 
                 case "vfx":
@@ -158,11 +165,6 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             }
 
             return fileCodeOutput;
-        }
-
-        private static void InvalidRootDirectory(string virtualPath)
-        {
-            SharedMethods.ErrorInTask($"Valid root directory is not specified for the specified game id.\nSpecified Path:\n{virtualPath}");
         }
     }
 }

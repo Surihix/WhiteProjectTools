@@ -17,5 +17,11 @@
     <ProjectReference Include="..\dll libraries\IMGBlibrary_Core\IMGBlibrary_Core.csproj" />
     <ProjectReference Include="..\dll libraries\WhiteBinTools_Core_dll\WhiteBinTools_Core_dll.csproj" />
   </ItemGroup>
-
+	
+  <PropertyGroup>
+	  <PostBuildEvent>
+		  xcopy "$(SolutionDir)WhiteFilelistManager\ZoneIDMapping.txt" "$(TargetDir)" /F /Y
+	  </PostBuildEvent>
+  </PropertyGroup>
+	
 </Project>
