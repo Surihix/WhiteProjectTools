@@ -84,7 +84,7 @@ public static class BitOperationHelpers
     /// </summary>
     /// <returns>
     /// The Merged long value.
-    /// For example, if passed value is 63 (111111), merge value is 2 (10), and index is 6, it would return 191. 
+    /// For example, if passed value is 63 (111111), merge value is 2 (10), and index is 6 (from LSB position), it would return 191. 
     /// </returns>
     /// <param name="mergeVal">Value to merge</param>
     /// <param name="mergeIndex"> Index at which the merging should begin from</param>

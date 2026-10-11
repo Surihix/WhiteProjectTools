@@ -350,9 +350,11 @@
             // OutputTxtBox
             // 
             OutputTxtBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            OutputTxtBox.BackColor = SystemColors.Window;
             OutputTxtBox.Location = new Point(17, 186);
             OutputTxtBox.Multiline = true;
             OutputTxtBox.Name = "OutputTxtBox";
+            OutputTxtBox.ReadOnly = true;
             OutputTxtBox.Size = new Size(857, 147);
             OutputTxtBox.TabIndex = 3;
             // 

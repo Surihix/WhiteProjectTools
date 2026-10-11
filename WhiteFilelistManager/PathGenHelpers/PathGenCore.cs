@@ -158,6 +158,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     SharedMethods.ErrorInTask("Unimplemented!");
                     break;
 
+                case "zone":
+                    if (virtualPathData.Length < 2)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
+
+                    fileCodeOutput = WhiteZoneDir.ProcessZonePath(virtualPathData, virtualPath, gameID);
+                    break;
+
                 default:
                     SharedMethods.ErrorInTask($"Valid root directory is not specified!\nSpecified Path:\n{virtualPath}");
                     break;

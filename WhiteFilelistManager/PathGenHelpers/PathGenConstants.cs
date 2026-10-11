@@ -96,7 +96,9 @@
         #endregion
 
         #region zone directory
-        public static readonly string ZoneLip = "zone/lip";
+        public static readonly string ZoneLipPath = "zone/lip";
+        public static readonly string ZoneZPath = "zone/z";
+        public static readonly string ZoneFilelistPath = "zone/filelist_z";
         #endregion
     }
 }

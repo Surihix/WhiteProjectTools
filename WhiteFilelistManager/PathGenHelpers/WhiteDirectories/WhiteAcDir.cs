@@ -78,19 +78,19 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             switch (virtualPathData[3])
             {
                 case "bin":
-                    var fileIDVal = virtualPathData[4] == "lsdpack.bin" ? 2 : 0;
+                    var lsdPackID = virtualPathData[4] == "lsdpack.bin" ? 2 : 0;
 
                     // 10 bits
-                    fileCodeMerged = fileIDVal;
+                    fileCodeMerged = lsdPackID;
                     bitIndex += 10;
                     break;
 
                 case "DataSet":
-                    var fileTypeExtnVal = fileExtn == ".imgb" ? 1 : 0;
+                    var fileExtnVal = fileExtn == ".imgb" ? 1 : 0;
                     var dataSetID = GetDataSetID(virtualPathData[4], virtualPath);
 
                     // 1 bit
-                    fileCodeMerged = fileTypeExtnVal;
+                    fileCodeMerged = fileExtnVal;
                     bitIndex++;
 
                     // 9 bits
@@ -173,19 +173,19 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             switch (virtualPathData[3])
             {
                 case "bin":
-                    var fileIDVal = virtualPathData[4] == "lsdpack.bin" ? 2 : 0;
+                    var lsdPackID = virtualPathData[4] == "lsdpack.bin" ? 2 : 0;
 
                     // 10 bits
-                    fileCodeMerged = fileIDVal;
+                    fileCodeMerged = lsdPackID;
                     bitIndex += 10;
                     break;
 
                 case "DataSet":
-                    var fileTypeExtnVal = fileExtn == ".imgb" ? 1 : 0;
+                    var fileExtnVal = fileExtn == ".imgb" ? 1 : 0;
                     var dataSetID = GetDataSetID(virtualPathData[4], virtualPath);
 
                     // 1 bit
-                    fileCodeMerged = fileTypeExtnVal;
+                    fileCodeMerged = fileExtnVal;
                     bitIndex++;
 
                     // 9 bits

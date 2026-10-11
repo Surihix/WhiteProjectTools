@@ -79,7 +79,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             }
         }
 
-        private static readonly string[] _ExcludedFiles = new string[]
+        private static readonly string[] _ExcludedFiles = new[]
         {
             "#id-based_paths.txt", "desktop.ini", "AlbumArtSmall.jpg", "Folder.jpg"
         };
