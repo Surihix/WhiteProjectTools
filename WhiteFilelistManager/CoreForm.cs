@@ -2,9 +2,11 @@ using WhiteBinTools_Core.Filelist;
 using WhiteBinTools_Core.Repack;
 using WhiteBinTools_Core.Support;
 using WhiteBinTools_Core.Unpack;
+using WhiteBinTools_Core_dll.Support;
 using WhiteProjectTools.Support;
 using WhiteProjectTools.Support.Structures;
 using WhiteProjectTools.WhiteFilelistManager.PathGenHelpers;
+using WhiteProjectTools.WhiteFilelistManager.Support;
 using static WhiteProjectTools.WhiteFilelistManager.Support.Structures.ManagerFlags;
 
 namespace WhiteProjectTools.WhiteFilelistManager
@@ -22,6 +24,8 @@ namespace WhiteProjectTools.WhiteFilelistManager
             InitializeComponent();
             ClearViewer();
             AppStatusLabel.Text = "Manager Launched!";
+
+            WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
         }
 
         private static readonly OpenFileDialog FilelistSelectOFD = new()

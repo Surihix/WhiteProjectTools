@@ -63,23 +63,33 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified directory ID is not specified or invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            int soundFileID = 0;
+            var soundFileID = 0;
 
             if (fileExtn == ".scd")
             {
                 soundFileID = fileID;
+                isValid = PathGenMethods.CheckDerivedNumber(soundDirID, 999);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified file ID is too large!\nSpecified Path:\n{virtualPath}");
+                }
             }
 
-            var soundID = (long)PathGenMethods.DeriveNumFromString(virtualPathData[2] + soundFileID.ToString());
+            var soundID = (long)PathGenMethods.DeriveNumFromString(soundDirID.ToString() + soundFileID.ToString().PadLeft(3, '0'));
+
+            var bitIndex = 0;
 
             // 26 bits
             var fileCodeMerged = soundID;
+            bitIndex += 26;
 
             // 2 bits
-            fileCodeMerged = fileCodeMerged.MergeBits(fileExtnVal, 26);
+            fileCodeMerged = fileCodeMerged.MergeBits(fileExtnVal, bitIndex);
+            bitIndex += 2;
 
             // 4 bits
-            fileCodeMerged = fileCodeMerged.MergeBits(mainType, 28);
+            fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
 
             fileCodeOutput.FileCode = (uint)fileCodeMerged;
 
@@ -132,18 +142,28 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             if (fileExtn == ".scd")
             {
                 soundFileID = fileID;
+                isValid = PathGenMethods.CheckDerivedNumber(soundDirID, 999);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified file ID is too large!\nSpecified Path:\n{virtualPath}");
+                }
             }
 
-            var soundID = (long)PathGenMethods.DeriveNumFromString(virtualPathData[2] + soundFileID.ToString());
+            var soundID = (long)PathGenMethods.DeriveNumFromString(soundDirID.ToString() + soundFileID.ToString().PadLeft(3, '0'));
+
+            var bitIndex = 0;
 
             // 26 bits
             var fileCodeMerged = soundID;
+            bitIndex += 26;
 
             // 2 bits
-            fileCodeMerged = fileCodeMerged.MergeBits(fileExtnVal, 26);
+            fileCodeMerged = fileCodeMerged.MergeBits(fileExtnVal, bitIndex);
+            bitIndex += 2;
 
             // 4 bits
-            fileCodeMerged = fileCodeMerged.MergeBits(reserved, 28);
+            fileCodeMerged = fileCodeMerged.MergeBits(reserved, bitIndex);
 
             fileCodeOutput.FileCode = (uint)fileCodeMerged;
             fileCodeOutput.FileTypeID = 160;

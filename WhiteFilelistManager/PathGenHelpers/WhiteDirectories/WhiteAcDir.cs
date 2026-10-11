@@ -73,6 +73,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             }
 
             long fileCodeMerged = 0;
+            var bitIndex = 0;
 
             switch (virtualPathData[3])
             {
@@ -81,6 +82,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
                     // 10 bits
                     fileCodeMerged = fileIDVal;
+                    bitIndex += 10;
                     break;
 
                 case "DataSet":
@@ -89,9 +91,11 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
                     // 1 bit
                     fileCodeMerged = fileTypeExtnVal;
+                    bitIndex++;
 
                     // 9 bits
-                    fileCodeMerged = fileCodeMerged.MergeBits(dataSetID, 1);
+                    fileCodeMerged = fileCodeMerged.MergeBits(dataSetID, bitIndex);
+                    bitIndex += 9;
                     break;
 
                 default:
@@ -100,13 +104,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             }
 
             // 10 bits
-            fileCodeMerged = fileCodeMerged.MergeBits(acID, 10);
+            fileCodeMerged = fileCodeMerged.MergeBits(acID, bitIndex);
+            bitIndex += 10;
 
             // 8 bits
-            fileCodeMerged = fileCodeMerged.MergeBits(zoneID, 20);
+            fileCodeMerged = fileCodeMerged.MergeBits(zoneID, bitIndex);
+            bitIndex += 8;
 
             // 4 bits
-            fileCodeMerged = fileCodeMerged.MergeBits(mainType, 28);
+            fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
 
             fileCodeOutput.FileCode = (uint)fileCodeMerged;
 
@@ -162,6 +168,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             }
 
             long fileCodeMerged = 0;
+            var bitIndex = 0;
 
             switch (virtualPathData[3])
             {
@@ -170,6 +177,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
                     // 10 bits
                     fileCodeMerged = fileIDVal;
+                    bitIndex += 10;
                     break;
 
                 case "DataSet":
@@ -178,9 +186,11 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
                     // 1 bit
                     fileCodeMerged = fileTypeExtnVal;
+                    bitIndex++;
 
                     // 9 bits
-                    fileCodeMerged = fileCodeMerged.MergeBits(dataSetID, 1);
+                    fileCodeMerged = fileCodeMerged.MergeBits(dataSetID, bitIndex);
+                    bitIndex += 9;
                     break;
 
                 default:
@@ -189,10 +199,11 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             }
 
             // 10 bits
-            fileCodeMerged = fileCodeMerged.MergeBits(acID, 10);
+            fileCodeMerged = fileCodeMerged.MergeBits(acID, bitIndex);
+            bitIndex += 10;
 
             // 12 bits
-            fileCodeMerged = fileCodeMerged.MergeBits(zoneID, 20);
+            fileCodeMerged = fileCodeMerged.MergeBits(zoneID, bitIndex);
 
             fileCodeOutput.FileCode = (uint)fileCodeMerged;
             fileCodeOutput.FileTypeID = 208;
