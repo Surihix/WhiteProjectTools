@@ -66,6 +66,8 @@
             AppStatusStrip = new StatusStrip();
             AppStatusLabel = new ToolStripStatusLabel();
             FilelistManagerProgressBar = new ProgressBar();
+            FilelistTreeViewMenuStrip = new ContextMenuStrip(components);
+            CopyPathOption = new ToolStripMenuItem();
             GameGrpBox.SuspendLayout();
             CoreTabControl.SuspendLayout();
             FilelistToolsTabPage.SuspendLayout();
@@ -75,6 +77,7 @@
             ((System.ComponentModel.ISupportInitialize)FileIDNumUpDown).BeginInit();
             BatchModeTabPage.SuspendLayout();
             AppStatusStrip.SuspendLayout();
+            FilelistTreeViewMenuStrip.SuspendLayout();
             SuspendLayout();
             // 
             // GameGrpBox
@@ -470,6 +473,19 @@
             FilelistManagerProgressBar.Size = new Size(933, 23);
             FilelistManagerProgressBar.TabIndex = 3;
             // 
+            // FilelistTreeViewMenuStrip
+            // 
+            FilelistTreeViewMenuStrip.Items.AddRange(new ToolStripItem[] { CopyPathOption });
+            FilelistTreeViewMenuStrip.Name = "FilelistTreeViewMenuStrip";
+            FilelistTreeViewMenuStrip.Size = new Size(181, 48);
+            // 
+            // CopyPathOption
+            // 
+            CopyPathOption.Name = "CopyPathOption";
+            CopyPathOption.Size = new Size(180, 22);
+            CopyPathOption.Text = "Copy Path...";
+            CopyPathOption.Click += CopyPathOption_Click;
+            // 
             // CoreForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -494,6 +510,7 @@
             BatchModeTabPage.ResumeLayout(false);
             AppStatusStrip.ResumeLayout(false);
             AppStatusStrip.PerformLayout();
+            FilelistTreeViewMenuStrip.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -536,5 +553,7 @@
         private Label VirtualPathLabel;
         private Label FileIDLabel;
         private NumericUpDown FileIDNumUpDown;
+        private ContextMenuStrip FilelistTreeViewMenuStrip;
+        private ToolStripMenuItem CopyPathOption;
     }
 }

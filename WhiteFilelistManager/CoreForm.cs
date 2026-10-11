@@ -17,6 +17,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
         {
             FilelistTreeViewData.Clear();
             FilelistTreeView.Nodes.Clear();
+            FilelistTreeView.ContextMenuStrip = null;
         }
 
         public CoreForm()
@@ -166,6 +167,8 @@ namespace WhiteProjectTools.WhiteFilelistManager
                                     }
                                 }
                             }
+
+                            FilelistTreeView.ContextMenuStrip = FilelistTreeViewMenuStrip;
                         }));
                     }
                     catch (Exception errorOrEx)
@@ -303,6 +306,12 @@ namespace WhiteProjectTools.WhiteFilelistManager
 
                 EnableDisableGUI(true);
             }
+        }
+
+        private void CopyPathOption_Click(object sender, EventArgs e)
+        {
+            var selectedNode = FilelistTreeView.SelectedNode;
+            Clipboard.SetText(selectedNode.FullPath.Replace("\\", "/"));
         }
 
         private void ClearViewerBtn_Click(object sender, EventArgs e)
