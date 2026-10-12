@@ -44,16 +44,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             var mainType = 10;
 
-            int fileExtnVal;
-
-            if (fileExtn == ".scd")
-            {
-                fileExtnVal = 2;
-            }
-            else
-            {
-                fileExtnVal = 3;
-            }
+            var fileExtnVal = fileExtn == ".scd" ? 2 : 3;
 
             var soundDirID = PathGenMethods.DeriveNumFromString(virtualPathData[2]);
             var isValid = PathGenMethods.CheckDerivedNumber(soundDirID, 9999);
@@ -118,16 +109,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             var reserved = 0;
 
-            int fileExtnVal;
-
-            if (fileExtn == ".scd")
-            {
-                fileExtnVal = 2;
-            }
-            else
-            {
-                fileExtnVal = 3;
-            }
+            var fileExtnVal = fileExtn == ".scd" ? 2 : 3;
 
             var soundDirID = PathGenMethods.DeriveNumFromString(virtualPathData[2]);
             var isValid = PathGenMethods.CheckDerivedNumber(soundDirID, 9999);

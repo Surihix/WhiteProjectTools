@@ -64,6 +64,10 @@
         public static readonly string MotWeaponPath = "mot/weapon";
         #endregion
 
+        #region railcam directory
+        public static readonly string RailcamLocPath = "railcam/loc";
+        #endregion
+
         #region scene directories
         public static readonly string SceneAiPath = "scene/ai";
         public static readonly string SceneTalkPath = "scene/talk";

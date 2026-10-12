@@ -109,6 +109,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     fileCodeOutput = WhiteAcDir.ProcessAcPath(virtualPathData, virtualPath, gameID, zoneMappingDict);
                     break;
 
+                case "chr":
+                    if (virtualPathData.Length < 3)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
+
+                    fileCodeOutput = WhiteChrDir.ProcessChrPath(virtualPathData, virtualPath, gameID);
+                    break;
+
                 case "event":
                     if (generationType == GenerationType.single)
                     {
@@ -135,6 +144,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     }
 
                     fileCodeOutput = WhiteMovieDir.ProcessMoviePath(virtualPath);
+                    break;
+
+                case "railcam":
+                    if (virtualPathData.Length < 3)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
+
+                    fileCodeOutput = WhiteRailcamDir.ProcessRailcamPath(virtualPathData, virtualPath, gameID);
                     break;
 
                 case "sound":
