@@ -25,16 +25,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
             InitializeComponent();
             ClearViewer();
             AppStatusLabel.Text = "Manager Launched!";
-
-            WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
         }
-
-        private static readonly OpenFileDialog FilelistSelectOFD = new()
-        {
-            Filter = "Filelist file (*.bin)|*.bin",
-            AutoUpgradeEnabled = true,
-            Title = "Select a Filelist file"
-        };
 
         private Enumerators.GameCode GetWhiteGameCode()
         {
@@ -86,7 +77,14 @@ namespace WhiteProjectTools.WhiteFilelistManager
         private static readonly string _loadingNode = "loading...";
         private void LoadFilelistBtn_Click(object sender, EventArgs e)
         {
-            if (FilelistSelectOFD.ShowDialog() == DialogResult.OK)
+            var filelistSelectOFD = new OpenFileDialog()
+            {
+                Filter = "Filelist file (*.bin)|*.bin",
+                AutoUpgradeEnabled = true,
+                Title = "Select a Filelist file"
+            };
+
+            if (filelistSelectOFD.ShowDialog() == DialogResult.OK)
             {
                 ClearViewer();
                 AppStatusLabel.Text = "Loading filelist....";
@@ -95,6 +93,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                 StartProgressbar();
 
                 var gameCode = GetWhiteGameCode();
+                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
 
                 Task.Run(() =>
                 {
@@ -103,7 +102,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
 
                     try
                     {
-                        var filelistLoadData = FilelistLoader.LoadFilelist(gameCode, FilelistSelectOFD.FileName);
+                        var filelistLoadData = FilelistLoader.LoadFilelist(gameCode, filelistSelectOFD.FileName);
                         var filelistEntryV1Table = filelistLoadData.FilelistEntryV1Table;
                         var filelistEntryV2Table = filelistLoadData.FilelistEntryV2Table;
                         var filelistHeader = filelistLoadData.FilelistHeader;
@@ -322,7 +321,14 @@ namespace WhiteProjectTools.WhiteFilelistManager
 
         private void UnpkFilelistTxtBtn_Click(object sender, EventArgs e)
         {
-            if (FilelistSelectOFD.ShowDialog() == DialogResult.OK)
+            var filelistSelectOFD = new OpenFileDialog()
+            {
+                Filter = "Filelist file (*.bin)|*.bin",
+                AutoUpgradeEnabled = true,
+                Title = "Select a Filelist file"
+            };
+
+            if (filelistSelectOFD.ShowDialog() == DialogResult.OK)
             {
                 AppStatusLabel.Text = "Unpacking data to text files....";
 
@@ -330,6 +336,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                 StartProgressbar();
 
                 var gameCode = GetWhiteGameCode();
+                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
 
                 Task.Run(() =>
                 {
@@ -338,7 +345,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
 
                     try
                     {
-                        UnpackTypeD.UnpackFilelist(gameCode, FilelistSelectOFD.FileName);
+                        UnpackTypeD.UnpackFilelist(gameCode, filelistSelectOFD.FileName);
                         hasUnpacked = true;
                     }
                     catch (Exception errorOrEx)
@@ -375,13 +382,21 @@ namespace WhiteProjectTools.WhiteFilelistManager
 
         private void UnpkFilelistJsonBtn_Click(object sender, EventArgs e)
         {
-            if (FilelistSelectOFD.ShowDialog() == DialogResult.OK)
+            var filelistSelectOFD = new OpenFileDialog()
+            {
+                Filter = "Filelist file (*.bin)|*.bin",
+                AutoUpgradeEnabled = true,
+                Title = "Select a Filelist file"
+            };
+
+            if (filelistSelectOFD.ShowDialog() == DialogResult.OK)
             {
                 AppStatusLabel.Text = "Unpacking data to JSON file....";
 
                 var gameCode = GetWhiteGameCode();
                 EnableDisableGUI(false);
                 StartProgressbar();
+                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
 
                 Task.Run(() =>
                 {
@@ -390,7 +405,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
 
                     try
                     {
-                        UnpackTypeE.UnpackFilelistJson(gameCode, FilelistSelectOFD.FileName);
+                        UnpackTypeE.UnpackFilelistJson(gameCode, filelistSelectOFD.FileName);
                         hasUnpacked = true;
                     }
                     catch (Exception errorOrEx)
@@ -460,6 +475,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                 var gameCode = GetWhiteGameCode();
                 EnableDisableGUI(false);
                 StartProgressbar();
+                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
 
                 Task.Run(() =>
                 {
@@ -519,6 +535,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                 var gameCode = GetWhiteGameCode();
                 EnableDisableGUI(false);
                 StartProgressbar();
+                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
 
                 Task.Run(() =>
                 {
@@ -571,6 +588,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
             var fileID = (int)FileIDNumUpDown.Value;
             EnableDisableGUI(false);
             StartProgressbar();
+            WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
 
             Task.Run(() =>
             {

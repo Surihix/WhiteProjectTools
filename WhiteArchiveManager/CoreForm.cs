@@ -17,7 +17,6 @@ namespace WhiteProjectTools.WhiteArchiveManager
 
             LoggingMethods.IsOnThread = false;
             LoggingMethods.StatusTxtBoxObject = StatusTxtBox;
-            WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
 
             LoggingMethods.LogStatus("Archive Manager launched!");
         }
@@ -116,10 +115,11 @@ namespace WhiteProjectTools.WhiteArchiveManager
                 LoggingMethods.LogStatus("");
                 EnableDisableGUI(false);
                 StartProgressbar();
+                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+                LoggingMethods.IsOnThread = true;
 
                 Task.Run(() =>
                 {
-                    LoggingMethods.IsOnThread = true;
                     var taskErrorException = new TaskErrorException();
                     var hasUnpacked = false;
 
@@ -162,19 +162,20 @@ namespace WhiteProjectTools.WhiteArchiveManager
             }
         }
 
-        private static OpenFileDialog FilelistSelectDialog = new() 
-        { 
-            Filter = "Filelist file (*.bin)|*.bin", 
-            AutoUpgradeEnabled = true, 
-            Title = "Select a Filelist file" 
-        };
         private void UnpkArchiveBtn_Click(object sender, EventArgs e)
         {
             var filelistFile = string.Empty;
             var whiteArchiveFile = string.Empty;
             var hasSelectedBoth = false;
 
-            if (FilelistSelectDialog.ShowDialog() == DialogResult.OK)
+            var filelistSelectOFD = new OpenFileDialog()
+            {
+                Filter = "Filelist file (*.bin)|*.bin",
+                AutoUpgradeEnabled = true,
+                Title = "Select a Filelist file"
+            };
+
+            if (filelistSelectOFD.ShowDialog() == DialogResult.OK)
             {
                 var whiteArchiveSelect = new OpenFileDialog()
                 {
@@ -185,7 +186,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
 
                 if (whiteArchiveSelect.ShowDialog() == DialogResult.OK)
                 {
-                    filelistFile = FilelistSelectDialog.FileName;
+                    filelistFile = filelistSelectOFD.FileName;
                     whiteArchiveFile = whiteArchiveSelect.FileName;
                     hasSelectedBoth = true;
                 }
@@ -198,6 +199,8 @@ namespace WhiteProjectTools.WhiteArchiveManager
                 LoggingMethods.LogStatus("");
                 EnableDisableGUI(false);
                 StartProgressbar();
+                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+                LoggingMethods.IsOnThread = true;
 
                 Task.Run(() =>
                 {
@@ -262,7 +265,14 @@ namespace WhiteProjectTools.WhiteArchiveManager
             var archiveDir = string.Empty;
             var hasSelectedBoth = false;
 
-            if (FilelistSelectDialog.ShowDialog() == DialogResult.OK)
+            var filelistSelectOFD = new OpenFileDialog()
+            {
+                Filter = "Filelist file (*.bin)|*.bin",
+                AutoUpgradeEnabled = true,
+                Title = "Select a Filelist file"
+            };
+
+            if (filelistSelectOFD.ShowDialog() == DialogResult.OK)
             {
                 var archiveDirSelect = new FolderBrowserDialog()
                 {
@@ -273,7 +283,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
 
                 if (archiveDirSelect.ShowDialog() == DialogResult.OK)
                 {
-                    filelistFile = FilelistSelectDialog.FileName;
+                    filelistFile = filelistSelectOFD.FileName;
                     archiveDir = archiveDirSelect.SelectedPath;
                     hasSelectedBoth = true;
                 }
@@ -286,6 +296,8 @@ namespace WhiteProjectTools.WhiteArchiveManager
                 LoggingMethods.LogStatus("");
                 EnableDisableGUI(false);
                 StartProgressbar();
+                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+                LoggingMethods.IsOnThread = true;
 
                 Task.Run(() =>
                 {

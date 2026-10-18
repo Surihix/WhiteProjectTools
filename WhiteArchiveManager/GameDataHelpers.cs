@@ -159,7 +159,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
             SharedMethods.IfDirExistsDel(unpackedMovieDir);
             Directory.CreateDirectory(unpackedMovieDir);
 
-            var movieItemsDbFile = Path.Combine(gameDataDir, "db", "resident", $"movie_items{movieSuffix}.{platformSuffix}.wdb");
+            var movieItemsDbFile = Path.Combine(unpackedDir, "db", "resident", $"movie_items{movieSuffix}.{platformSuffix}.wdb");
 
             using (var movieItemsDbReader = new BinaryReader(File.Open(movieItemsDbFile, FileMode.Open, FileAccess.Read)))
             {
@@ -200,7 +200,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
                     var currentMoviePos = movieItemsDbReader.ReadBytesInt64(true);
 
                     var currentWMPFile = Path.Combine(movieDir, $"{currentWMPName}{movieSuffix}.{platformSuffix}.wmp");
-                    var currentMovieFile = Path.Combine(unpackedMovieDir, $"{currentMovieName}{movieSuffix}.{platformSuffix}.{movieExtn}");
+                    var currentMovieFile = Path.Combine(unpackedMovieDir, $"{currentMovieName}{movieSuffix}.{movieExtn}");
 
                     if (File.Exists(currentWMPFile))
                     {
@@ -305,6 +305,17 @@ namespace WhiteProjectTools.WhiteArchiveManager
                 {
                     SharedMethods.ErrorInTask($"Missing core file:\n{currentCoreFile}");
                 }
+
+                if (Path.GetFileName(currentCoreFile).StartsWith("filelist2"))
+                {
+                    CheckLRFilelistPaths(gameCode, currentCoreFile);
+                    continue;
+                }
+
+                if (Path.GetFileName(currentCoreFile).StartsWith("movielist"))
+                {
+                    CheckLRFilelistPaths(gameCode, currentCoreFile);
+                }
             }
 
             var unpackedDir = Path.Combine(gameDataDir, "game_unpacked");
@@ -368,6 +379,32 @@ namespace WhiteProjectTools.WhiteArchiveManager
                     }
                 }
             }
+        }
+
+        private static void CheckLRFilelistPaths(GameCode gameCode, string currentCoreFile)
+        {
+            UnpackTypePaths.UnpackFilelistPaths(gameCode, currentCoreFile);
+            var unpackedPathsTxt = Path.Combine(Path.GetDirectoryName(currentCoreFile), $"{Path.GetFileName(currentCoreFile)}.txt");
+
+            using (var pathsReader = new StreamReader(unpackedPathsTxt))
+            {
+                while (!pathsReader.EndOfStream)
+                {
+                    var currentPathData = pathsReader.ReadLine().Split(':');
+
+                    if (currentPathData[0] == "end")
+                    {
+                        break;
+                    }
+
+                    if (currentPathData[3].StartsWith("../"))
+                    {
+                        SharedMethods.ErrorInTask($"Detected invalid path '{currentPathData[3]}' in core file:\n{currentCoreFile}");
+                    }
+                }
+            }
+
+            SharedMethods.IfFileExistsDel(unpackedPathsTxt);
         }
 
         private static void MoveDirectory(string srcDirToMove, string destDir)
