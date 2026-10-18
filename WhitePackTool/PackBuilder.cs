@@ -27,14 +27,31 @@ namespace WhiteProjectTools.WhitePackTool
                     var packOrderJsonData = JsonSerializer.Deserialize<Support.Structures.JsonStructures.PackOrderJsonData>(jsonFileData, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
 
                     filesToPackNames = new string[packOrderJsonData.PackedFiles.Length];
-                    ProcessOrderDataToArray(packOrderJsonData.PackedFiles, ref filesToPackNames);
+                    for (int i = 0; i < packOrderJsonData.PackedFiles.Length; i++)
+                    {
+                        filesToPackNames[i] = packOrderJsonData.PackedFiles[i];
+                    }
                 }
                 else
                 {
                     var txtFileData = File.ReadAllLines(packOrderFile);
+                    var dataSplitChar = new string[] { " |-| " };
 
-                    filesToPackNames = new string[txtFileData.Length];
-                    ProcessOrderDataToArray(txtFileData, ref filesToPackNames);
+                    filesToPackNames = new string[txtFileData.Length - 1];
+                    var j = 0;
+
+                    for (int i = 0; i < txtFileData.Length; i++)
+                    {
+                        if (i == 0)
+                        {
+                            continue;
+                        }
+
+                        var currentTxtLineData = txtFileData[i].Split(dataSplitChar, StringSplitOptions.None);
+
+                        filesToPackNames[j] = $"{currentTxtLineData[0]}.{currentTxtLineData[1]}";
+                        j++;
+                    }
                 }
             }
             else

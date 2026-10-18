@@ -82,7 +82,7 @@ namespace WhiteProjectTools.WhitePackTool
         }
 
 
-        private static string? SetPackName()
+        private static string SetPackName()
         {
             var packName = string.Empty;
 
@@ -124,7 +124,7 @@ namespace WhiteProjectTools.WhitePackTool
         }
 
 
-        private static string? ProcessPackOrder()
+        private static string ProcessPackOrder()
         {
             var packOrderFile = string.Empty;
 
