@@ -168,6 +168,73 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified virtual path is unsupported or invalid!\nSpecified Path:\n{virtualPath}");
             }
 
+            var chrCategoryVal = ChrCategoryDict[virtualPathData[1]];
+
+            var skNameSplit = virtualPathData[2].Split('_');
+
+            if (skNameSplit.Length < 3)
+            {
+                SharedMethods.ErrorInTask($"Specified sk path is invalid!\nSpecified Path:\n{virtualPath}");
+            }
+
+            var modelID = PathGenMethods.DeriveNumFromString(skNameSplit[1]);
+            isValid = PathGenMethods.CheckDerivedNumber(modelID, 999);
+
+            if (!isValid)
+            {
+                SharedMethods.ErrorInTask($"Specified sk path's model ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+            }
+
+            int letterIndexVal;
+            int letterID;
+
+            if (virtualPathData[3].StartsWith("lsdpack"))
+            {
+                letterIndexVal = 0;
+                letterID = 10;
+            }
+            else
+            {
+                if (PathGenConstants.LettersList.Contains(virtualPathData[3][0]))
+                {
+                    letterIndexVal = Array.IndexOf(PathGenConstants.LettersList, virtualPathData[3][0]);
+                    letterID = PathGenMethods.DeriveNumFromString(virtualPathData[3]);
+
+                    isValid = PathGenMethods.CheckDerivedNumber(letterID, 9);
+
+                    if (!isValid)
+                    {
+                        SharedMethods.ErrorInTask($"Specified letter ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                    }
+                }
+                else
+                {
+                    letterIndexVal = 0;
+                    letterID = 0;
+                }
+            }
+
+            long fileCodeMerged = 0;
+            var bitIndex = 0;
+
+            // 5 bits
+            fileCodeMerged = fileCodeMerged.MergeBits(letterID, bitIndex);
+            bitIndex += 5;
+
+            // 8 bits
+            fileCodeMerged = fileCodeMerged.MergeBits(letterIndexVal, bitIndex);
+            bitIndex += 8;
+
+            // 10 bits
+            fileCodeMerged = fileCodeMerged.MergeBits(modelID, bitIndex);
+            bitIndex += 10;
+
+            // 9 bits
+            fileCodeMerged = fileCodeMerged.MergeBits(chrCategoryVal, bitIndex);
+
+            fileCodeOutput.FileCode = (uint)fileCodeMerged;
+            fileCodeOutput.FileTypeID = 32;
+
             return fileCodeOutput;
         }
         #endregion
