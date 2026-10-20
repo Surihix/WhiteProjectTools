@@ -173,7 +173,12 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     break;
 
                 case "vfx":
-                    SharedMethods.ErrorInTask("Unimplemented!");
+                    if (virtualPathData.Length < 3)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
+
+                    fileCodeOutput = WhiteVfxDir.ProcessVfxPath(virtualPathData, virtualPath, gameID, fileID);
                     break;
 
                 case "zone":

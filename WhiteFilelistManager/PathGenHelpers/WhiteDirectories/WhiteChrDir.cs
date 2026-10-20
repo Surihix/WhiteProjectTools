@@ -72,7 +72,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             if (!isValid)
             {
-                SharedMethods.ErrorInTask($"Specified model ID is too large!\nSpecified Path:\n{virtualPath}");
+                SharedMethods.ErrorInTask($"Specified model ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
             }
 
             var fileExtnVal = fileExtn == ".imgb" ? 0 : 1;
@@ -145,7 +145,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             if (!isValid)
             {
-                SharedMethods.ErrorInTask($"Specified model ID is too large!\nSpecified Path:\n{virtualPath}");
+                SharedMethods.ErrorInTask($"Specified model ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
             }
 
             var fileExtnVal = 0;
@@ -248,7 +248,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             if (!isValid)
             {
-                SharedMethods.ErrorInTask($"Specified model ID is too large!\nSpecified Path:\n{virtualPath}");
+                SharedMethods.ErrorInTask($"Specified model ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
             }
 
             var fileExtnVal = fileExtn == ".imgb" ? 0 : 1;

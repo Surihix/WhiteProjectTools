@@ -55,6 +55,18 @@ namespace WhiteProjectTools.WhiteFilelistManager
             FilelistManagerProgressBar.Style = ProgressBarStyle.Blocks;
         }
 
+        private static void HandleWhiteBinToolsLogger(bool shouldRegister)
+        {
+            if (shouldRegister)
+            {
+                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+            }
+            else
+            {
+                WhiteBinToolsLogger.LogWritten -= LoggingMethods.LogStatus;
+            }
+        }
+
         private GameID GetID()
         {
             if (XIIIRadioBtn.Checked)
@@ -93,7 +105,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                 StartProgressbar();
 
                 var gameCode = GetWhiteGameCode();
-                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+                HandleWhiteBinToolsLogger(true);
 
                 Task.Run(() =>
                 {
@@ -183,6 +195,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                             {
                                 AppStatusLabel.Text = "Loaded filelist!";
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -193,6 +206,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                                 MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
                                 AppStatusLabel.Text = "Failed to load filelist!";
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -336,7 +350,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                 StartProgressbar();
 
                 var gameCode = GetWhiteGameCode();
-                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+                HandleWhiteBinToolsLogger(true);
 
                 Task.Run(() =>
                 {
@@ -362,6 +376,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                                 MessageBox.Show("Selected filelist is now unpacked as text files", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                                 AppStatusLabel.Text = "Unpacked filelist data to text files!";
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -372,6 +387,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                                 MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
                                 AppStatusLabel.Text = "Failed to unpack filelist!";
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -396,7 +412,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                 var gameCode = GetWhiteGameCode();
                 EnableDisableGUI(false);
                 StartProgressbar();
-                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+                HandleWhiteBinToolsLogger(true);
 
                 Task.Run(() =>
                 {
@@ -422,6 +438,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                                 MessageBox.Show("Selected filelist is now unpacked as JSON file", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                                 AppStatusLabel.Text = "Unpacked filelist data to JSON file!";
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -432,6 +449,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                                 MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
                                 AppStatusLabel.Text = "Failed to unpack filelist!";
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -475,7 +493,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                 var gameCode = GetWhiteGameCode();
                 EnableDisableGUI(false);
                 StartProgressbar();
-                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+                HandleWhiteBinToolsLogger(true);
 
                 Task.Run(() =>
                 {
@@ -501,6 +519,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                                 MessageBox.Show("Selected directory with text files is now repacked as a filelist", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                                 AppStatusLabel.Text = "Repacked filelist data from text files!";
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -511,6 +530,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                                 MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
                                 AppStatusLabel.Text = "Failed to repack filelist!";
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -535,7 +555,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                 var gameCode = GetWhiteGameCode();
                 EnableDisableGUI(false);
                 StartProgressbar();
-                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+                HandleWhiteBinToolsLogger(true);
 
                 Task.Run(() =>
                 {
@@ -561,6 +581,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                                 MessageBox.Show("Selected JSON file is now repacked as a filelist", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                                 AppStatusLabel.Text = "Repacked filelist data from JSON file!";
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -571,6 +592,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                                 MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
                                 AppStatusLabel.Text = "Failed to repack filelist!";
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }

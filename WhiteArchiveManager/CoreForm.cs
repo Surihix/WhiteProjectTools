@@ -39,6 +39,18 @@ namespace WhiteProjectTools.WhiteArchiveManager
             ArchiveManagerProgressBar.Style = ProgressBarStyle.Blocks;
         }
 
+        private static void HandleWhiteBinToolsLogger(bool shouldRegister)
+        {
+            if (shouldRegister)
+            {
+                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+            }
+            else
+            {
+                WhiteBinToolsLogger.LogWritten -= LoggingMethods.LogStatus;
+            }
+        }
+
         private GameID GetID()
         {
             if (XIIIRadioBtn.Checked)
@@ -115,7 +127,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
                 LoggingMethods.LogStatus("");
                 EnableDisableGUI(false);
                 StartProgressbar();
-                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+                HandleWhiteBinToolsLogger(true);
                 LoggingMethods.IsOnThread = true;
 
                 Task.Run(() =>
@@ -143,6 +155,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
                                 LoggingMethods.LogStatus("Finished unpacking game data!");
                                 LoggingMethods.IsOnThread = false;
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -154,6 +167,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
                                 LoggingMethods.LogStatus("Failed to unpack game data!");
                                 LoggingMethods.IsOnThread = false;
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -199,7 +213,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
                 LoggingMethods.LogStatus("");
                 EnableDisableGUI(false);
                 StartProgressbar();
-                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+                HandleWhiteBinToolsLogger(true);
                 LoggingMethods.IsOnThread = true;
 
                 Task.Run(() =>
@@ -240,6 +254,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
                                 LoggingMethods.LogStatus("Finished unpacking archive!");
                                 LoggingMethods.IsOnThread = false;
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -251,6 +266,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
                                 LoggingMethods.LogStatus("Failed to unpack archive!");
                                 LoggingMethods.IsOnThread = false;
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -259,7 +275,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
             }
         }
 
-        private void GenerateArchiveBtn_Click(object sender, EventArgs e)
+        private void BuildArchiveBtn_Click(object sender, EventArgs e)
         {
             var filelistFile = string.Empty;
             var archiveDir = string.Empty;
@@ -296,7 +312,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
                 LoggingMethods.LogStatus("");
                 EnableDisableGUI(false);
                 StartProgressbar();
-                WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+                HandleWhiteBinToolsLogger(true);
                 LoggingMethods.IsOnThread = true;
 
                 Task.Run(() =>
@@ -337,6 +353,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
                                 LoggingMethods.LogStatus("Finished generating archive!");
                                 LoggingMethods.IsOnThread = false;
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }
@@ -348,6 +365,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
                                 LoggingMethods.LogStatus("Failed to generate archive!");
                                 LoggingMethods.IsOnThread = false;
                                 EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
                                 StopProgressbar();
                             });
                         }

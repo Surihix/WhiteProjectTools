@@ -1,6 +1,199 @@
-﻿namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
+﻿using WhiteProjectTools.Support;
+using WhiteProjectTools.WhiteFilelistManager.Support.Structures;
+using static WhiteProjectTools.WhiteFilelistManager.Support.Structures.ManagerFlags;
+
+namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 {
     internal class WhiteVfxDir
     {
+        private static readonly List<string> _validExtensions = new()
+        {
+            ".imgb", ".xfv"
+        };
+
+        public static FileCodeOutput ProcessVfxPath(string[] virtualPathData, string virtualPath, GameID gameID, int fileID)
+        {
+            if (gameID == GameID.xiii)
+            {
+                return VfxPathXIII(virtualPathData, virtualPath, fileID);
+            }
+            else
+            {
+                return VfxPathXIII2LR(virtualPathData, virtualPath, fileID);
+            }
+        }
+
+        private static readonly Dictionary<char, int> VfxChrCategoryDict = new()
+        {
+            { 'c', 2 },
+            { 'f', 5 },
+            { 'm', 12 },
+            { 'n', 13 },
+            { 's', 18 },
+            { 'w', 22 }
+        };
+
+        #region XIII
+        private static FileCodeOutput VfxPathXIII(string[] virtualPathData, string virtualPath, int fileID)
+        {
+            var fileCodeOutput = new FileCodeOutput();
+
+            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
+            var fileExtn = Path.GetExtension(virtualPath);
+
+            if (!_validExtensions.Contains(fileExtn))
+            {
+                SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
+            }
+
+            int mainType;
+            int fileExtnVal;
+            bool isValid;
+
+            long fileCodeMerged = 0;
+            var bitIndex = 0;
+
+            switch (startingPortion)
+            {
+                case "vfx/ac":
+                case "vfx/event":
+                    mainType = 130;
+
+                    var categoryVal = 8;
+                    var vfxFileID = fileID;
+
+                    isValid = PathGenMethods.CheckDerivedNumber(vfxFileID, 4095);
+
+                    if (!isValid)
+                    {
+                        SharedMethods.ErrorInTask($"Specified vfx ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                    }
+
+                    // 12 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(vfxFileID, bitIndex);
+                    bitIndex += 12;
+
+                    // 8 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+                    bitIndex += 8;
+
+                    // 4 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                    bitIndex += 4;
+
+                    // 8 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                    fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                    break;
+
+                case "vfx/chr":
+                    mainType = 1;
+
+                    var chrCategoryIdentifier = virtualPathData[2][0];
+
+                    if (!VfxChrCategoryDict.ContainsKey(chrCategoryIdentifier))
+                    {
+                        SharedMethods.ErrorInTask($"Unable to determine category from the filename. check if the vfx filename, starts with a valid category string!\nSpecified Path:\n{virtualPath}");
+                    }
+
+                    var chrCategoryVal = VfxChrCategoryDict[chrCategoryIdentifier];
+
+                    var modelID = PathGenMethods.DeriveNumFromString(virtualPathData[2]);
+                    isValid = PathGenMethods.CheckDerivedNumber(modelID, 999);
+
+                    if (!isValid)
+                    {
+                        SharedMethods.ErrorInTask($"Specified model ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                    }
+
+                    fileExtnVal = fileExtn == ".imgb" ? 2 : 3;
+
+                    var vID = PathGenMethods.DeriveNumFromString(virtualPathData[3]);
+                    isValid = PathGenMethods.CheckDerivedNumber(vID, 999);
+
+                    if (!isValid)
+                    {
+                        SharedMethods.ErrorInTask($"Specified 'v' ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                    }
+
+                    // 8 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(vID, bitIndex);
+                    bitIndex += 8;
+
+                    // 5 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(fileExtnVal, bitIndex);
+                    bitIndex += 5;
+
+                    // 10 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(modelID, bitIndex);
+                    bitIndex += 10;
+
+                    // 5 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(chrCategoryVal, bitIndex);
+                    bitIndex += 5;
+
+                    // 4 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                    fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                    break;
+
+                case "vfx/field":
+                    mainType = 3;
+
+                    var locID = PathGenMethods.DeriveNumFromString(virtualPathData[2]);
+                    isValid = PathGenMethods.CheckDerivedNumber(locID, 255);
+
+                    if (!isValid)
+                    {
+                        SharedMethods.ErrorInTask($"Specified loc ID is too large!\nSpecified Path:\n{virtualPath}");
+                    }
+
+                    var mID = PathGenMethods.DeriveNumFromString(virtualPathData[3]);
+                    isValid = PathGenMethods.CheckDerivedNumber(mID, 999);
+
+                    if (!isValid)
+                    {
+                        SharedMethods.ErrorInTask($"Specified 'm' ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                    }
+
+                    fileExtnVal = fileExtn == ".imgb" ? 2 : 3;
+
+                    // 8 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(fileExtnVal, bitIndex);
+                    bitIndex += 8;
+
+                    // 12 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(mID, bitIndex);
+                    bitIndex += 12;
+
+                    // 8 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(locID, bitIndex);
+                    bitIndex += 8;
+
+                    // 4 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                    fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                    break;
+
+                default:
+                    SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
+                    break;
+            }
+
+            return fileCodeOutput;
+        }
+        #endregion
+
+        #region XIII-2 and XIII-LR
+        private static FileCodeOutput VfxPathXIII2LR(string[] virtualPathData, string virtualPath, int fileID)
+        {
+            var fileCodeOutput = new FileCodeOutput();
+
+            return fileCodeOutput;
+        }
+        #endregion
     }
 }

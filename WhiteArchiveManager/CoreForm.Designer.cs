@@ -39,7 +39,7 @@
             UnpackGameDataBtn = new Button();
             StatusLabel = new Label();
             StatusTxtBox = new TextBox();
-            GenerateArchiveBtn = new Button();
+            BuildArchiveBtn = new Button();
             ArchiveManagerProgressBar = new ProgressBar();
             VoGrpBox = new GroupBox();
             JpnVoRadioBtn = new RadioButton();
@@ -147,7 +147,7 @@
             // 
             // UnpackGameDataBtn
             // 
-            UnpackGameDataBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point);
+            UnpackGameDataBtn.Font = new Font("Segoe UI", 9.75F);
             UnpackGameDataBtn.Location = new Point(140, 98);
             UnpackGameDataBtn.Name = "UnpackGameDataBtn";
             UnpackGameDataBtn.Size = new Size(205, 41);
@@ -168,7 +168,7 @@
             // StatusTxtBox
             // 
             StatusTxtBox.BackColor = SystemColors.Window;
-            StatusTxtBox.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point);
+            StatusTxtBox.Font = new Font("Segoe UI", 9.75F);
             StatusTxtBox.Location = new Point(12, 277);
             StatusTxtBox.Multiline = true;
             StatusTxtBox.Name = "StatusTxtBox";
@@ -177,16 +177,16 @@
             StatusTxtBox.Size = new Size(751, 126);
             StatusTxtBox.TabIndex = 9;
             // 
-            // GenerateArchiveBtn
+            // BuildArchiveBtn
             // 
-            GenerateArchiveBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point);
-            GenerateArchiveBtn.Location = new Point(23, 85);
-            GenerateArchiveBtn.Name = "GenerateArchiveBtn";
-            GenerateArchiveBtn.Size = new Size(205, 41);
-            GenerateArchiveBtn.TabIndex = 10;
-            GenerateArchiveBtn.Text = "Generate Archive";
-            GenerateArchiveBtn.UseVisualStyleBackColor = true;
-            GenerateArchiveBtn.Click += GenerateArchiveBtn_Click;
+            BuildArchiveBtn.Font = new Font("Segoe UI", 9.75F);
+            BuildArchiveBtn.Location = new Point(23, 85);
+            BuildArchiveBtn.Name = "BuildArchiveBtn";
+            BuildArchiveBtn.Size = new Size(205, 41);
+            BuildArchiveBtn.TabIndex = 10;
+            BuildArchiveBtn.Text = "Build Archive";
+            BuildArchiveBtn.UseVisualStyleBackColor = true;
+            BuildArchiveBtn.Click += BuildArchiveBtn_Click;
             // 
             // ArchiveManagerProgressBar
             // 
@@ -256,7 +256,7 @@
             // ArchiveGrpBox
             // 
             ArchiveGrpBox.Controls.Add(UnpkArchiveBtn);
-            ArchiveGrpBox.Controls.Add(GenerateArchiveBtn);
+            ArchiveGrpBox.Controls.Add(BuildArchiveBtn);
             ArchiveGrpBox.Location = new Point(509, 69);
             ArchiveGrpBox.Name = "ArchiveGrpBox";
             ArchiveGrpBox.Size = new Size(254, 158);
@@ -266,7 +266,7 @@
             // 
             // UnpkArchiveBtn
             // 
-            UnpkArchiveBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point);
+            UnpkArchiveBtn.Font = new Font("Segoe UI", 9.75F);
             UnpkArchiveBtn.Location = new Point(23, 38);
             UnpkArchiveBtn.Name = "UnpkArchiveBtn";
             UnpkArchiveBtn.Size = new Size(205, 41);
@@ -316,7 +316,7 @@
         private RadioButton X360RadioBtn;
         private Label StatusLabel;
         private TextBox StatusTxtBox;
-        private Button GenerateArchiveBtn;
+        private Button BuildArchiveBtn;
         private ProgressBar ArchiveManagerProgressBar;
         private GroupBox VoGrpBox;
         private RadioButton EnVoRadioBtn;
