@@ -65,9 +65,9 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             }
 
             var acID = PathGenMethods.DeriveNumFromString(virtualPathData[2]);
-            var isValidID = PathGenMethods.CheckDerivedNumber(acID, 999);
+            var isValid = PathGenMethods.CheckDerivedNumber(acID, 999);
 
-            if (!isValidID)
+            if (!isValid)
             {
                 SharedMethods.ErrorInTask($"Specified ac ID is not specified or invalid!\nSpecified Path:\n{virtualPath}");
             }
@@ -87,7 +87,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
                 case "DataSet":
                     var fileExtnVal = fileExtn == ".imgb" ? 1 : 0;
-                    var dataSetID = GetDataSetID(virtualPathData[4], virtualPath);
+                    var dataSetID = PathGenMethods.GetDataSetID(virtualPathData[4], virtualPath);
 
                     // 1 bit
                     fileCodeMerged = fileExtnVal;
@@ -160,9 +160,9 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             }
 
             var acID = PathGenMethods.DeriveNumFromString(virtualPathData[2]);
-            var isValidID = PathGenMethods.CheckDerivedNumber(acID, 999);
+            var isValid = PathGenMethods.CheckDerivedNumber(acID, 999);
 
-            if (!isValidID)
+            if (!isValid)
             {
                 SharedMethods.ErrorInTask($"Specified ac ID is not specified or invalid!\nSpecified Path:\n{virtualPath}");
             }
@@ -182,7 +182,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
                 case "DataSet":
                     var fileExtnVal = fileExtn == ".imgb" ? 1 : 0;
-                    var dataSetID = GetDataSetID(virtualPathData[4], virtualPath);
+                    var dataSetID = PathGenMethods.GetDataSetID(virtualPathData[4], virtualPath);
 
                     // 1 bit
                     fileCodeMerged = fileExtnVal;
@@ -211,22 +211,5 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             return fileCodeOutput;
         }
         #endregion
-
-        private static int GetDataSetID(string fileName, string virtualPath)
-        {
-            if (!PathGenConstants.LettersList.Contains(fileName[0]))
-            {
-                SharedMethods.ErrorInTask($"Unable to get letter from filename!\nSpecified Path:\n{virtualPath}");
-            }
-
-            var numInFileName = PathGenMethods.DeriveNumFromString(fileName);
-
-            if (numInFileName == -1)
-            {
-                SharedMethods.ErrorInTask($"Unable to get letter from filename!\nSpecified Path:\n{virtualPath}");
-            }
-
-            return (Array.IndexOf(PathGenConstants.LettersList, fileName[0]) * 100) + numInFileName + 2;
-        }
     }
 }

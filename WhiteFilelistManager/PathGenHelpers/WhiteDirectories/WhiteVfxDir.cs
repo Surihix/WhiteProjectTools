@@ -364,44 +364,46 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                     fileCodeOutput.FileCode = (uint)fileCodeMerged;
                     fileCodeOutput.FileTypeID = 128;
                 }
-
-                var locID = PathGenMethods.DeriveNumFromString(virtualPathData[2]);
-                isValid = PathGenMethods.CheckDerivedNumber(locID, 998);
-
-                if (!isValid)
+                else
                 {
-                    SharedMethods.ErrorInTask($"Specified loc ID is too large!\nSpecified Path:\n{virtualPath}");
+                    var locID = PathGenMethods.DeriveNumFromString(virtualPathData[2]);
+                    isValid = PathGenMethods.CheckDerivedNumber(locID, 998);
+
+                    if (!isValid)
+                    {
+                        SharedMethods.ErrorInTask($"Specified loc ID is too large!\nSpecified Path:\n{virtualPath}");
+                    }
+
+                    if (gameID == GameID.xiiilr)
+                    {
+                        locID--;
+                        locID = locID < 0 ? 0 : locID;
+                    }
+
+                    var mID = PathGenMethods.DeriveNumFromString(virtualPathData[3]);
+                    isValid = PathGenMethods.CheckDerivedNumber(mID, 999);
+
+                    if (!isValid)
+                    {
+                        SharedMethods.ErrorInTask($"Specified 'm' ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                    }
+
+                    fileExtnVal = fileExtn == ".imgb" ? 2 : 3;
+
+                    // 8 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(fileExtnVal, bitIndex);
+                    bitIndex += 8;
+
+                    // 12 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(mID, bitIndex);
+                    bitIndex += 12;
+
+                    // 12 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(locID, bitIndex);
+
+                    fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                    fileCodeOutput.FileTypeID = 48;
                 }
-
-                if (gameID == GameID.xiiilr)
-                {
-                    locID--;
-                    locID = locID < 0 ? 0 : locID;
-                }
-
-                var mID = PathGenMethods.DeriveNumFromString(virtualPathData[3]);
-                isValid = PathGenMethods.CheckDerivedNumber(mID, 999);
-
-                if (!isValid)
-                {
-                    SharedMethods.ErrorInTask($"Specified 'm' ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
-                }
-
-                fileExtnVal = fileExtn == ".imgb" ? 2 : 3;
-
-                // 8 bits
-                fileCodeMerged = fileCodeMerged.MergeBits(fileExtnVal, bitIndex);
-                bitIndex += 8;
-
-                // 12 bits
-                fileCodeMerged = fileCodeMerged.MergeBits(mID, bitIndex);
-                bitIndex += 12;
-
-                // 12 bits
-                fileCodeMerged = fileCodeMerged.MergeBits(locID, bitIndex);
-
-                fileCodeOutput.FileCode = (uint)fileCodeMerged;
-                fileCodeOutput.FileTypeID = 48;
             }
 
             return fileCodeOutput;

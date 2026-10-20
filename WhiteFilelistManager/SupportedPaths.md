@@ -21,7 +21,6 @@ N.B: Set the Game to XIII in the tool.
 | mot/weapon | ..bin files | |
 | railcam/loc### | .xwp files | |
 | sound/pack | .scd and .wpd files | requires id to be specified |
-| sys/x360/savedata/etc/saveicon | .gtex and .imgb files | |
 | vfx/ac | .imgb and .xfv files | requires id to be specified |
 | vfx/chr | .imgb and .xfv files | |
 | vfx/event | .imgb and .xfv files | requires id to be specified |
@@ -53,8 +52,6 @@ N.B: Set the Game to XIII-2 in the tool.
 | movie_win | .bik files | |
 | railcam/loc#### | .xwp files | |
 | sound/pack | .scd and .wpd files | requires id to be specified |
-| sys/dlc/key | key00000000.dat | should have this exact filename |
-| sys/x360/savedata/us/saveicon | .imgb files | |
 | vfx/ac | .imgb and .xfv files | requires id to be specified |
 | vfx/chr | .imgb and .xfv files | |
 | vfx/event | .imgb and .xfv files | requires id to be specified |
@@ -84,8 +81,6 @@ N.B: Set the Game to XIII-LR in the tool.
 | mot/weapon | ..bin files | |
 | movie | .bik files | |
 | sound/pack | .scd and .wpd files | requires id to be specified |
-| sys/dlc/key | key00000000.dat | should have this exact filename |
-| sys/ps3/savedata/us/saveicon | .png files | |
 | vfx/chr | .imgb and .xfv files | |
 | vfx/event | .imgb and .xfv files | requires id to be specified |
 | vfx/field | .imgb and .xfv files | |

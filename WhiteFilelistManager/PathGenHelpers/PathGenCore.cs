@@ -128,8 +128,12 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                         zoneMappingDict = _ZoneIDMappingDictBatch;
                     }
 
+                    if (virtualPathData.Length < 5)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
 
-                    SharedMethods.ErrorInTask("Unimplemented!");
+                    fileCodeOutput = WhiteEventDir.ProcessEventPath(virtualPathData, virtualPath, gameID, zoneMappingDict);
                     break;
 
                 case "mot":

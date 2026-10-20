@@ -658,6 +658,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                     {
                         BeginInvoke(() =>
                         {
+                            MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
                             AppStatusLabel.Text = "Failed to generate JSON output!";
                             EnableDisableGUI(true);
                             StopProgressbar();

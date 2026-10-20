@@ -167,6 +167,23 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             return zoneMappingDict;
         }
 
+        public static int GetDataSetID(string fileName, string virtualPath)
+        {
+            if (!PathGenConstants.LettersList.Contains(fileName[0]))
+            {
+                SharedMethods.ErrorInTask($"Unable to get letter from filename!\nSpecified Path:\n{virtualPath}");
+            }
+
+            var numInFileName = PathGenMethods.DeriveNumFromString(fileName);
+
+            if (numInFileName == -1)
+            {
+                SharedMethods.ErrorInTask($"Unable to get letter from filename!\nSpecified Path:\n{virtualPath}");
+            }
+
+            return (Array.IndexOf(PathGenConstants.LettersList, fileName[0]) * 100) + numInFileName + 2;
+        }
+
         public static void InvalidRootDirectory(string virtualPath)
         {
             SharedMethods.ErrorInTask($"Valid root directory is not specified for the specified game id.\nSpecified Path:\n{virtualPath}");
