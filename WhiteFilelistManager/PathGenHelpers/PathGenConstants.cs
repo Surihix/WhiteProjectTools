@@ -56,6 +56,7 @@
         #endregion
 
         #region mot directories
+        public static readonly string MotExtePath = "mot/exte";
         public static readonly string MotFaPath = "mot/fa";
         public static readonly string MotMonPath = "mot/mon";
         public static readonly string MotNpcPath = "mot/npc";

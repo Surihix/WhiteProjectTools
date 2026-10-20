@@ -131,6 +131,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     SharedMethods.ErrorInTask("Unimplemented!");
                     break;
 
+                case "mot":
+                    if (virtualPathData.Length < 4)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
+
+                    fileCodeOutput = WhiteMotDir.ProcessMotPath(virtualPathData, virtualPath, gameID);
+                    break;
+
                 case "movie":
                 case "movie_win":
                     if (virtualPathData[0] == "movie" && gameID != GameID.xiiilr)
