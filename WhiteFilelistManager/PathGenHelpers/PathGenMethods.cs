@@ -79,14 +79,9 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             }
         }
 
-        private static readonly string[] _ExcludedFiles = new[]
-        {
-            "#id-based_paths.txt", "desktop.ini", "AlbumArtSmall.jpg", "Folder.jpg"
-        };
-
         public static string[] AdjustPathsForBatchMode(string dirToGeneratePaths)
         {
-            var filesInDir = Directory.GetFiles(dirToGeneratePaths, "*.*", SearchOption.AllDirectories);
+            var filesInDir = new DirectoryInfo(dirToGeneratePaths).GetFiles("*.*", SearchOption.AllDirectories);
 
             if (filesInDir.Length == 0)
             {
@@ -98,14 +93,19 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
             for (int i = 0; i < filesInDir.Length; i++)
             {
-                var currentFilePath = filesInDir[i];
-
-                if (_ExcludedFiles.Contains(currentFilePath))
+                if (filesInDir[i].Attributes.HasFlag(FileAttributes.Hidden))
                 {
                     continue;
                 }
 
-                currentFilePath = currentFilePath.Remove(0, adjustPathStringLength);
+                var currentFilePath = filesInDir[i].FullName;
+
+                if (currentFilePath == "#id-based_paths.txt")
+                {
+                    continue;
+                }
+
+                currentFilePath = currentFilePath.Remove(0, adjustPathStringLength).Replace("\\", "/");
                 adjustedPaths.Add(currentFilePath);
             }
 

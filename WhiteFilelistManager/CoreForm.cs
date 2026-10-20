@@ -610,7 +610,9 @@ namespace WhiteProjectTools.WhiteFilelistManager
             var fileID = (int)FileIDNumUpDown.Value;
             EnableDisableGUI(false);
             StartProgressbar();
-            WhiteBinToolsLogger.LogWritten += LoggingMethods.LogStatus;
+            HandleWhiteBinToolsLogger(true);
+
+            var outputType = isJson == true ? "JSON" : "TXT";
 
             Task.Run(() =>
             {
@@ -648,9 +650,10 @@ namespace WhiteProjectTools.WhiteFilelistManager
                     {
                         BeginInvoke(() =>
                         {
-                            MessageBox.Show("Generated JSON output for the specified virtual path", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            AppStatusLabel.Text = "Finished generating JSON output!";
+                            MessageBox.Show($"Generated {outputType} output for the specified virtual path", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            AppStatusLabel.Text = $"Finished generating {outputType} output!";
                             EnableDisableGUI(true);
+                            HandleWhiteBinToolsLogger(false);
                             StopProgressbar();
                         });
                     }
@@ -659,8 +662,9 @@ namespace WhiteProjectTools.WhiteFilelistManager
                         BeginInvoke(() =>
                         {
                             MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                            AppStatusLabel.Text = "Failed to generate JSON output!";
+                            AppStatusLabel.Text = $"Failed to generate {outputType} output!";
                             EnableDisableGUI(true);
+                            HandleWhiteBinToolsLogger(false);
                             StopProgressbar();
                         });
                     }
@@ -708,14 +712,96 @@ namespace WhiteProjectTools.WhiteFilelistManager
 
 
         #region Path Generation tools  -  Batch Mode
+        private void ProcessBatchOutPut(string dirToGeneratePaths, bool isJson)
+        {
+            var gameID = GetID();
+            EnableDisableGUI(false);
+            StartProgressbar();
+            HandleWhiteBinToolsLogger(true);
+
+            var outputType = isJson == true ? "JSON" : "TXT";
+
+            Task.Run(() =>
+            {
+                var taskErrorException = new TaskErrorException();
+                var hasGenerated = false;
+
+                try
+                {
+                    if (isJson)
+                    {
+                        PathGenCore.GenerateJSONForDir(dirToGeneratePaths, gameID);
+                    }
+                    else
+                    {
+                        PathGenCore.GenerateTxtForDir(dirToGeneratePaths, gameID);
+                    }
+
+                    hasGenerated = true;
+                }
+                catch (Exception errorOrEx)
+                {
+                    taskErrorException = SharedMethods.GetTaskErrorException(errorOrEx);
+                    hasGenerated = false;
+                }
+                finally
+                {
+                    if (hasGenerated)
+                    {
+                        BeginInvoke(() =>
+                        {
+                            MessageBox.Show($"Generated {outputType} for the specified directory", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            AppStatusLabel.Text = $"Finished generating {outputType} for the directory!";
+                            EnableDisableGUI(true);
+                            HandleWhiteBinToolsLogger(false);
+                            StopProgressbar();
+                        });
+                    }
+                    else
+                    {
+                        BeginInvoke(() =>
+                        {
+                            MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            AppStatusLabel.Text = $"Failed to generate {outputType} for the directory!";
+                            EnableDisableGUI(true);
+                            HandleWhiteBinToolsLogger(false);
+                            StopProgressbar();
+                        });
+                    }
+                }
+            });
+        }
+
         private void GenJsonDirBtn_Click(object sender, EventArgs e)
         {
+            var directorySelect = new FolderBrowserDialog()
+            {
+                Description = "Select a directory",
+                UseDescriptionForTitle = true,
+                AutoUpgradeEnabled = true
+            };
 
+            if (directorySelect.ShowDialog() == DialogResult.OK)
+            {
+                AppStatusLabel.Text = "Generating JSON for directory....";
+                ProcessBatchOutPut(directorySelect.SelectedPath, true);
+            }
         }
 
         private void GenTxtDirBtn_Click(object sender, EventArgs e)
         {
+            var directorySelect = new FolderBrowserDialog()
+            {
+                Description = "Select a directory",
+                UseDescriptionForTitle = true,
+                AutoUpgradeEnabled = true
+            };
 
+            if (directorySelect.ShowDialog() == DialogResult.OK)
+            {
+                AppStatusLabel.Text = "Generating TXT for directory....";
+                ProcessBatchOutPut(directorySelect.SelectedPath, false);
+            }
         }
 
         private void GenFilelistBtn_Click(object sender, EventArgs e)

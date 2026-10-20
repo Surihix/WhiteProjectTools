@@ -52,12 +52,14 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
         {
             var adjustedPaths = PathGenMethods.AdjustPathsForBatchMode(dirToGeneratePaths);
             LoadZoneIDMappingDictBatchMode(adjustedPaths, gameID);
+            SharedMethods.ErrorInTask("Unimplemented!");
         }
 
         public static void GenerateTxtForDir(string dirToGeneratePaths, GameID gameID)
         {
             var adjustedPaths = PathGenMethods.AdjustPathsForBatchMode(dirToGeneratePaths);
             LoadZoneIDMappingDictBatchMode(adjustedPaths, gameID);
+            SharedMethods.ErrorInTask("Unimplemented!");
         }
 
         private static Dictionary<string, int> _ZoneIDMappingDictBatch = new();
