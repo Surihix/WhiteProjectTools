@@ -173,7 +173,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     break;
 
                 case "vfx":
-                    if (virtualPathData.Length < 3)
+                    if (virtualPathData.Length < 4)
                     {
                         PathGenMethods.InvalidMinimumPathLength(virtualPath);
                     }

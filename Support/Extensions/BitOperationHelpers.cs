@@ -53,7 +53,8 @@ public static class BitOperationHelpers
     /// </summary>
     /// <returns>
     /// An int value derived from specific amount of bits from the LSB position.
-    /// For example, 203 (11001011) with bitAmount set to 4 would return -5. 
+    /// For example, 203 (11001011) with bitAmount set to 4 
+    /// would return -5 (11111111111111111111111111111011). 
     /// </returns>
     /// <param name="bitAmount">Indicates the number of bits to derive a value from.</param>
     public static int GetSingedIntegerValue(this int val, int bitAmount)
@@ -84,7 +85,7 @@ public static class BitOperationHelpers
     /// </summary>
     /// <returns>
     /// The Merged long value.
-    /// For example, if passed value is 63 (111111), merge value is 2 (10), and index is 6 (from LSB position), it would return 191. 
+    /// For example, if passed value is 63 (111111), merge value is 2 (10), and index is 6 (from LSB position), it would return 191 (10111111). 
     /// </returns>
     /// <param name="mergeVal">Value to merge</param>
     /// <param name="mergeIndex"> Index at which the merging should begin from</param>
