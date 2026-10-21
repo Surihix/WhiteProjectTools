@@ -60,7 +60,7 @@ namespace WhiteProjectTools
             }
             else
             {
-                LogStatusInfo("WhiteImageTool is already open!");
+                LogStatusInfo("WhiteImageTool is already open");
             }
 
             EnableDisableGUI(true);
@@ -78,7 +78,7 @@ namespace WhiteProjectTools
             }
             else
             {
-                LogStatusInfo("WhiteImageViewer is already open!");
+                LogStatusInfo("WhiteImageViewer is already open");
             }
 
             EnableDisableGUI(true);
@@ -96,7 +96,7 @@ namespace WhiteProjectTools
             }
             else
             {
-                LogStatusInfo("WhitePackTool is already open!");
+                LogStatusInfo("WhitePackTool is already open");
             }
 
             EnableDisableGUI(true);
@@ -114,7 +114,7 @@ namespace WhiteProjectTools
             }
             else
             {
-                LogStatusInfo("WhitePackViewer is already open!");
+                LogStatusInfo("WhitePackViewer is already open");
             }
 
             EnableDisableGUI(true);
@@ -132,7 +132,7 @@ namespace WhiteProjectTools
             }
             else
             {
-                LogStatusInfo("WhiteArchiveManager is already open!");
+                LogStatusInfo("WhiteArchiveManager is already open");
             }
 
             EnableDisableGUI(true);
@@ -150,7 +150,7 @@ namespace WhiteProjectTools
             }
             else
             {
-                LogStatusInfo("WhiteFilelistManager is already open!");
+                LogStatusInfo("WhiteFilelistManager is already open");
             }
 
             EnableDisableGUI(true);
