@@ -175,6 +175,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     fileCodeOutput = WhiteSoundDir.ProcessSoundPath(virtualPathData, virtualPath, gameID, fileID);
                     break;
 
+                case "sys":
+                    if (virtualPathData.Length < 4)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
+
+                    fileCodeOutput = WhiteSysDir.ProcessSysPath(virtualPathData, virtualPath, gameID);
+                    break;
+
                 case "txtres":
                     if (generationType == GenerationType.single)
                     {
