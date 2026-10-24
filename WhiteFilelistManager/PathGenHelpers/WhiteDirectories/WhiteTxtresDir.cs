@@ -84,7 +84,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 bitIndex += 10;
 
                 // 4 bits
-                fileCodeMerged = fileCodeMerged.MergeBits(LangIDsDict[fileName], bitIndex);
+                fileCodeMerged = fileCodeMerged.MergeBits(langID, bitIndex);
                 bitIndex += 4;
 
                 // 8 bits
@@ -193,7 +193,168 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
 
+            var isValid = ValidateTxtresPath(startingPortion, gameID);
 
+            if (!isValid)
+            {
+                SharedMethods.ErrorInTask($"Specified virtual path is unsupported or invalid!\nSpecified Path:\n{virtualPath}");
+            }
+
+            var fileName = Path.GetFileName(virtualPath);
+
+            if (startingPortion == PathGenConstants.TxtresAcPath)
+            {
+                var langID = GetLanguageID(fileName, virtualPath);
+
+                var groupVal = 4;
+
+                var zoneID = 0;
+
+                if (virtualPathData[2].StartsWith("ac_comn"))
+                {
+                    zoneID = 0;
+                }
+                else
+                {
+                    var acEventIDData = virtualPathData[2].Split("_");
+
+                    if (acEventIDData.Length < 2)
+                    {
+                        SharedMethods.ErrorInTask($"Specified ac event id is invalid!\nSpecified Path:\n{virtualPath}");
+                    }
+
+                    var zoneName = acEventIDData[1];
+                    zoneID = PathGenMethods.GetZoneID(zoneMappingDict, zoneName, virtualPath);
+                }
+
+                var acID = PathGenMethods.DeriveNumFromString(virtualPathData[2]);
+                isValid = PathGenMethods.CheckDerivedNumber(acID, 999);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified event ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 10 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(acID, bitIndex);
+                bitIndex += 10;
+
+                // 10 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(zoneID, bitIndex);
+                bitIndex += 10;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                bitIndex += 4;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(groupVal, bitIndex);
+                bitIndex += 4;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(langID, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                fileCodeOutput.FileTypeID = 224;
+            }
+
+            if (startingPortion == PathGenConstants.TxtresEventPath)
+            {
+                var langID = GetLanguageID(fileName, virtualPath);
+
+                var groupVal = 3;
+
+                var zoneID = 0;
+
+                if (virtualPathData[2].StartsWith("ev_comn"))
+                {
+                    zoneID = 0;
+                }
+                else
+                {
+                    var evEventIDData = virtualPathData[2].Split("_");
+
+                    if (evEventIDData.Length < 2)
+                    {
+                        SharedMethods.ErrorInTask($"Specified ev event id is invalid!\nSpecified Path:\n{virtualPath}");
+                    }
+
+                    var zoneName = evEventIDData[1];
+                    zoneID = PathGenMethods.GetZoneID(zoneMappingDict, zoneName, virtualPath);
+                }
+
+                var evID = PathGenMethods.DeriveNumFromString(virtualPathData[2]);
+                isValid = PathGenMethods.CheckDerivedNumber(evID, 999);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified event ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 10 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(evID, bitIndex);
+                bitIndex += 10;
+
+                // 10 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(zoneID, bitIndex);
+                bitIndex += 10;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                bitIndex += 4;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(groupVal, bitIndex);
+                bitIndex += 4;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(langID, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                fileCodeOutput.FileTypeID = 224;
+            }
+
+            if (startingPortion == PathGenConstants.TxtresZonePath)
+            {
+                var langID = GetLanguageID(fileName, virtualPath);
+
+                var groupVal = 5;
+
+                var zoneID = PathGenMethods.DeriveNumFromString(virtualPathData[2]);
+                isValid = PathGenMethods.CheckDerivedNumber(zoneID, 255);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified zone ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 10 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(zoneID, bitIndex);
+                bitIndex += 10;
+
+                // 14 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                bitIndex += 14;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(groupVal, bitIndex);
+                bitIndex += 4;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(langID, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                fileCodeOutput.FileTypeID = 224;
+            }
 
             return fileCodeOutput;
         }
