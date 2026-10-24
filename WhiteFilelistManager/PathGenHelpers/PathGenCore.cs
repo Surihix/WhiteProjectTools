@@ -194,7 +194,12 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                         zoneMappingDict = _ZoneIDMappingDictBatch;
                     }
 
-                    SharedMethods.ErrorInTask("Unimplemented!");
+                    if (virtualPathData.Length < 2)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
+
+                    fileCodeOutput = WhiteTxtresDir.ProcessTxtresPath(virtualPathData, virtualPath, gameID, zoneMappingDict);
                     break;
 
                 case "vfx":

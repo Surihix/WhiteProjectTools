@@ -52,16 +52,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             }
             else
             {
-                var zoneName = virtualPathData[2].Split("_")[1];
+                var acEventIDData = virtualPathData[2].Split("_");
 
-                if (zoneMappingDict.ContainsKey(zoneName))
+                if (acEventIDData.Length < 2)
                 {
-                    zoneID = zoneMappingDict[zoneName];
+                    SharedMethods.ErrorInTask($"Specified ac event id is invalid!\nSpecified Path:\n{virtualPath}");
                 }
-                else
-                {
-                    SharedMethods.ErrorInTask($"Unable to get zone ID. Please check if the specified zone name, exists in the ZoneIDMapping.txt file!\nSpecified Path:\n{virtualPath}");
-                }
+
+                var zoneName = acEventIDData[1];
+                zoneID = PathGenMethods.GetZoneID(zoneMappingDict, zoneName, virtualPath);
             }
 
             var acID = PathGenMethods.DeriveNumFromString(virtualPathData[2]);
@@ -69,7 +68,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             if (!isValid)
             {
-                SharedMethods.ErrorInTask($"Specified ac ID is not specified or invalid!\nSpecified Path:\n{virtualPath}");
+                SharedMethods.ErrorInTask($"Specified event ID is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
             long fileCodeMerged = 0;
@@ -147,16 +146,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             }
             else
             {
-                var zoneName = virtualPathData[2].Split("_")[1];
+                var acEventIDData = virtualPathData[2].Split("_");
 
-                if (zoneMappingDict.ContainsKey(zoneName))
+                if (acEventIDData.Length < 2)
                 {
-                    zoneID = zoneMappingDict[zoneName];
+                    SharedMethods.ErrorInTask($"Specified ac event id is invalid!\nSpecified Path:\n{virtualPath}");
                 }
-                else
-                {
-                    SharedMethods.ErrorInTask($"Unable to get zone ID. Please check if the specified zone name, exists in the ZoneIDMapping.txt file!\nSpecified Path:\n{virtualPath}");
-                }
+
+                var zoneName = acEventIDData[1];
+                zoneID = PathGenMethods.GetZoneID(zoneMappingDict, zoneName, virtualPath);
             }
 
             var acID = PathGenMethods.DeriveNumFromString(virtualPathData[2]);
@@ -164,7 +162,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             if (!isValid)
             {
-                SharedMethods.ErrorInTask($"Specified ac ID is not specified or invalid!\nSpecified Path:\n{virtualPath}");
+                SharedMethods.ErrorInTask($"Specified event ID is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
             long fileCodeMerged = 0;

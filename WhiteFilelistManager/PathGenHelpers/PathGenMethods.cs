@@ -184,6 +184,18 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             return (Array.IndexOf(PathGenConstants.LettersList, fileName[0]) * 100) + numInFileName + 2;
         }
 
+        public static int GetZoneID(Dictionary<string, int> zoneMappingDict, string zoneName, string virtualPath)
+        {
+            if (!zoneMappingDict.ContainsKey(zoneName))
+            {
+                SharedMethods.ErrorInTask($"Unable to get zone ID. Please check if the specified zone name, exists in the ZoneIDMapping.txt file!\nSpecified Path:\n{virtualPath}");
+            }
+
+            var zoneID = zoneMappingDict[zoneName];
+
+            return zoneID;
+        }
+
         public static void InvalidRootDirectory(string virtualPath)
         {
             SharedMethods.ErrorInTask($"Valid root directory is not specified for the specified game id.\nSpecified Path:\n{virtualPath}");
