@@ -1,4 +1,5 @@
-﻿using WhiteProjectTools.Support;
+﻿using System.Globalization;
+using WhiteProjectTools.Support;
 using WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories;
 using WhiteProjectTools.WhiteFilelistManager.Support.Structures;
 using static WhiteProjectTools.WhiteFilelistManager.Support.Structures.ManagerFlags;
@@ -52,14 +53,76 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
         {
             var adjustedPaths = PathGenMethods.AdjustPathsForBatchMode(dirToGeneratePaths);
             LoadZoneIDMappingDictBatchMode(adjustedPaths, gameID);
-            SharedMethods.ErrorInTask("Unimplemented!");
+
+            var idBasedPathsDict = DeserializeIDBasedPaths(dirToGeneratePaths);
+            var fileCodeOutputCollected = GeneratePathsForDir(adjustedPaths, idBasedPathsDict, gameID);
         }
 
         public static void GenerateTxtForDir(string dirToGeneratePaths, GameID gameID)
         {
             var adjustedPaths = PathGenMethods.AdjustPathsForBatchMode(dirToGeneratePaths);
             LoadZoneIDMappingDictBatchMode(adjustedPaths, gameID);
-            SharedMethods.ErrorInTask("Unimplemented!");
+
+            var idBasedPathsDict = DeserializeIDBasedPaths(dirToGeneratePaths);
+            var fileCodeOutputCollected = GeneratePathsForDir(adjustedPaths, idBasedPathsDict, gameID);
+        }
+
+        private static Dictionary<string, int> DeserializeIDBasedPaths(string dirToGeneratePaths)
+        {
+            var idBasedPathsTxtFile = Path.Combine(dirToGeneratePaths, "#id_based_paths.txt");
+            
+            var idBasedPathsDict = new Dictionary<string, int>();
+
+            if (File.Exists(idBasedPathsTxtFile))
+            {
+                using (var pathsReader = new StreamReader(idBasedPathsTxtFile))
+                {
+                    while (!pathsReader.EndOfStream)
+                    {
+                        var lineRead = pathsReader.ReadLine();
+                        var vPathData = lineRead.Split('|');
+
+                        if (vPathData.Length < 2)
+                        {
+                            continue;
+                        }
+
+                        var vPath = vPathData[1];
+
+                        if (int.TryParse(vPath, out int id))
+                        {
+                            if (!idBasedPathsDict.ContainsKey(vPathData[1]))
+                            {
+                                idBasedPathsDict.Add(vPath, id);
+                            }
+                        }
+                    }
+                }
+            }
+
+            return idBasedPathsDict;
+        }
+
+        private static FileCodeOutput[] GeneratePathsForDir(string[] adjustedPaths, Dictionary<string, int> idBasedPathsDict, GameID gameID)
+        {
+            var fileCodeOutputCollected = new FileCodeOutput[adjustedPaths.Length];
+
+            for (int i = 0; i < adjustedPaths.Length; i++)
+            {
+                var vPath = adjustedPaths[i];
+
+                var id = 0;
+
+                if (idBasedPathsDict.ContainsKey(vPath))
+                {
+                    id = idBasedPathsDict[vPath];
+                }
+
+                var fileCodeOutput = ProcessPath(vPath, gameID, GenerationType.batch, id);
+                fileCodeOutputCollected[i] = fileCodeOutput;
+            }
+
+            return fileCodeOutputCollected;
         }
 
         private static Dictionary<string, int> _ZoneIDMappingDictBatch = new();
