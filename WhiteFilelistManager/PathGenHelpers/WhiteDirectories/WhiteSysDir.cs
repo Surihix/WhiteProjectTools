@@ -27,7 +27,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         {
             var fileCodeOutput = new FileCodeOutput();
 
-            var validExtensions = new List<string>
+            var validExtensions = new string[2]
             {
                 ".imgb", ".gtex"
             };
@@ -110,7 +110,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         {
             var fileCodeOutput = new FileCodeOutput();
 
-            var validExtensions = new List<string>
+            var validExtensions = new string[2]
             {
                 ".imgb", ".dat"
             };
@@ -180,7 +180,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         {
             var fileCodeOutput = new FileCodeOutput();
 
-            var validExtensions = new List<string>
+            var validExtensions = new string[2]
             {
                 ".png", ".dat"
             };

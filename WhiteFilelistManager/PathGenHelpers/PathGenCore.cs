@@ -1,5 +1,4 @@
-﻿using System.Globalization;
-using WhiteProjectTools.Support;
+﻿using WhiteProjectTools.Support;
 using WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories;
 using WhiteProjectTools.WhiteFilelistManager.Support.Structures;
 using static WhiteProjectTools.WhiteFilelistManager.Support.Structures.ManagerFlags;
@@ -70,7 +69,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
         private static Dictionary<string, int> DeserializeIDBasedPaths(string dirToGeneratePaths)
         {
             var idBasedPathsTxtFile = Path.Combine(dirToGeneratePaths, "#id_based_paths.txt");
-            
+
             var idBasedPathsDict = new Dictionary<string, int>();
 
             if (File.Exists(idBasedPathsTxtFile))
@@ -80,18 +79,18 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     while (!pathsReader.EndOfStream)
                     {
                         var lineRead = pathsReader.ReadLine();
-                        var vPathData = lineRead.Split('|');
+                        var lineReadData = lineRead.Split('|');
 
-                        if (vPathData.Length < 2)
+                        if (lineReadData.Length < 2)
                         {
                             continue;
                         }
 
-                        var vPath = vPathData[1];
+                        var vPath = lineReadData[1];
 
                         if (int.TryParse(vPath, out int id))
                         {
-                            if (!idBasedPathsDict.ContainsKey(vPathData[1]))
+                            if (!idBasedPathsDict.ContainsKey(lineReadData[1]))
                             {
                                 idBasedPathsDict.Add(vPath, id);
                             }
@@ -172,6 +171,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     }
 
                     fileCodeOutput = WhiteAcDir.ProcessAcPath(virtualPathData, virtualPath, gameID, zoneMappingDict);
+                    break;
+
+                case "bg":
+                    if (virtualPathData.Length < 5)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
+
+                    fileCodeOutput = WhiteBgDir.ProcessBgPath(virtualPathData, virtualPath, gameID);
                     break;
 
                 case "chr":

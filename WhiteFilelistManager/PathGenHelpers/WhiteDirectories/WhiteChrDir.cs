@@ -38,7 +38,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         {
             var fileCodeOutput = new FileCodeOutput();
 
-            var validExtensions = new List<string>
+            var validExtensions = new string[2]
             {
                 ".trb", ".imgb"
             };
@@ -110,7 +110,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         {
             var fileCodeOutput = new FileCodeOutput();
 
-            var validExtensions = new List<string>
+            var validExtensions = new string[3]
             {
                 ".trb", ".imgb", ".mpk"
             };
@@ -213,7 +213,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         {
             var fileCodeOutput = new FileCodeOutput();
 
-            var validExtensions = new List<string>
+            var validExtensions = new string[2]
             {
                 ".trb", ".imgb"
             };

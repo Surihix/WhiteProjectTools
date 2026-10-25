@@ -12,6 +12,10 @@
         public static readonly string AcSchedulePath = "ac/schedule";
         #endregion
 
+        #region bg directory
+        public static readonly string BgLocPath = "bg/loc";
+        #endregion
+
         #region btscene directories
         public static readonly string BtscenePackClbPath = "btscene/pack/clb";
         public static readonly string BtscenePackWdbPath = "btscene/pack/wdb";

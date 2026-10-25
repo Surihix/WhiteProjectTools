@@ -142,7 +142,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             }
             else
             {
-                var validExtensions = new List<string>
+                var validExtensions = new string[2]
                 {
                     ".bin", ".wpd"
                 };

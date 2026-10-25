@@ -6,7 +6,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 {
     internal class WhiteZoneDir
     {
-        private static readonly List<string> _validExtensions = new()
+        private static readonly string[] _validExtensions = new string[4]
         {
             ".bin", ".bin2", ".clb", ".wdb"
         };
