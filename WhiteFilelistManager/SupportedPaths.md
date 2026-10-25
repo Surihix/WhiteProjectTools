@@ -7,6 +7,7 @@ N.B: Set the Game to XIII in the tool.
 | --- | --- | --- |
 | ac/schedule | .bin, .imgb and .xwb files | requires id to be specified, if its new zone |
 | bg/loc### | .imgb, .trb and .xwb files | |
+| btscene/wdb/entry | .wdb files | |
 | chr/fa | .imgb and .trb files | |
 | chr/mon | .imgb and .trb files | |
 | chr/npc | .imgb and .trb files | |
@@ -42,6 +43,9 @@ N.B: Set the Game to XIII-2 in the tool.
 | --- | --- | --- |
 | ac/schedule | .bin, .imgb and .xwb files | requires id to be specified, if its new zone |
 | bg/loc#### | .imgb, .mpk, .trb  and .xwb files | |
+| btscene/wdb/entry | .wdb files | |
+| btscene/pack/clb | .bin files | |  
+| btscene/pack/wdb | .bin files | | 
 | chr/fa | .imgb .mpk and .trb files | |
 | chr/mon | .imgb, .mpk and .trb files | |
 | chr/npc | .imgb, .mpk and .trb files | |
@@ -78,6 +82,8 @@ N.B: Set the Game to XIII-LR in the tool.
 | Directories | File Types | Note |
 | --- | --- | --- |
 | bg/loc#### | .imgb, .trb and .xwb files | |
+| btscene/wdb/entry | .wdb files | |
+| btscene/pack/wdb | .bin files | | 
 | chr/fa | .imgb and .trb files | |
 | chr/mon | .imgb and .trb files | |
 | chr/npc | .imgb and .trb files | |

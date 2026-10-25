@@ -182,6 +182,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     fileCodeOutput = WhiteBgDir.ProcessBgPath(virtualPathData, virtualPath, gameID);
                     break;
 
+                case "btscene":
+                    if (virtualPathData.Length < 4)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
+
+                    fileCodeOutput = WhiteBtsceneDir.ProcessBtscenePath(virtualPathData, virtualPath, gameID);
+                    break;
+
                 case "chr":
                     if (virtualPathData.Length < 3)
                     {
