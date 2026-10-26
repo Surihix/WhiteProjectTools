@@ -352,7 +352,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
 
                 fileCodeOutput.FileCode = (uint)fileCodeMerged;
-                fileCodeOutput.FileTypeID = 178;
+                fileCodeOutput.FileTypeID = 176;
             }
 
             return fileCodeOutput;
