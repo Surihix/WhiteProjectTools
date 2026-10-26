@@ -14,6 +14,12 @@ N.B: Set the Game to XIII in the tool.
 | chr/pc | .imgb and .trb files | |
 | chr/summon | .imgb and .trb files | |
 | chr/weapon | .imgb and .trb files | |
+| db/ai | .wdb files | |
+| db/ai/party/interestpoint | .wdb files | |
+| db/ai/party/talk | .wdb files | |
+| db/ai/party/voice | .wdb files | |
+| db/bg | .wdb files | |
+| db/script | .wdb files | |
 | event/schedule | .bin, .imgb and .xwb files | requires id to be specified, if its new zone |
 | mot/fa | .bin files | |
 | mot/mon | .bin files | |
@@ -52,6 +58,12 @@ N.B: Set the Game to XIII-2 in the tool.
 | chr/pc | .imgb, .mpk and .trb files | |
 | chr/summon | .imgb, .mpk and .trb files | |
 | chr/weapon | .imgb, .mpk and .trb files | |
+| db/ai | .wdb files | |
+| db/ai/party/interestpoint | .wdb files | |
+| db/bg | .wdb files | |
+| db/btscenetable | .wdb files | |
+| db/script | .wdb files | |
+| db/select | .wdb files | |
 | event/schedule | .bin, .imgb and .xwb files | |
 | mot/fa | .bin files | |
 | mot/mon | .bin files | |
@@ -90,6 +102,11 @@ N.B: Set the Game to XIII-LR in the tool.
 | chr/pc | .imgb and .trb files | |
 | chr/summon | .imgb and .trb files | |
 | chr/weapon | .imgb and .trb files | |
+| db/ai/npc/pack | .bin files | |
+| db/bg | .wdb files | |
+| db/btscenetable | .wdb files | |
+| db/script | .wdb files | |
+| db/select | .wdb files | |
 | event/schedule | .bin, .imgb and .xwb files | |
 | mot/fa | .bin files | |
 | mot/mon | .bin files | |
