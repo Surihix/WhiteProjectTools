@@ -35,9 +35,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
-
-            if (startingPortion != PathGenConstants.AcSchedulePath)
+            if (!virtualPath.StartsWith(PathGenConstants.AcSchedulePath))
             {
                 SharedMethods.ErrorInTask($"Specified virtual path is unsupported or invalid!\nSpecified Path:\n{virtualPath}");
             }
@@ -131,9 +129,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
-
-            if (startingPortion != PathGenConstants.AcSchedulePath)
+            if (!virtualPath.StartsWith(PathGenConstants.AcSchedulePath))
             {
                 SharedMethods.ErrorInTask($"Specified virtual path is unsupported or invalid!\nSpecified Path:\n{virtualPath}");
             }

@@ -28,9 +28,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         {
             var fileCodeOutput = new FileCodeOutput();
 
-            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
-
-            var isValid = ValidateTxtresPath(startingPortion, gameID);
+            var isValid = ValidateTxtresPath(virtualPath, gameID);
 
             if (!isValid)
             {
@@ -39,7 +37,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             var fileName = Path.GetFileName(virtualPath);
 
-            if (startingPortion == PathGenConstants.TxtresAcPath)
+            if (virtualPath.StartsWith(PathGenConstants.TxtresAcPath))
             {
                 var mainType = 228;
 
@@ -93,7 +91,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 fileCodeOutput.FileCode = (uint)fileCodeMerged;
             }
 
-            if (startingPortion == PathGenConstants.TxtresEventPath)
+            if (virtualPath.StartsWith(PathGenConstants.TxtresEventPath))
             {
                 var mainType = 227;
 
@@ -147,7 +145,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 fileCodeOutput.FileCode = (uint)fileCodeMerged;
             }
 
-            if (startingPortion == PathGenConstants.TxtresZonePath)
+            if (virtualPath.StartsWith(PathGenConstants.TxtresZonePath))
             {
                 var mainType = 229;
 
@@ -191,9 +189,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         {
             var fileCodeOutput = new FileCodeOutput();
 
-            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
-
-            var isValid = ValidateTxtresPath(startingPortion, gameID);
+            var isValid = ValidateTxtresPath(virtualPath, gameID);
 
             if (!isValid)
             {
@@ -202,7 +198,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             var fileName = Path.GetFileName(virtualPath);
 
-            if (startingPortion == PathGenConstants.TxtresAcPath)
+            if (virtualPath.StartsWith(PathGenConstants.TxtresAcPath))
             {
                 var langID = GetLanguageID(fileName, virtualPath);
 
@@ -261,7 +257,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 fileCodeOutput.FileTypeID = 224;
             }
 
-            if (startingPortion == PathGenConstants.TxtresEventPath)
+            if (virtualPath.StartsWith(PathGenConstants.TxtresEventPath))
             {
                 var langID = GetLanguageID(fileName, virtualPath);
 
@@ -320,7 +316,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 fileCodeOutput.FileTypeID = 224;
             }
 
-            if (startingPortion == PathGenConstants.TxtresZonePath)
+            if (virtualPath.StartsWith(PathGenConstants.TxtresZonePath))
             {
                 var langID = GetLanguageID(fileName, virtualPath);
 

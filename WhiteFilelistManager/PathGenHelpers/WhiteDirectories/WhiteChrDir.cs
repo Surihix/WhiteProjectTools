@@ -10,15 +10,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         {
             if (gameID == GameID.xiii)
             {
-                return ChrPathXIII(virtualPathData, virtualPath);
+                return ChrPathXIII(virtualPathData, virtualPath, gameID);
             }
             else if (gameID == GameID.xiii2)
             {
-                return ChrPathXIII2(virtualPathData, virtualPath);
+                return ChrPathXIII2(virtualPathData, virtualPath, gameID);
             }
             else
             {
-                return ChrPathXIIILR(virtualPathData, virtualPath);
+                return ChrPathXIIILR(virtualPathData, virtualPath, gameID);
             }
         }
 
@@ -34,7 +34,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         };
 
         #region XIII
-        private static FileCodeOutput ChrPathXIII(string[] virtualPathData, string virtualPath)
+        private static FileCodeOutput ChrPathXIII(string[] virtualPathData, string virtualPath, GameID gameID)
         {
             var fileCodeOutput = new FileCodeOutput();
 
@@ -43,7 +43,6 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 ".trb", ".imgb"
             };
 
-            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
             var fileExtn = Path.GetExtension(virtualPath);
 
             if (!validExtensions.Contains(fileExtn))
@@ -51,7 +50,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            var isValid = ValidateChrPath(startingPortion);
+            var isValid = ValidateChrPath(virtualPath, gameID);
 
             if (!isValid)
             {
@@ -106,7 +105,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         #endregion
 
         #region XIII-2
-        private static FileCodeOutput ChrPathXIII2(string[] virtualPathData, string virtualPath)
+        private static FileCodeOutput ChrPathXIII2(string[] virtualPathData, string virtualPath, GameID gameID)
         {
             var fileCodeOutput = new FileCodeOutput();
 
@@ -115,7 +114,6 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 ".trb", ".imgb", ".mpk"
             };
 
-            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
             var fileExtn = Path.GetExtension(virtualPath);
 
             if (!validExtensions.Contains(fileExtn))
@@ -123,15 +121,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            var isValid = ValidateChrPath(startingPortion);
-
-            if (!isValid)
-            {
-                if (startingPortion == PathGenConstants.ChrExtePath)
-                {
-                    isValid = true;
-                }
-            }
+            var isValid = ValidateChrPath(virtualPath, gameID);
 
             if (!isValid)
             {
@@ -209,7 +199,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         #endregion
 
         #region XIII-LR
-        private static FileCodeOutput ChrPathXIIILR(string[] virtualPathData, string virtualPath)
+        private static FileCodeOutput ChrPathXIIILR(string[] virtualPathData, string virtualPath, GameID gameID)
         {
             var fileCodeOutput = new FileCodeOutput();
 
@@ -218,7 +208,6 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 ".trb", ".imgb"
             };
 
-            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
             var fileExtn = Path.GetExtension(virtualPath);
 
             if (!validExtensions.Contains(fileExtn))
@@ -226,15 +215,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            var isValid = ValidateChrPath(startingPortion);
-
-            if (!isValid)
-            {
-                if (startingPortion == PathGenConstants.ChrExtePath)
-                {
-                    isValid = true;
-                }
-            }
+            var isValid = ValidateChrPath(virtualPath, gameID);
 
             if (!isValid)
             {
@@ -282,31 +263,34 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         }
         #endregion
 
-        private static bool ValidateChrPath(string startingPortion)
+        private static bool ValidateChrPath(string virtualPath, GameID gameID)
         {
             var isValid = false;
-
-            if (startingPortion == PathGenConstants.ChrFaPath)
+            if (virtualPath.StartsWith(PathGenConstants.ChrExtePath) && gameID == GameID.xiii2 || gameID == GameID.xiiilr)
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.ChrMonPath)
+            else if (virtualPath.StartsWith(PathGenConstants.ChrFaPath))
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.ChrNpcPath)
+            else if (virtualPath.StartsWith(PathGenConstants.ChrMonPath))
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.ChrPcPath)
+            else if (virtualPath.StartsWith(PathGenConstants.ChrNpcPath))
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.ChrSummonPath)
+            else if (virtualPath.StartsWith(PathGenConstants.ChrPcPath))
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.ChrWeaponPath)
+            else if (virtualPath.StartsWith(PathGenConstants.ChrSummonPath))
+            {
+                isValid = true;
+            }
+            else if (virtualPath.StartsWith(PathGenConstants.ChrWeaponPath))
             {
                 isValid = true;
             }

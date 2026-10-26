@@ -38,7 +38,6 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         {
             var fileCodeOutput = new FileCodeOutput();
 
-            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
             var fileExtn = Path.GetExtension(virtualPath);
 
             if (!_validExtensions.Contains(fileExtn))
@@ -46,14 +45,14 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            var isValid = ValidateVfxPath(startingPortion);
+            var isValid = ValidateVfxPath(virtualPath);
 
             if (!isValid)
             {
                 SharedMethods.ErrorInTask($"Specified virtual path is unsupported or invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            if (startingPortion == PathGenConstants.VfxAcPath || startingPortion == PathGenConstants.VfxEventPath)
+            if (virtualPath.StartsWith(PathGenConstants.VfxAcPath) || virtualPath.StartsWith(PathGenConstants.VfxEventPath))
             {
                 var mainType = 130;
 
@@ -88,7 +87,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 fileCodeOutput.FileCode = (uint)fileCodeMerged;
             }
 
-            if (startingPortion == PathGenConstants.VfxChrPath)
+            if (virtualPath.StartsWith(PathGenConstants.VfxChrPath))
             {
                 if (virtualPathData.Length < 5)
                 {
@@ -149,7 +148,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 fileCodeOutput.FileCode = (uint)fileCodeMerged;
             }
 
-            if (startingPortion == PathGenConstants.VfxFieldPath)
+            if (virtualPath.StartsWith(PathGenConstants.VfxFieldPath))
             {
                 if (virtualPathData.Length < 5)
                 {
@@ -206,7 +205,6 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         {
             var fileCodeOutput = new FileCodeOutput();
 
-            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
             var fileExtn = Path.GetExtension(virtualPath);
 
             if (!_validExtensions.Contains(fileExtn))
@@ -214,14 +212,14 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            var isValid = ValidateVfxPath(startingPortion);
+            var isValid = ValidateVfxPath(virtualPath);
 
             if (!isValid)
             {
                 SharedMethods.ErrorInTask($"Specified virtual path is unsupported or invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            if (startingPortion == PathGenConstants.VfxAcPath || startingPortion == PathGenConstants.VfxEventPath)
+            if (virtualPath.StartsWith(PathGenConstants.VfxAcPath) || virtualPath.StartsWith(PathGenConstants.VfxEventPath))
             {
                 var categoryVal = 32;
                 var category2Val = 8;
@@ -256,7 +254,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 fileCodeOutput.FileTypeID = 128;
             }
 
-            if (startingPortion == PathGenConstants.VfxChrPath)
+            if (virtualPath.StartsWith(PathGenConstants.VfxChrPath))
             {
                 if (virtualPathData.Length < 5)
                 {
@@ -316,7 +314,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 fileCodeOutput.FileTypeID = 16;
             }
 
-            if (startingPortion == PathGenConstants.VfxFieldPath)
+            if (virtualPath.StartsWith(PathGenConstants.VfxFieldPath))
             {
                 if (virtualPathData.Length < 5)
                 {
@@ -410,23 +408,23 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         }
         #endregion
 
-        private static bool ValidateVfxPath(string startingPortion)
+        private static bool ValidateVfxPath(string virtualPath)
         {
             var isValid = false;
 
-            if (startingPortion == PathGenConstants.VfxAcPath)
+            if (virtualPath.StartsWith(PathGenConstants.VfxAcPath))
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.VfxChrPath)
+            else if (virtualPath.StartsWith(PathGenConstants.VfxChrPath))
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.VfxEventPath)
+            else if (virtualPath.StartsWith(PathGenConstants.VfxEventPath))
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.VfxFieldPath)
+            else if (virtualPath.StartsWith(PathGenConstants.VfxFieldPath))
             {
                 isValid = true;
             }

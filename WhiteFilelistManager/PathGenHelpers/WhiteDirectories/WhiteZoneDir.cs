@@ -35,16 +35,14 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
-
-            var isValid = ValidateZonePath(startingPortion);
+            var isValid = ValidateZonePath(virtualPath);
 
             if (!isValid)
             {
                 SharedMethods.ErrorInTask($"Specified virtual path is unsupported or invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            if (startingPortion.StartsWith(PathGenConstants.ZoneLipPath))
+            if (virtualPath.StartsWith(PathGenConstants.ZoneLipPath))
             {
                 var mainType = 97;
 
@@ -73,7 +71,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 fileCodeOutput.FileCode = (uint)fileCodeMerged;
             }
 
-            if (startingPortion.StartsWith(PathGenConstants.ZoneZPath))
+            if (virtualPath.StartsWith(PathGenConstants.ZoneZPath))
             {
                 var zoneID = PathGenMethods.DeriveNumFromString(virtualPathData[1]);
                 isValid = PathGenMethods.CheckDerivedNumber(zoneID, 255);
@@ -142,7 +140,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 }
             }
 
-            if (startingPortion.StartsWith(PathGenConstants.ZoneFilelistPath))
+            if (virtualPath.StartsWith(PathGenConstants.ZoneFilelistPath))
             {
                 var mainType = 80;
 
@@ -230,16 +228,14 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
-
-            var isValid = ValidateZonePath(startingPortion);
+            var isValid = ValidateZonePath(virtualPath);
 
             if (!isValid)
             {
                 SharedMethods.ErrorInTask($"Specified virtual path is unsupported or invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            if (startingPortion.StartsWith(PathGenConstants.ZoneLipPath))
+            if (virtualPath.StartsWith(PathGenConstants.ZoneLipPath))
             {
                 var categoryVal = 128;
 
@@ -269,7 +265,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 fileCodeOutput.FileTypeID = 96;
             }
 
-            if (startingPortion.StartsWith(PathGenConstants.ZoneZPath))
+            if (virtualPath.StartsWith(PathGenConstants.ZoneZPath))
             {
                 var zoneID = PathGenMethods.DeriveNumFromString(virtualPathData[1]);
                 isValid = PathGenMethods.CheckDerivedNumber(zoneID, 998);
@@ -337,7 +333,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 }
             }
 
-            if (startingPortion.StartsWith(PathGenConstants.ZoneFilelistPath))
+            if (virtualPath.StartsWith(PathGenConstants.ZoneFilelistPath))
             {
                 if (gameID == GameID.xiii2)
                 {
@@ -435,19 +431,19 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         }
         #endregion
 
-        private static bool ValidateZonePath(string startingPortion)
+        private static bool ValidateZonePath(string virtualPath)
         {
             var isValid = false;
 
-            if (startingPortion.StartsWith(PathGenConstants.ZoneLipPath))
+            if (virtualPath.StartsWith(PathGenConstants.ZoneLipPath))
             {
                 isValid = true;
             }
-            else if (startingPortion.StartsWith(PathGenConstants.ZoneZPath))
+            else if (virtualPath.StartsWith(PathGenConstants.ZoneZPath))
             {
                 isValid = true;
             }
-            else if (startingPortion.StartsWith(PathGenConstants.ZoneFilelistPath))
+            else if (virtualPath.StartsWith(PathGenConstants.ZoneFilelistPath))
             {
                 isValid = true;
             }

@@ -10,7 +10,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         {
             if (gameID == GameID.xiii)
             {
-                return MotPathXIII(virtualPathData, virtualPath);
+                return MotPathXIII(virtualPathData, virtualPath, gameID);
             }
             else
             {
@@ -30,11 +30,10 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         };
 
         #region XIII
-        private static FileCodeOutput MotPathXIII(string[] virtualPathData, string virtualPath)
+        private static FileCodeOutput MotPathXIII(string[] virtualPathData, string virtualPath, GameID gameID)
         {
             var fileCodeOutput = new FileCodeOutput();
 
-            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
             var fileExtn = Path.GetExtension(virtualPath);
 
             if (fileExtn != ".bin")
@@ -42,7 +41,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            var isValid = ValidateMotPath(startingPortion);
+            var isValid = ValidateMotPath(virtualPath, gameID);
 
             if (!isValid)
             {
@@ -130,7 +129,6 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         {
             var fileCodeOutput = new FileCodeOutput();
 
-            var startingPortion = virtualPathData[0] + "/" + virtualPathData[1];
             var fileExtn = Path.GetExtension(virtualPath);
 
             if (gameID == GameID.xiii2)
@@ -153,15 +151,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 }
             }
 
-            var isValid = ValidateMotPath(startingPortion);
-
-            if (!isValid)
-            {
-                if (startingPortion == PathGenConstants.MotExtePath)
-                {
-                    isValid = true;
-                }
-            }
+            var isValid = ValidateMotPath(virtualPath, gameID);
 
             if (!isValid)
             {
@@ -239,31 +229,35 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         }
         #endregion
 
-        private static bool ValidateMotPath(string startingPortion)
+        private static bool ValidateMotPath(string virtualPath, GameID gameID)
         {
             var isValid = false;
 
-            if (startingPortion == PathGenConstants.MotFaPath)
+            if (virtualPath.StartsWith(PathGenConstants.MotExtePath) && gameID == GameID.xiii2 || gameID == GameID.xiiilr)
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.MotMonPath)
+            else if (virtualPath.StartsWith(PathGenConstants.MotFaPath))
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.MotNpcPath)
+            else if (virtualPath.StartsWith(PathGenConstants.MotMonPath))
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.MotPcPath)
+            else if (virtualPath.StartsWith(PathGenConstants.MotNpcPath))
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.MotSummonPath)
+            else if (virtualPath.StartsWith(PathGenConstants.MotPcPath))
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.MotWeaponPath)
+            else if (virtualPath.StartsWith(PathGenConstants.MotSummonPath))
+            {
+                isValid = true;
+            }
+            else if (virtualPath.StartsWith(PathGenConstants.MotWeaponPath))
             {
                 isValid = true;
             }
