@@ -53,7 +53,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             var adjustedPaths = PathGenMethods.AdjustPathsForBatchMode(dirToGeneratePaths);
             LoadZoneIDMappingDictBatchMode(adjustedPaths, gameID);
 
-            var idBasedPathsDict = DeserializeIDBasedPaths(dirToGeneratePaths);
+            var idBasedPathsDict = DeserializeIDBasedPathsBatchMode(dirToGeneratePaths);
             var fileCodeOutputCollected = GeneratePathsForDir(adjustedPaths, idBasedPathsDict, gameID);
         }
 
@@ -62,11 +62,27 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             var adjustedPaths = PathGenMethods.AdjustPathsForBatchMode(dirToGeneratePaths);
             LoadZoneIDMappingDictBatchMode(adjustedPaths, gameID);
 
-            var idBasedPathsDict = DeserializeIDBasedPaths(dirToGeneratePaths);
+            var idBasedPathsDict = DeserializeIDBasedPathsBatchMode(dirToGeneratePaths);
             var fileCodeOutputCollected = GeneratePathsForDir(adjustedPaths, idBasedPathsDict, gameID);
         }
 
-        private static Dictionary<string, int> DeserializeIDBasedPaths(string dirToGeneratePaths)
+        private static Dictionary<string, int> _ZoneIDMappingDictBatch = new();
+        private static void LoadZoneIDMappingDictBatchMode(string[] adjustedPaths, GameID gameID)
+        {
+            var hasLoadedZoneMappingDict = false;
+
+            foreach (var adjustedPath in adjustedPaths)
+            {
+                if (!hasLoadedZoneMappingDict && adjustedPath.StartsWith("ac") || adjustedPath.StartsWith("event") || adjustedPath.StartsWith("txtres"))
+                {
+                    _ZoneIDMappingDictBatch.Clear();
+                    _ZoneIDMappingDictBatch = PathGenMethods.DeserializeZoneIDMapping(gameID, adjustedPath);
+                    hasLoadedZoneMappingDict = true;
+                }
+            }
+        }
+
+        private static Dictionary<string, int> DeserializeIDBasedPathsBatchMode(string dirToGeneratePaths)
         {
             var idBasedPathsTxtFile = Path.Combine(dirToGeneratePaths, "#id_based_paths.txt");
 
@@ -124,20 +140,20 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             return fileCodeOutputCollected;
         }
 
-        private static Dictionary<string, int> _ZoneIDMappingDictBatch = new();
-        private static void LoadZoneIDMappingDictBatchMode(string[] adjustedPaths, GameID gameID)
+        private static Dictionary<string, int> LoadZoneIDMapping(GenerationType generationType, GameID gameID, string virtualPath)
         {
-            var hasLoadedZoneMappingDict = false;
+            Dictionary<string, int> zoneMappingDict;
 
-            foreach (var adjustedPath in adjustedPaths)
+            if (generationType == GenerationType.single)
             {
-                if (!hasLoadedZoneMappingDict && adjustedPath.StartsWith("ac") || adjustedPath.StartsWith("event") || adjustedPath.StartsWith("txtres"))
-                {
-                    _ZoneIDMappingDictBatch.Clear();
-                    _ZoneIDMappingDictBatch = PathGenMethods.DeserializeZoneIDMapping(gameID, adjustedPath);
-                    hasLoadedZoneMappingDict = true;
-                }
+                zoneMappingDict = PathGenMethods.DeserializeZoneIDMapping(gameID, virtualPath);
             }
+            else
+            {
+                zoneMappingDict = _ZoneIDMappingDictBatch;
+            }
+
+            return zoneMappingDict;
         }
 
         private static FileCodeOutput ProcessPath(string virtualPath, GameID gameID, GenerationType generationType, int fileID)
@@ -156,14 +172,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             switch (virtualPathData[0])
             {
                 case "ac":
-                    if (generationType == GenerationType.single)
-                    {
-                        zoneMappingDict = PathGenMethods.DeserializeZoneIDMapping(gameID, virtualPath);
-                    }
-                    else
-                    {
-                        zoneMappingDict = _ZoneIDMappingDictBatch;
-                    }
+                    zoneMappingDict = LoadZoneIDMapping(generationType, gameID, virtualPath);
 
                     if (virtualPathData.Length < 5)
                     {
@@ -201,14 +210,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     break;
 
                 case "event":
-                    if (generationType == GenerationType.single)
-                    {
-                        zoneMappingDict = PathGenMethods.DeserializeZoneIDMapping(gameID, virtualPath);
-                    }
-                    else
-                    {
-                        zoneMappingDict = _ZoneIDMappingDictBatch;
-                    }
+                    zoneMappingDict = LoadZoneIDMapping(generationType, gameID, virtualPath);
 
                     if (virtualPathData.Length < 5)
                     {
@@ -265,14 +267,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     break;
 
                 case "txtres":
-                    if (generationType == GenerationType.single)
-                    {
-                        zoneMappingDict = PathGenMethods.DeserializeZoneIDMapping(gameID, virtualPath);
-                    }
-                    else
-                    {
-                        zoneMappingDict = _ZoneIDMappingDictBatch;
-                    }
+                    zoneMappingDict = LoadZoneIDMapping(generationType, gameID, virtualPath);
 
                     if (virtualPathData.Length < 2)
                     {
