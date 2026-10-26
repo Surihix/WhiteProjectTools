@@ -209,6 +209,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     fileCodeOutput = WhiteChrDir.ProcessChrPath(virtualPathData, virtualPath, gameID);
                     break;
 
+                case "db":
+                    if (virtualPathData.Length < 3)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
+
+                    fileCodeOutput = WhiteDbDir.ProcessDbPath(virtualPathData, virtualPath, gameID);
+                    break;
+
                 case "event":
                     zoneMappingDict = LoadZoneIDMapping(generationType, gameID, virtualPath);
 
@@ -299,6 +308,11 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     SharedMethods.ErrorInTask($"Valid root directory is not specified!\nSpecified Path:\n{virtualPath}");
                     break;
 
+            }
+
+            if (fileCodeOutput.FileCode == 0)
+            {
+                SharedMethods.ErrorInTask($"Specified virtual path is unsupported or invalid!\nSpecified Path:\n{virtualPath}");
             }
 
             return fileCodeOutput;
