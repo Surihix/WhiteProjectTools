@@ -321,7 +321,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
             if (fileCodeOutput.FileCode == 0)
             {
-                SharedMethods.ErrorInTask($"Specified virtual path is unsupported or invalid!\nSpecified Path:\n{virtualPath}");
+                SharedMethods.ErrorInTask($"Failed to generate filecode for the specified virtual path!\nSpecified Path:\n{virtualPath}");
             }
 
             return fileCodeOutput;

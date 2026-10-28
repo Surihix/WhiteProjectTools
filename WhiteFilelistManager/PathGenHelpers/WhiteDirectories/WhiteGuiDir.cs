@@ -35,6 +35,394 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
+            var isValid = ValidatedGuiPath(virtualPath, gameID);
+
+            if (!isValid)
+            {
+                SharedMethods.ErrorInTask($"Specified virtual path is unsupported or invalid!\nSpecified Path:\n{virtualPath}");
+            }
+
+            var fileName = Path.GetFileName(virtualPath);
+
+            if (virtualPath.StartsWith(PathGenConstants.GuiScenePath))
+            {
+                var sceneID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(sceneID, 999);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified scene ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                if (fileExtn == ".xgr")
+                {
+                    var mainType = 120;
+
+                    var categoryVal = 128;
+
+                    long fileCodeMerged = 0;
+                    var bitIndex = 0;
+
+                    // 12 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(sceneID, bitIndex);
+                    bitIndex += 12;
+
+                    // 4 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                    bitIndex += 4;
+
+                    // 8 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+                    bitIndex += 8;
+
+                    // 8 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                    fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                }
+                else
+                {
+                    var mainType = 121;
+
+                    long fileCodeMerged = 0;
+                    var bitIndex = 0;
+
+                    // 12 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(sceneID, bitIndex);
+                    bitIndex += 12;
+
+                    // 12 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                    bitIndex += 12;
+
+                    // 8 bits
+                    fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                    fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                }
+            }
+
+            if (virtualPath.StartsWith(PathGenConstants.GuiResidentAutoclipPath))
+            {
+                var mainType = 128;
+
+                var categoryVal = 3;
+
+                var autoclipID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(autoclipID, 999);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified autoclip ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var internalID = GetInternalID(2, 1, autoclipID, fileExtn);
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 12;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+                bitIndex += 12;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+            }
+
+            if (virtualPath.StartsWith(PathGenConstants.GuiResidentClipbgPath))
+            {
+                var mainType = 128;
+
+                var categoryVal = 5;
+
+                var clipbgID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(clipbgID, 99);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified clipbg ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var internalID = GetInternalID(0, 0, clipbgID, fileExtn);
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 12;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+                bitIndex += 12;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+            }
+
+            if (virtualPath.StartsWith(PathGenConstants.GuiResidentMissionPath))
+            {
+                var mainType = 130;
+
+                var missionPictID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(missionPictID, 99);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified ms_pict ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var grpIDiterator = 0;
+                var grpID = 16;
+                var internalID = 0;
+                var currentIDinitial = 0;
+
+                for (int i = 0; i < missionPictID + 1; i++)
+                {
+                    if (i == missionPictID)
+                    {
+                        internalID = fileExtn == ".xgr" ? internalID + 1 : internalID + 2;
+                        break;
+                    }
+
+                    currentIDinitial += 256;
+                    internalID = currentIDinitial;
+                    grpIDiterator++;
+
+                    if (grpIDiterator == 16)
+                    {
+                        grpIDiterator = 0;
+                        grpID++;
+                        internalID = 0;
+                        currentIDinitial = 0;
+                    }
+                }
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 12;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(grpID, bitIndex);
+                bitIndex += 12;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+            }
+
+            if (virtualPath.StartsWith(PathGenConstants.GuiResidentMonsterPath))
+            {
+                var mainType = 128;
+
+                var categoryVal = 1;
+
+                var monsterID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(monsterID, 999);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified monster ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var internalID = GetInternalID(0, 0, monsterID, fileExtn);
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 12;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+                bitIndex += 12;
+
+                // 7 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+            }
+
+            if (virtualPath.StartsWith(PathGenConstants.GuiResidentPackPath))
+            {
+                var mainType = 128;
+
+                var categoryVal = 4;
+
+                var packID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(packID, 99);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified pack ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var internalID = GetInternalID(0, 0, packID, fileExtn);
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 8;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+                bitIndex += 12;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                bitIndex += 4;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+            }
+
+            if (virtualPath.StartsWith(PathGenConstants.GuiResidentReviewPath))
+            {
+
+            }
+
+            if (virtualPath.StartsWith(PathGenConstants.GuiResidentShopPath))
+            {
+                var mainType = 128;
+
+                var shopID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(shopID, 99);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified shop ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var internalID = GetInternalID(32, 0, shopID, fileExtn);
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 12;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                bitIndex += 12;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+            }
+
+            if (virtualPath.StartsWith(PathGenConstants.GuiResidentStatusPath))
+            {
+
+            }
+
+            if (virtualPath.StartsWith(PathGenConstants.GuiResidentTutorialPath))
+            {
+                var mainType = 128;
+
+                var categoryVal = 4;
+
+                var tutorialID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(tutorialID, 127);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified tutorial ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var langID = Path.GetFileNameWithoutExtension(virtualPath).Replace(".win32", "");
+                langID = langID.Substring(langID.Length - 2);
+
+                var internalID = 32;
+
+                for (int i = 1; i < tutorialID + 1; i++)
+                {
+                    if (i == tutorialID)
+                    {
+                        if (langID != "jp")
+                        {
+                            switch (langID)
+                            {
+                                case "us":
+                                    internalID += 2;
+                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                    break;
+
+                                case "uk":
+                                    internalID += 4;
+                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                    break;
+
+                                case "it":
+                                    internalID += 6;
+                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                    break;
+
+                                case "gr":
+                                    internalID += 8;
+                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                    break;
+
+                                case "fr":
+                                    internalID += 10;
+                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                    break;
+
+                                case "sp":
+                                    internalID += 12;
+                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                    break;
+                            }
+                        }
+                        else
+                        {
+                            internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                        }
+
+                        break;
+                    }
+                    else
+                    {
+                        internalID += 14;
+                        internalID += 18;
+                    }
+                }
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 12;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+                bitIndex += 12;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+            }
+
             return fileCodeOutput;
         }
         #endregion
@@ -49,6 +437,49 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             if (!_validExtensions.Contains(fileExtn))
             {
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
+            }
+
+            var isValid = ValidatedGuiPath(virtualPath, gameID);
+
+            if (!isValid)
+            {
+                SharedMethods.ErrorInTask($"Specified virtual path is unsupported or invalid!\nSpecified Path:\n{virtualPath}");
+            }
+
+            var fileName = Path.GetFileName(virtualPath);
+
+            if (virtualPath.StartsWith(PathGenConstants.GuiScenePath))
+            {
+                var fileExtnVal = fileExtn == ".xgr" ? 136 : 144;
+
+                var sceneID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(sceneID, 999);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified scene ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(sceneID, bitIndex);
+                bitIndex += 12;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                bitIndex += 8;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(fileExtnVal, bitIndex);
+                bitIndex += 8;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                fileCodeOutput.FileTypeID = 112;
             }
 
             return fileCodeOutput;
@@ -67,7 +498,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             {
                 isValid = true;
             }
-            else if (virtualPath.StartsWith(PathGenConstants.GuiResidentClipbgPath) && gameID == GameID.xiii)
+            else if (virtualPath.StartsWith(PathGenConstants.GuiResidentClipbgPath))
             {
                 isValid = true;
             }
@@ -109,6 +540,26 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             }
 
             return isValid;
+        }
+
+        private static int GetInternalID(int idCounterStart, int counterStart, int numInFileName, string fileExtn)
+        {
+            var currentFileID = idCounterStart;
+
+            for (int i = counterStart; i < numInFileName + 1; i++)
+            {
+                if (i == numInFileName)
+                {
+                    currentFileID = fileExtn == ".xgr" ? currentFileID : currentFileID + 1;
+                    break;
+                }
+                else
+                {
+                    currentFileID += 2;
+                }
+            }
+
+            return currentFileID;
         }
     }
 }

@@ -1,6 +1,6 @@
 ﻿namespace WhiteProjectTools.WhiteImageViewer.Support.Structures
 {
-    internal class DDSFlags
+    public class DDSFlags
     {
         public enum SurfaceType
         {

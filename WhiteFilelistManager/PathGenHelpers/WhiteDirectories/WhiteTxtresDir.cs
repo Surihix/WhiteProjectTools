@@ -356,22 +356,22 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         }
         #endregion
 
-        private static bool ValidateTxtresPath(string startingPortion, GameID gameID)
+        private static bool ValidateTxtresPath(string virtualPath, GameID gameID)
         {
             var isValid = false;
 
-            if (startingPortion == PathGenConstants.TxtresAcPath)
+            if (virtualPath.StartsWith(PathGenConstants.TxtresAcPath))
             {
                 if (gameID == GameID.xiii || gameID == GameID.xiii2)
                 {
                     isValid = true;
                 }
             }
-            else if (startingPortion == PathGenConstants.TxtresEventPath)
+            else if (virtualPath.StartsWith(PathGenConstants.TxtresEventPath))
             {
                 isValid = true;
             }
-            else if (startingPortion == PathGenConstants.TxtresZonePath)
+            else if (virtualPath.StartsWith(PathGenConstants.TxtresZonePath))
             {
                 isValid = true;
             }

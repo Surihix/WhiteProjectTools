@@ -2,7 +2,7 @@
 {
     public partial class CompatForm : Form
     {
-        public string? PlatformCode;
+        public string PlatformCode;
 
         public CompatForm()
         {

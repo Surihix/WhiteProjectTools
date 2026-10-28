@@ -42,6 +42,7 @@
             OpenTRBIMGBoption = new ToolStripMenuItem();
             OpenXGRIMGBOption = new ToolStripMenuItem();
             OpenXFVIMGBOption = new ToolStripMenuItem();
+            OpenIMGBOption = new ToolStripMenuItem();
             ClearViewerOption = new ToolStripMenuItem();
             PreviewLabel = new Label();
             ImgPanel = new Panel();
@@ -136,7 +137,7 @@
             // 
             // FileToolStripMenuItem
             // 
-            FileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { OpenTXBIMGBOption, OpenVTEXIMGBOption, OpenTRBIMGBoption, OpenXGRIMGBOption, OpenXFVIMGBOption, ClearViewerOption });
+            FileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { OpenTXBIMGBOption, OpenVTEXIMGBOption, OpenTRBIMGBoption, OpenXGRIMGBOption, OpenXFVIMGBOption, OpenIMGBOption, ClearViewerOption });
             FileToolStripMenuItem.Name = "FileToolStripMenuItem";
             FileToolStripMenuItem.Size = new Size(37, 20);
             FileToolStripMenuItem.Text = "File";
@@ -144,42 +145,49 @@
             // OpenTXBIMGBOption
             // 
             OpenTXBIMGBOption.Name = "OpenTXBIMGBOption";
-            OpenTXBIMGBOption.Size = new Size(196, 22);
-            OpenTXBIMGBOption.Text = "Open TXB/TXBH_IMGB";
+            OpenTXBIMGBOption.Size = new Size(205, 22);
+            OpenTXBIMGBOption.Text = "Open TXB/TXBH_IMGB...";
             OpenTXBIMGBOption.Click += OpenTXBIMGBOption_Click;
             // 
             // OpenVTEXIMGBOption
             // 
             OpenVTEXIMGBOption.Name = "OpenVTEXIMGBOption";
-            OpenVTEXIMGBOption.Size = new Size(196, 22);
-            OpenVTEXIMGBOption.Text = "Open VTEX_IMGB";
+            OpenVTEXIMGBOption.Size = new Size(205, 22);
+            OpenVTEXIMGBOption.Text = "Open VTEX_IMGB...";
             OpenVTEXIMGBOption.Click += OpenVTEXIMGBOption_Click;
             // 
             // OpenTRBIMGBoption
             // 
             OpenTRBIMGBoption.Name = "OpenTRBIMGBoption";
-            OpenTRBIMGBoption.Size = new Size(196, 22);
+            OpenTRBIMGBoption.Size = new Size(205, 22);
             OpenTRBIMGBoption.Text = "Open TRB_IMGB...";
             OpenTRBIMGBoption.Click += OpenTRBIMGBoption_Click;
             // 
             // OpenXGRIMGBOption
             // 
             OpenXGRIMGBOption.Name = "OpenXGRIMGBOption";
-            OpenXGRIMGBOption.Size = new Size(196, 22);
+            OpenXGRIMGBOption.Size = new Size(205, 22);
             OpenXGRIMGBOption.Text = "Open XGR_IMGB...";
             OpenXGRIMGBOption.Click += OpenXGRIMGBOption_Click;
             // 
             // OpenXFVIMGBOption
             // 
             OpenXFVIMGBOption.Name = "OpenXFVIMGBOption";
-            OpenXFVIMGBOption.Size = new Size(196, 22);
-            OpenXFVIMGBOption.Text = "Open XFV_IMGB";
+            OpenXFVIMGBOption.Size = new Size(205, 22);
+            OpenXFVIMGBOption.Text = "Open XFV_IMGB...";
             OpenXFVIMGBOption.Click += OpenXFVIMGBOption_Click;
+            // 
+            // OpenIMGBOption
+            // 
+            OpenIMGBOption.Name = "OpenIMGBOption";
+            OpenIMGBOption.Size = new Size(205, 22);
+            OpenIMGBOption.Text = "Open IMGB...";
+            OpenIMGBOption.Click += OpenIMGBOption_Click;
             // 
             // ClearViewerOption
             // 
             ClearViewerOption.Name = "ClearViewerOption";
-            ClearViewerOption.Size = new Size(196, 22);
+            ClearViewerOption.Size = new Size(205, 22);
             ClearViewerOption.Text = "Clear Viewer";
             ClearViewerOption.Click += ClearViewerOption_Click;
             // 
@@ -416,5 +424,6 @@
         private Label ImgLabel;
         private TextBox ImgGroupTxtBox;
         private TextBox ImgNameTxtBox;
+        private ToolStripMenuItem OpenIMGBOption;
     }
 }

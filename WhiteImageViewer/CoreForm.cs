@@ -140,7 +140,7 @@ namespace WhiteProjectTools.WhiteImageViewer
             }
         }
 
-        private void LoadUngroupedImage(string headerBlockFile, string platformCode)
+        private void LoadUngroupedImage(byte[] headerBlockData, string headerBlockName, string platformCode)
         {
             ClearViewer();
             LogStatus("Loading image file....");
@@ -155,7 +155,7 @@ namespace WhiteProjectTools.WhiteImageViewer
 
                 try
                 {
-                    var ddsData = ImgLoader.LoadImageFile(File.ReadAllBytes(headerBlockFile), Path.GetFileName(headerBlockFile), IMGBSelectOFD.FileName, platformCode);
+                    var ddsData = ImgLoader.LoadImageFile(headerBlockData, headerBlockName, IMGBSelectOFD.FileName, platformCode);
                     hasLoaded = true;
 
                     BeginInvoke(new Action(() =>
@@ -251,7 +251,7 @@ namespace WhiteProjectTools.WhiteImageViewer
             if (hasSelectedBoth)
             {
                 var platformCode = SetPlatformCode();
-                LoadUngroupedImage(txbSelectOFD.FileName, platformCode);
+                LoadUngroupedImage(File.ReadAllBytes(txbSelectOFD.FileName), Path.GetFileName(txbSelectOFD.FileName), platformCode);
             }
         }
         #endregion
@@ -279,7 +279,7 @@ namespace WhiteProjectTools.WhiteImageViewer
             if (hasSelectedBoth)
             {
                 var platformCode = SetPlatformCode();
-                LoadUngroupedImage(vtexSelectOFD.FileName, platformCode);
+                LoadUngroupedImage(File.ReadAllBytes(vtexSelectOFD.FileName), Path.GetFileName(vtexSelectOFD.FileName), platformCode);
             }
         }
         #endregion
@@ -514,6 +514,21 @@ namespace WhiteProjectTools.WhiteImageViewer
                         }
                     }
                 });
+            }
+        }
+        #endregion
+
+        #region Open IMGB
+        private void OpenIMGBOption_Click(object sender, EventArgs e)
+        {
+            if (IMGBSelectOFD.ShowDialog() == DialogResult.OK)
+            {
+                var imgbLoadForm = new IMGBLoadForm(IMGBSelectOFD.FileName);
+                imgbLoadForm.ShowDialog();
+                var headerBlockData = imgbLoadForm.HeaderBlockData;
+                var platform = imgbLoadForm.Platform;
+
+                LoadUngroupedImage(headerBlockData, Path.GetFileName(IMGBSelectOFD.FileName), platform);
             }
         }
         #endregion
