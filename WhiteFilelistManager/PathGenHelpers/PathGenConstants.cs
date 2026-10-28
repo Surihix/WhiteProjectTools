@@ -49,14 +49,18 @@
         #endregion
 
         #region gui directories
+        public static readonly string GuiScenePath = "gui/scene";
         public static readonly string GuiResidentAutoclipPath = "gui/resident/autoclip";
         public static readonly string GuiResidentClipbgPath = "gui/resident/clipbg";
+        public static readonly string GuiResidentFacePath = "gui/resident/face";
+        public static readonly string GuiResidentFacebookPath = "gui/resident/facebook";
         public static readonly string GuiResidentMissionPath = "gui/resident/mission";
         public static readonly string GuiResidentMonsterPath = "gui/resident/monster";
         public static readonly string GuiResidentPackPath = "gui/resident/pack";
+        public static readonly string GuiResidentReviewPath = "gui/resident/review";
         public static readonly string GuiResidentShopPath = "gui/resident/shop";
+        public static readonly string GuiResidentStatusPath = "gui/resident/status";
         public static readonly string GuiResidentTutorialPath = "gui/resident/tutorial";
-        public static readonly string GuiScenePath = "gui/scene";
         #endregion
 
         #region mot directories

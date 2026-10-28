@@ -229,6 +229,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     fileCodeOutput = WhiteEventDir.ProcessEventPath(virtualPathData, virtualPath, gameID, zoneMappingDict);
                     break;
 
+                case "gui":
+                    if (virtualPathData.Length < 3)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
+
+                    fileCodeOutput = WhiteGuiDir.ProcessGuiPath(virtualPathData, virtualPath, gameID);
+                    break;
+
                 case "mot":
                     if (virtualPathData.Length < 4)
                     {
