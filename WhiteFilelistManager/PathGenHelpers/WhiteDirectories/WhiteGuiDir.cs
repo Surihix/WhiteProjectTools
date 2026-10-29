@@ -295,7 +295,39 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             if (virtualPath.StartsWith(PathGenConstants.GuiResidentReviewPath))
             {
+                var mainType = 128;
 
+                var categoryVal = 32;
+
+                var reviewID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(reviewID, 99);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified review ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var internalID = GetInternalID(0, 0, reviewID, fileExtn);
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 8;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+                bitIndex += 12;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                bitIndex += 4;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
             }
 
             if (virtualPath.StartsWith(PathGenConstants.GuiResidentShopPath))
@@ -331,7 +363,39 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             if (virtualPath.StartsWith(PathGenConstants.GuiResidentStatusPath))
             {
+                var mainType = 128;
 
+                var categoryVal = 3;
+
+                var statusID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(statusID, 99);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified status ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var internalID = GetInternalID(0, 0, statusID, fileExtn);
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 8;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+                bitIndex += 12;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                bitIndex += 4;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(mainType, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
             }
 
             if (virtualPath.StartsWith(PathGenConstants.GuiResidentTutorialPath))

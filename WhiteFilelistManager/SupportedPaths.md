@@ -21,6 +21,16 @@ N.B: Set the Game to XIII in the tool.
 | db/bg | .wdb files | |
 | db/script | .wdb files | |
 | event/schedule | .bin, .imgb and .xwb files | requires id to be specified, if its new zone |
+| gui/scene | .imgb and .xgr files | |
+| gui/resident/autoclip | .imgb and .xgr files | |
+| gui/resident/clipbg | .imgb and .xgr files | |
+| gui/resident/mission | .imgb and .xgr files | |
+| gui/resident/monster | .imgb and .xgr files | |
+| gui/resident/pack | .imgb and .xgr files | |
+| gui/resident/review | .imgb and .xgr files | |
+| gui/resident/shop | .imgb and .xgr files | |
+| gui/resident/status | .imgb and .xgr files | |
+| gui/resident/tutorial | .imgb and .xgr files | |
 | mot/fa | .bin files | |
 | mot/mon | .bin files | |
 | mot/npc | .bin files | |
@@ -65,6 +75,11 @@ N.B: Set the Game to XIII-2 in the tool.
 | db/script | .wdb files | |
 | db/select | .wdb files | |
 | event/schedule | .bin, .imgb and .xwb files | |
+| gui/scene | .imgb and .xgr files | |
+| gui/resident/autoclip | .imgb and .xgr files | |
+| gui/resident/pack | .imgb and .xgr files | |
+| gui/resident/shop | .imgb and .xgr files | |
+| gui/resident/tutorial | .imgb and .xgr files | |
 | mot/fa | .bin files | |
 | mot/mon | .bin files | |
 | mot/npc | .bin files | |
@@ -108,6 +123,10 @@ N.B: Set the Game to XIII-LR in the tool.
 | db/script | .wdb files | |
 | db/select | .wdb files | |
 | event/schedule | .bin, .imgb and .xwb files | |
+| gui/resident/autoclip | .imgb and .xgr files | |
+| gui/resident/pack | .imgb and .xgr files | |
+| gui/resident/shop | .imgb and .xgr files | |
+| gui/resident/tutorial | .imgb and .xgr files | |
 | mot/fa | .bin files | |
 | mot/mon | .bin files | |
 | mot/npc | .bin files | |
