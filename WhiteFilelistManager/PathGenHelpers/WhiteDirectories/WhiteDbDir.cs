@@ -34,7 +34,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            var isValid = ValidatedDbPath(virtualPath, gameID);
+            var isValid = ValidateDbPath(virtualPath, gameID);
 
             if (!isValid)
             {
@@ -201,7 +201,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            var isValid = ValidatedDbPath(virtualPath, gameID);
+            var isValid = ValidateDbPath(virtualPath, gameID);
 
             if (!isValid)
             {
@@ -361,7 +361,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 SharedMethods.ErrorInTask($"Specified file type for this path is invalid!\nSpecified Path:\n{virtualPath}");
             }
 
-            var isValid = ValidatedDbPath(virtualPath, gameID);
+            var isValid = ValidateDbPath(virtualPath, gameID);
 
             if (!isValid)
             {
@@ -531,7 +531,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
         }
         #endregion
 
-        private static bool ValidatedDbPath(string virtualPath, GameID gameID)
+        private static bool ValidateDbPath(string virtualPath, GameID gameID)
         {
             var isValid = false;
 
