@@ -415,60 +415,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 var langID = Path.GetFileNameWithoutExtension(virtualPath).Replace(".win32", "");
                 langID = langID.Substring(langID.Length - 2);
 
-                var internalID = 32;
-
-                for (int i = 1; i < tutorialID + 1; i++)
-                {
-                    if (i == tutorialID)
-                    {
-                        if (langID != "jp")
-                        {
-                            switch (langID)
-                            {
-                                case "us":
-                                    internalID += 2;
-                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                                    break;
-
-                                case "uk":
-                                    internalID += 4;
-                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                                    break;
-
-                                case "it":
-                                    internalID += 6;
-                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                                    break;
-
-                                case "gr":
-                                    internalID += 8;
-                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                                    break;
-
-                                case "fr":
-                                    internalID += 10;
-                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                                    break;
-
-                                case "sp":
-                                    internalID += 12;
-                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                                    break;
-                            }
-                        }
-                        else
-                        {
-                            internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                        }
-
-                        break;
-                    }
-                    else
-                    {
-                        internalID += 14;
-                        internalID += 18;
-                    }
-                }
+                var internalID = GetInternalIDforTutorial(32, tutorialID, langID, fileExtn);
 
                 long fileCodeMerged = 0;
                 var bitIndex = 0;
@@ -607,22 +554,158 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             if (virtualPath.StartsWith(PathGenConstants.GuiResidentClipbgPath))
             {
+                var categoryVal = 5;
 
+                var clipbgID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(clipbgID, 99);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified clipbg ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var internalID = GetInternalID(0, 0, clipbgID, fileExtn);
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 12;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+                bitIndex += 12;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                bitIndex += 4;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                fileCodeOutput.FileTypeID = 128;
             }
 
             if (virtualPath.StartsWith(PathGenConstants.GuiResidentFacePath))
             {
+                var categoryVal = 129;
 
+                var faceID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(faceID, 999);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified face ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var internalID = GetInternalID(0, 0, faceID, fileExtn);
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 12;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                bitIndex += 12;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                fileCodeOutput.FileTypeID = 128;
             }
 
             if (virtualPath.StartsWith(PathGenConstants.GuiResidentFacebookPath))
             {
+                var categoryVal = 130;
 
+                var facebookID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(facebookID, 99);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified facebook ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var internalID = GetInternalID(0, 0, facebookID, fileExtn);
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 12;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                bitIndex += 12;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                fileCodeOutput.FileTypeID = 128;
             }
 
             if (virtualPath.StartsWith(PathGenConstants.GuiResidentMissionPath))
             {
+                var categoryVal = 2;
 
+                var missionPictID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(missionPictID, 99);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified ms_pict ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var grpIDiterator = 0;
+                var grpID = 16;
+                var internalID = 0;
+                var currentIDinitial = 0;
+
+                for (int i = 0; i < missionPictID + 1; i++)
+                {
+                    if (i == missionPictID)
+                    {
+                        internalID = fileExtn == ".xgr" ? internalID + 1 : internalID + 2;
+                        break;
+                    }
+
+                    currentIDinitial += 256;
+                    internalID = currentIDinitial;
+                    grpIDiterator++;
+
+                    if (grpIDiterator == 16)
+                    {
+                        grpIDiterator = 0;
+                        grpID++;
+                        internalID = 0;
+                        currentIDinitial = 0;
+                    }
+                }
+
+                long fileCodeMerged = 0;
+                int bitIndex = 0;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 12;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(grpID, bitIndex);
+                bitIndex += 12;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                fileCodeOutput.FileTypeID = 128;
             }
 
             if (virtualPath.StartsWith(PathGenConstants.GuiResidentPackPath))
@@ -646,19 +729,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
                 bitIndex += 8;
 
-                // 4 bits
+                // 12 bits
                 fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+                bitIndex += 12;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
                 bitIndex += 4;
 
-                // 11 bits
-                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
-                bitIndex += 11;
-
-                // 5 bits
-                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
-                bitIndex += 5;
-
-                // 4 bits
+                // 8 bits
                 fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
 
                 fileCodeOutput.FileCode = (uint)fileCodeMerged;
@@ -667,7 +746,38 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             if (virtualPath.StartsWith(PathGenConstants.GuiResidentReviewPath))
             {
+                var categoryVal = 32;
 
+                var reviewID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(reviewID, 99);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified review ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var internalID = GetInternalID(0, 0, reviewID, fileExtn);
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 8;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+                bitIndex += 12;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                bitIndex += 4;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                fileCodeOutput.FileTypeID = 128;
             }
 
             if (virtualPath.StartsWith(PathGenConstants.GuiResidentShopPath))
@@ -706,7 +816,38 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 
             if (virtualPath.StartsWith(PathGenConstants.GuiResidentStatusPath))
             {
+                var categoryVal = 3;
 
+                var statusID = PathGenMethods.DeriveNumFromString(fileName);
+                isValid = PathGenMethods.CheckDerivedNumber(statusID, 99);
+
+                if (!isValid)
+                {
+                    SharedMethods.ErrorInTask($"Specified status ID is too large or invalid!\nSpecified Path:\n{virtualPath}");
+                }
+
+                var internalID = GetInternalID(0, 0, statusID, fileExtn);
+
+                long fileCodeMerged = 0;
+                var bitIndex = 0;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(internalID, bitIndex);
+                bitIndex += 8;
+
+                // 12 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(categoryVal, bitIndex);
+                bitIndex += 12;
+
+                // 4 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+                bitIndex += 4;
+
+                // 8 bits
+                fileCodeMerged = fileCodeMerged.MergeBits(0, bitIndex);
+
+                fileCodeOutput.FileCode = (uint)fileCodeMerged;
+                fileCodeOutput.FileTypeID = 128;
             }
 
             if (virtualPath.StartsWith(PathGenConstants.GuiResidentTutorialPath))
@@ -724,65 +865,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
                 var langID = Path.GetFileNameWithoutExtension(virtualPath).Replace(".win32", "");
                 langID = langID.Substring(langID.Length - 2);
 
-                var internalID = 32;
-
-                for (int i = 1; i < tutorialID + 1; i++)
-                {
-                    if (i == tutorialID)
-                    {
-                        if (langID != "jp")
-                        {
-                            switch (langID)
-                            {
-                                case "us":
-                                    internalID += 2;
-                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                                    break;
-
-                                case "it":
-                                    internalID += 6;
-                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                                    break;
-
-                                case "gr":
-                                    internalID += 8;
-                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                                    break;
-
-                                case "fr":
-                                    internalID += 10;
-                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                                    break;
-
-                                case "sp":
-                                    internalID += 12;
-                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                                    break;
-
-                                case "kr":
-                                    internalID += 16;
-                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                                    break;
-
-                                case "ch":
-                                    internalID += 20;
-                                    internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                                    break;
-                            }
-                        }
-                        else
-                        {
-                            internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
-                        }
-
-                        break;
-                    }
-                    else
-                    {
-                        internalID += 22;
-                        internalID += 10;
-                    }
-                }
+                var internalID = GetInternalIDforTutorial(32, tutorialID, langID, fileExtn);
 
                 long fileCodeMerged = 0;
                 var bitIndex = 0;
@@ -884,6 +967,86 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             }
 
             return currentFileID;
+        }
+
+        private static int GetInternalIDforTutorial(int internalIDStartCounter, int tutorialID, string langID, string fileExtn)
+        {
+            var internalID = internalIDStartCounter;
+
+            for (int i = 1; i < tutorialID + 1; i++)
+            {
+                if (i == tutorialID)
+                {
+                    if (langID != "jp")
+                    {
+                        switch (langID)
+                        {
+                            case "us":
+                                internalID += 2;
+                                internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                break;
+
+                            case "uk":
+                                internalID += 4;
+                                internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                break;
+
+                            case "it":
+                                internalID += 6;
+                                internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                break;
+
+                            case "gr":
+                                internalID += 8;
+                                internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                break;
+
+                            case "fr":
+                                internalID += 10;
+                                internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                break;
+
+                            case "sp":
+                                internalID += 12;
+                                internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                break;
+
+                            case "ru":
+                                internalID += 14;
+                                internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                break;
+
+                            case "kr":
+                                internalID += 16;
+                                internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                break;
+
+                            case "ck":
+                                internalID += 18;
+                                internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                break;
+
+                            case "ch":
+                                internalID += 20;
+                                internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        internalID = fileExtn == ".xgr" ? internalID : internalID + 1;
+                    }
+
+                    break;
+                }
+                else
+                {
+                    internalID += 22;
+                    internalID += 10;
+                }
+            }
+
+            return internalID;
         }
     }
 }
