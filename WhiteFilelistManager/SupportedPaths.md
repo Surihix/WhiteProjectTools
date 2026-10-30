@@ -77,8 +77,13 @@ N.B: Set the Game to XIII-2 in the tool.
 | event/schedule | .bin, .imgb and .xwb files | |
 | gui/scene | .imgb and .xgr files | |
 | gui/resident/autoclip | .imgb and .xgr files | |
+| gui/resident/clipbg | .imgb and .xgr files | |
+| gui/resident/face | .imgb and .xgr files | |
+| gui/resident/mission | .imgb and .xgr files | |
 | gui/resident/pack | .imgb and .xgr files | |
+| gui/resident/review | .imgb and .xgr files | |
 | gui/resident/shop | .imgb and .xgr files | |
+| gui/resident/status | .imgb and .xgr files | |
 | gui/resident/tutorial | .imgb and .xgr files | |
 | mot/fa | .bin files | |
 | mot/mon | .bin files | |
@@ -124,8 +129,14 @@ N.B: Set the Game to XIII-LR in the tool.
 | db/select | .wdb files | |
 | event/schedule | .bin, .imgb and .xwb files | |
 | gui/resident/autoclip | .imgb and .xgr files | |
+| gui/resident/clipbg | .imgb and .xgr files | |
+| gui/resident/face | .imgb and .xgr files | |
+| gui/resident/facebook | .imgb and .xgr files | |
+| gui/resident/mission | .imgb and .xgr files | |
 | gui/resident/pack | .imgb and .xgr files | |
+| gui/resident/review | .imgb and .xgr files | |
 | gui/resident/shop | .imgb and .xgr files | |
+| gui/resident/status | .imgb and .xgr files | |
 | gui/resident/tutorial | .imgb and .xgr files | |
 | mot/fa | .bin files | |
 | mot/mon | .bin files | |
