@@ -104,82 +104,152 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
         {
             var fileCodeAndPathsDict = new Dictionary<string, FileCodeOutput>();
 
+            for (int i = 0; i < fileCodeOutputCollected.Length; i++)
+            {
+                fileCodeAndPathsDict.Add(adjustedPaths[i], fileCodeOutputCollected[i]);
+            }
+
             if (gameID == GameID.xiii)
             {
-                var fileCodes = new uint[fileCodeOutputCollected.Length];
+                return MergeXIIIFileCodeAndPaths(fileCodeOutputCollected, adjustedPaths, fileCodeAndPathsDict);
+            }
+            else
+            {
+                return MergeXIII2LRFileCodeAndPaths(fileCodeOutputCollected, adjustedPaths, fileCodeAndPathsDict);
+            }
+        }
 
-                for (int i = 0; i < fileCodeOutputCollected.Length; i++)
+        private static Dictionary<string, FileCodeOutput> MergeXIIIFileCodeAndPaths(FileCodeOutput[] fileCodeOutputCollected, string[] adjustedPaths, Dictionary<string, FileCodeOutput> fileCodeAndPathsDict)
+        {
+            var mergedFileCodeAndPathsDict = new Dictionary<string, FileCodeOutput>();
+
+            var totalFileCount = fileCodeOutputCollected.Length;
+
+            // Pass 1 (sort fileCodes)
+            var fileCodes = new uint[totalFileCount];
+
+            for (int i = 0; i < totalFileCount; i++)
+            {
+                fileCodes[i] = fileCodeOutputCollected[i].FileCode;
+            }
+
+            Array.Sort(fileCodes);
+
+            // Pass 2 (link fileCodes and paths)
+            var fileCodesProcessed = new uint[totalFileCount];
+            int index = 0;
+
+            foreach (var fileCode in fileCodes)
+            {
+                for (int j = 0; j < totalFileCount; j++)
                 {
-                    fileCodes[i] = fileCodeOutputCollected[i].FileCode;
+                    if (fileCodeOutputCollected[j].FileCode == fileCode)
+                    {
+                        var currentCodeOutput = fileCodeOutputCollected[j];
+                        var currentAdjustedPath = adjustedPaths[j];
+
+                        if (fileCodesProcessed.Contains(fileCode))
+                        {
+                            foreach (var fileCodeAndPaths in fileCodeAndPathsDict)
+                            {
+                                var pathInDict = fileCodeAndPaths.Key;
+                                var codeInDict = fileCodeAndPaths.Value.FileCode;
+
+                                if (fileCode == codeInDict && !mergedFileCodeAndPathsDict.ContainsKey(pathInDict))
+                                {
+                                    currentCodeOutput = fileCodeAndPaths.Value;
+                                    currentAdjustedPath = pathInDict;
+                                    break;
+                                }
+                            }
+                        }
+
+                        mergedFileCodeAndPathsDict.Add(currentAdjustedPath, currentCodeOutput);
+                        fileCodesProcessed[index] = fileCode;
+                        index++;
+                        break;
+                    }
+                }
+            }
+
+            return mergedFileCodeAndPathsDict;
+        }
+
+        private static Dictionary<string, FileCodeOutput> MergeXIII2LRFileCodeAndPaths(FileCodeOutput[] fileCodeOutputCollected, string[] adjustedPaths, Dictionary<string, FileCodeOutput> fileCodeAndPathsDict)
+        {
+            var mergedFileCodeAndPathsDict = new Dictionary<string, FileCodeOutput>();
+
+            var totalFileCount = fileCodeOutputCollected.Length;
+
+            // Pass 1 (sort fileTypeIDs)
+            var fileTypeIDsDict = new Dictionary<byte, List<uint>>();
+            var fileTypeIDs = new byte[totalFileCount];
+
+            for (int i = 0; i < totalFileCount; i++)
+            {
+                var fileCodeOutput = fileCodeOutputCollected[i];
+                var currentFileTypeID = fileCodeOutput.FileTypeID;
+
+                if (!fileTypeIDsDict.ContainsKey(currentFileTypeID))
+                {
+                    fileTypeIDsDict.Add(fileCodeOutput.FileTypeID, new List<uint>());
                 }
 
-                Array.Sort(fileCodes);
+                fileTypeIDsDict[currentFileTypeID].Add(fileCodeOutput.FileCode);
+                fileTypeIDs[i] = currentFileTypeID;
+            }
+
+            Array.Sort(fileTypeIDs);
+
+            // Pass 2 (sort fileCodes)
+            foreach (var fileTypeID in fileTypeIDs)
+            {
+                fileTypeIDsDict[fileTypeID].Sort();
+            }
+
+            // Pass 3 (link fileTypeIDs, fileCodes and paths)
+            foreach (var fileTypeID in fileTypeIDs)
+            {
+                var fileCodes = fileTypeIDsDict[fileTypeID];
+
+                var fileCodesProcessed = new uint[fileCodes.Count];
+                int index = 0;
 
                 foreach (var fileCode in fileCodes)
                 {
-                    for (int i = 0; i < fileCodeOutputCollected.Length; i++)
+                    for (int j = 0; j < totalFileCount; j++)
                     {
-                        if (fileCodeOutputCollected[i].FileCode == fileCode)
+                        if (fileCodeOutputCollected[j].FileCode == fileCode)
                         {
-                            var adjustedPath = adjustedPaths[i];
+                            var currentCodeOutput = fileCodeOutputCollected[j];
+                            var currentAdjustedPath = adjustedPaths[j];
 
-                            if (fileCodeAndPathsDict.ContainsKey(adjustedPath))
+                            if (fileCodesProcessed.Contains(fileCode))
                             {
+                                foreach (var fileCodeAndPaths in fileCodeAndPathsDict)
+                                {
+                                    var pathInDict = fileCodeAndPaths.Key;
+                                    var codeInDict = fileCodeAndPaths.Value.FileCode;
 
-                            }
-                            else
-                            {
-                                fileCodeAndPathsDict.Add(adjustedPath, fileCodeOutputCollected[i]);
+                                    if (fileCode == codeInDict && !mergedFileCodeAndPathsDict.ContainsKey(pathInDict))
+                                    {
+                                        currentCodeOutput = fileCodeAndPaths.Value;
+                                        currentAdjustedPath = pathInDict;
+                                        break;
+                                    }
+                                }
                             }
 
+                            mergedFileCodeAndPathsDict.Add(currentAdjustedPath, currentCodeOutput);
+                            fileCodesProcessed[index] = fileCode;
+                            index++;
                             break;
                         }
                     }
                 }
-
-                return fileCodeAndPathsDict;
             }
-            else
-            {
-                var fileTypeIDsDict = new Dictionary<byte, List<uint>>();
-                var fileTypeIDs = new byte[fileCodeOutputCollected.Length];
 
-                for (int i = 0; i < fileCodeOutputCollected.Length; i++)
-                {
-                    var fileCodeOutput = fileCodeOutputCollected[i];
-                    var currentFileTypeID = fileCodeOutput.FileTypeID;
-
-                    if (!fileTypeIDsDict.ContainsKey(currentFileTypeID))
-                    {
-                        fileTypeIDsDict.Add(fileCodeOutput.FileTypeID, new List<uint>());
-                    }
-
-                    fileTypeIDsDict[currentFileTypeID].Add(fileCodeOutput.FileCode);
-                    fileTypeIDs[i] = currentFileTypeID;
-                }
-
-                Array.Sort(fileTypeIDs);
-
-                foreach (var fileTypeID in fileTypeIDs)
-                {
-                    fileTypeIDsDict[fileTypeID].Sort();
-                }
-
-                foreach (var fileTypeID in fileTypeIDs)
-                {
-                    var fileCodeGroup = fileTypeIDsDict[fileTypeID];
-
-                    foreach (var fileCode in fileCodeGroup)
-                    {
-                        var fileCodeOutput = new FileCodeOutput() { FileCode = fileCode, FileTypeID = fileTypeID };
-                        var fileCodeOutputIndex = Array.IndexOf(fileCodeOutputCollected, fileCodeOutput);
-
-                        fileCodeAndPathsDict.Add(adjustedPaths[fileCodeOutputIndex], fileCodeOutput);
-                    }
-                }
-
-                return fileCodeAndPathsDict;
-            }
+            return mergedFileCodeAndPathsDict;
         }
     }
 }
