@@ -48,98 +48,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             return txtOutput;
         }
 
-        public static void GenerateJSONForDir(string dirToGeneratePaths, GameID gameID)
-        {
-            var adjustedPaths = PathGenMethods.AdjustPathsForBatchMode(dirToGeneratePaths);
-            LoadZoneIDMappingDictBatchMode(adjustedPaths, gameID);
-
-            var idBasedPathsDict = DeserializeIDBasedPathsBatchMode(dirToGeneratePaths);
-            var fileCodeOutputCollected = GeneratePathsForDir(adjustedPaths, idBasedPathsDict, gameID);
-        }
-
-        public static void GenerateTxtForDir(string dirToGeneratePaths, GameID gameID)
-        {
-            var adjustedPaths = PathGenMethods.AdjustPathsForBatchMode(dirToGeneratePaths);
-            LoadZoneIDMappingDictBatchMode(adjustedPaths, gameID);
-
-            var idBasedPathsDict = DeserializeIDBasedPathsBatchMode(dirToGeneratePaths);
-            var fileCodeOutputCollected = GeneratePathsForDir(adjustedPaths, idBasedPathsDict, gameID);
-        }
-
-        private static Dictionary<string, int> _ZoneIDMappingDictBatch = new();
-        private static void LoadZoneIDMappingDictBatchMode(string[] adjustedPaths, GameID gameID)
-        {
-            var hasLoadedZoneMappingDict = false;
-
-            foreach (var adjustedPath in adjustedPaths)
-            {
-                if (!hasLoadedZoneMappingDict && adjustedPath.StartsWith("ac") || adjustedPath.StartsWith("event") || adjustedPath.StartsWith("txtres"))
-                {
-                    _ZoneIDMappingDictBatch.Clear();
-                    _ZoneIDMappingDictBatch = PathGenMethods.DeserializeZoneIDMapping(gameID, adjustedPath);
-                    hasLoadedZoneMappingDict = true;
-                }
-            }
-        }
-
-        private static Dictionary<string, int> DeserializeIDBasedPathsBatchMode(string dirToGeneratePaths)
-        {
-            var idBasedPathsTxtFile = Path.Combine(dirToGeneratePaths, "#id_based_paths.txt");
-
-            var idBasedPathsDict = new Dictionary<string, int>();
-
-            if (File.Exists(idBasedPathsTxtFile))
-            {
-                using (var pathsReader = new StreamReader(idBasedPathsTxtFile))
-                {
-                    while (!pathsReader.EndOfStream)
-                    {
-                        var lineRead = pathsReader.ReadLine();
-                        var lineReadData = lineRead.Split('|');
-
-                        if (lineReadData.Length < 2)
-                        {
-                            continue;
-                        }
-
-                        var vPath = lineReadData[1];
-
-                        if (int.TryParse(vPath, out int id))
-                        {
-                            if (!idBasedPathsDict.ContainsKey(lineReadData[1]))
-                            {
-                                idBasedPathsDict.Add(vPath, id);
-                            }
-                        }
-                    }
-                }
-            }
-
-            return idBasedPathsDict;
-        }
-
-        private static FileCodeOutput[] GeneratePathsForDir(string[] adjustedPaths, Dictionary<string, int> idBasedPathsDict, GameID gameID)
-        {
-            var fileCodeOutputCollected = new FileCodeOutput[adjustedPaths.Length];
-
-            for (int i = 0; i < adjustedPaths.Length; i++)
-            {
-                var vPath = adjustedPaths[i];
-
-                var id = 0;
-
-                if (idBasedPathsDict.ContainsKey(vPath))
-                {
-                    id = idBasedPathsDict[vPath];
-                }
-
-                var fileCodeOutput = ProcessPath(vPath, gameID, GenerationType.batch, id);
-                fileCodeOutputCollected[i] = fileCodeOutput;
-            }
-
-            return fileCodeOutputCollected;
-        }
-
+        public static Dictionary<string, int> ZoneIDMappingDictBatch = new();
         private static Dictionary<string, int> LoadZoneIDMapping(GenerationType generationType, GameID gameID, string virtualPath)
         {
             Dictionary<string, int> zoneMappingDict;
@@ -150,13 +59,13 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             }
             else
             {
-                zoneMappingDict = _ZoneIDMappingDictBatch;
+                zoneMappingDict = ZoneIDMappingDictBatch;
             }
 
             return zoneMappingDict;
         }
 
-        private static FileCodeOutput ProcessPath(string virtualPath, GameID gameID, GenerationType generationType, int fileID)
+        public static FileCodeOutput ProcessPath(string virtualPath, GameID gameID, GenerationType generationType, int fileID)
         {
             var fileCodeOutput = new FileCodeOutput();
 
@@ -269,6 +178,15 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     }
 
                     fileCodeOutput = WhiteRailcamDir.ProcessRailcamPath(virtualPathData, virtualPath, gameID);
+                    break;
+
+                case "scene":
+                    if (virtualPathData.Length < 2)
+                    {
+                        PathGenMethods.InvalidMinimumPathLength(virtualPath);
+                    }
+
+                    fileCodeOutput = WhiteSceneDir.ProcessScenePath(virtualPathData, virtualPath, gameID);
                     break;
 
                 case "sound":

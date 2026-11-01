@@ -730,11 +730,11 @@ namespace WhiteProjectTools.WhiteFilelistManager
                 {
                     if (isJson)
                     {
-                        PathGenCore.GenerateJSONForDir(dirToGeneratePaths, gameID);
+                        PathGenBatch.GenerateJSONForDir(dirToGeneratePaths, gameID);
                     }
                     else
                     {
-                        PathGenCore.GenerateTxtForDir(dirToGeneratePaths, gameID);
+                        PathGenBatch.GenerateTxtForDir(dirToGeneratePaths, gameID);
                     }
 
                     hasGenerated = true;
