@@ -1,4 +1,6 @@
-﻿using WhiteProjectTools.WhiteFilelistManager.Support.Structures;
+﻿using System.Text.Json;
+using WhiteProjectTools.Support;
+using WhiteProjectTools.WhiteFilelistManager.Support.Structures;
 using static WhiteProjectTools.WhiteFilelistManager.Support.Structures.ManagerFlags;
 
 namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
@@ -14,6 +16,41 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             var fileCodeOutputCollected = GeneratePathsForDir(adjustedPathsData, idBasedPathsDict, gameID);
 
             var mergedFileCodesAndPaths = MergeFileCodesAndPaths(fileCodeOutputCollected, adjustedPathsData, gameID);
+
+            var outJsonFile = Path.Combine(Path.GetDirectoryName(dirToGeneratePaths), "generated_paths.json");
+
+            using (var jsonStream = new MemoryStream())
+            {
+                using (var jsonWriter = new Utf8JsonWriter(jsonStream, new JsonWriterOptions { Indented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+                {
+                    jsonWriter.WriteStartObject();
+                    jsonWriter.WriteNumber("fileCount", mergedFileCodesAndPaths.Count);
+
+                    jsonWriter.WriteStartArray("data");
+
+                    foreach (var mergedFileCodesAndPath in mergedFileCodesAndPaths)
+                    {
+                        jsonWriter.WriteStartObject();
+                        jsonWriter.WriteNumber("fileCode", mergedFileCodesAndPath.Value.FileCode);
+
+                        if (gameID == GameID.xiii2 || gameID == GameID.xiiilr)
+                        {
+                            jsonWriter.WriteNumber("fileTypeID", mergedFileCodesAndPath.Value.FileTypeID);
+                        }
+
+                        jsonWriter.WriteString("fileInfo", $"0:0:0:{mergedFileCodesAndPath.Key}");
+                        jsonWriter.WriteEndObject();
+                    }
+
+                    jsonWriter.WriteEndArray();
+                    jsonWriter.WriteEndObject();
+                }
+
+                jsonStream.Seek(0, SeekOrigin.Begin);
+                SharedMethods.IfFileExistsDel(outJsonFile);
+
+                File.WriteAllBytes(outJsonFile, jsonStream.ToArray());
+            }
         }
 
         public static void GenerateTxtForDir(string dirToGeneratePaths, GameID gameID)
@@ -25,6 +62,24 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             var fileCodeOutputCollected = GeneratePathsForDir(adjustedPathsData, idBasedPathsDict, gameID);
 
             var mergedFileCodesAndPaths = MergeFileCodesAndPaths(fileCodeOutputCollected, adjustedPathsData, gameID);
+
+            var outTxtFile = Path.Combine(Path.GetDirectoryName(dirToGeneratePaths), "generated_paths.txt");
+            SharedMethods.IfFileExistsDel(outTxtFile);
+
+            using (var txtWriter = new StreamWriter(outTxtFile, true))
+            {
+                foreach (var mergedFileCodesAndPath in mergedFileCodesAndPaths)
+                {
+                    txtWriter.Write(mergedFileCodesAndPath.Value.FileCode);
+
+                    if (gameID == GameID.xiii2 || gameID == GameID.xiiilr)
+                    {
+                        txtWriter.Write(mergedFileCodesAndPath.Value.FileTypeID);
+                    }
+
+                    txtWriter.WriteLine($"0:0:0:{mergedFileCodesAndPath.Key}");
+                }
+            }
         }
 
         private static void LoadZoneIDMappingDict(string[] adjustedPaths, GameID gameID)
@@ -183,7 +238,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
             // Pass 1 (sort fileTypeIDs)
             var fileTypeIDsDict = new Dictionary<byte, List<uint>>();
-            var fileTypeIDs = new byte[totalFileCount];
+            var fileTypeIDs = new List<byte>();
 
             for (int i = 0; i < totalFileCount; i++)
             {
@@ -193,13 +248,13 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                 if (!fileTypeIDsDict.ContainsKey(currentFileTypeID))
                 {
                     fileTypeIDsDict.Add(fileCodeOutput.FileTypeID, new List<uint>());
+                    fileTypeIDs.Add(currentFileTypeID);
                 }
 
                 fileTypeIDsDict[currentFileTypeID].Add(fileCodeOutput.FileCode);
-                fileTypeIDs[i] = currentFileTypeID;
             }
 
-            Array.Sort(fileTypeIDs);
+            fileTypeIDs.Sort();
 
             // Pass 2 (sort fileCodes)
             foreach (var fileTypeID in fileTypeIDs)
@@ -219,7 +274,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                 {
                     for (int j = 0; j < totalFileCount; j++)
                     {
-                        if (fileCodeOutputCollected[j].FileCode == fileCode)
+                        if (fileCodeOutputCollected[j].FileCode == fileCode && fileCodeOutputCollected[j].FileTypeID == fileTypeID)
                         {
                             var currentCodeOutput = fileCodeOutputCollected[j];
                             var currentAdjustedPath = adjustedPaths[j];
@@ -230,8 +285,9 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                                 {
                                     var pathInDict = fileCodeAndPaths.Key;
                                     var codeInDict = fileCodeAndPaths.Value.FileCode;
+                                    var typeInDict = fileCodeAndPaths.Value.FileTypeID;
 
-                                    if (fileCode == codeInDict && !mergedFileCodeAndPathsDict.ContainsKey(pathInDict))
+                                    if (fileCode == codeInDict && fileTypeID == typeInDict && !mergedFileCodeAndPathsDict.ContainsKey(pathInDict))
                                     {
                                         currentCodeOutput = fileCodeAndPaths.Value;
                                         currentAdjustedPath = pathInDict;
