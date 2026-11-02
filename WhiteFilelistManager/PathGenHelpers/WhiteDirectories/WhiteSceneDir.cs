@@ -6,11 +6,6 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
 {
     internal class WhiteSceneDir
     {
-        private static readonly string[] _validExtensions = new string[7]
-        {
-            ".bin", ".imgb", ".lyb", ".vinsbin", ".wdb", ".wpb", ".xwp"
-        };
-
         public static FileCodeOutput ProcessScenePath(string[] virtualPathData, string virtualPath, GameID gameID)
         {
             if (gameID == GameID.xiii)
