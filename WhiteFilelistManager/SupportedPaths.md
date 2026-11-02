@@ -38,6 +38,12 @@ N.B: Set the Game to XIII in the tool.
 | mot/summon | .bin files | |
 | mot/weapon | ..bin files | |
 | railcam/loc### | .xwp files | |
+| scene | .wdb files | |
+| scene/ai | .wpb files | |
+| scene/talk | .wdb files | |
+| scene/camera/scene##### | .xwp files | |
+| scene/lay/scene#####/bin | .bin, .imgb, .lyb and .xwp files | |
+| scene/lay/scene#####/scene#####_lys/VFX/VLeafIns/bin | .vinsbin file | |
 | sound/pack | .scd and .wpd files | requires id to be specified |
 | sys/x360/savedata/etc/saveicon | .gtex and .imgb files | |
 | txtres/ac | .ztr files | requires id to be specified, if its new zone |
@@ -93,6 +99,11 @@ N.B: Set the Game to XIII-2 in the tool.
 | mot/weapon | .bin files | |
 | movie_win | .bik files | |
 | railcam/loc#### | .xwp files | |
+| scene | .wdb files | |
+| scene/ai | .wpb files | |
+| scene/talk | .wdb files | |
+| scene/lay/scene#####/bin | .bin, .imgb, .lyb and .xwp files | |
+| scene/lay/scene#####/scene#####_lys/VFX/VLeafIns/bin | .vinsbin file | |
 | sound/pack | .scd and .wpd files | requires id to be specified |
 | sys/dlc/key | key00000000.dat | should have this exact filename |
 | sys/x360/savedata/us/saveicon | .imgb files | |
@@ -145,6 +156,10 @@ N.B: Set the Game to XIII-LR in the tool.
 | mot/summon | .bin files | |
 | mot/weapon | ..bin files | |
 | movie | .bik files | |
+| scene/ai | .wpb files | |
+| scene/talk | .wdb files | |
+| scene/lay/scene#####/bin | .bin, .imgb, .lyb, .wpk and .xwp files | |
+| scene/lay/scene#####/scene#####_lys/VFX/VLeafIns/bin | .vinsbin file | |
 | sound/pack | .scd and .wpd files | requires id to be specified |
 | sys/dlc/key | key00000000.dat | should have this exact filename |
 | sys/ps3/savedata/us/saveicon | .png files | |
