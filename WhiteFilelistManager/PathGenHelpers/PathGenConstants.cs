@@ -78,10 +78,12 @@
         #endregion
 
         #region scene directories
+        public static readonly string SceneSPath = "scene/s";
         public static readonly string SceneAiPath = "scene/ai";
         public static readonly string SceneTalkPath = "scene/talk";
-        public static readonly string SceneCameraPath = "scene/camera";
-        public static readonly string SceneLayPath = "scene/lay";
+        public static readonly string SceneCameraScenePath = "scene/camera/scene";
+        public static readonly string SceneLayScenePath = "scene/lay/scene";
+        public static readonly string VFXVLeafInsBinVleafInstancePath = "VFX/VLeafIns/bin/VLeafInstance.win32.vinsbin";
         #endregion
 
         #region sound directory

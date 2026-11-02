@@ -17,7 +17,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
             var mergedFileCodesAndPaths = MergeFileCodesAndPaths(fileCodeOutputCollected, adjustedPathsData, gameID);
 
-            var outJsonFile = Path.Combine(Path.GetDirectoryName(dirToGeneratePaths), "generated_paths.json");
+            var outJsonFile = Path.Combine(Path.GetDirectoryName(dirToGeneratePaths), $"{Path.GetFileName(dirToGeneratePaths)}.json");
 
             using (var jsonStream = new MemoryStream())
             {
@@ -63,7 +63,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
             var mergedFileCodesAndPaths = MergeFileCodesAndPaths(fileCodeOutputCollected, adjustedPathsData, gameID);
 
-            var outTxtFile = Path.Combine(Path.GetDirectoryName(dirToGeneratePaths), "generated_paths.txt");
+            var outTxtFile = Path.Combine(Path.GetDirectoryName(dirToGeneratePaths), $"{Path.GetFileName(dirToGeneratePaths)}.txt");
             SharedMethods.IfFileExistsDel(outTxtFile);
 
             using (var txtWriter = new StreamWriter(outTxtFile, true))
