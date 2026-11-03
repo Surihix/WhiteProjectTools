@@ -113,7 +113,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
                 if (gameID == GameID.xiii2 || gameID == GameID.xiiilr)
                 {
-                    infoWriter.WriteLine($"encrypted: {shouldEncrypt.ToString().ToLower()}");
+                    infoWriter.WriteLine($"encrypted: false");
                 }
 
                 infoWriter.WriteLine($"fileCount: {fileCount}");
@@ -125,8 +125,10 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
             if (shouldEncrypt)
             {
-
+                MessageBox.Show("Encryption unimplemented!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+
+            SharedMethods.IfDirExistsDel(outUnpackedFilelistDir);
         }
 
         private static long AdjustValueForPadding(long valToAdjust, long paddingVal)
