@@ -14,5 +14,11 @@
             single,
             batch
         }
+
+        public enum CryptAction
+        {
+            decrypt,
+            encrypt
+        }
     }
 }

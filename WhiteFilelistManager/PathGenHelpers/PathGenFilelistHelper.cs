@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using WhiteBinTools_Core.Repack;
 using WhiteProjectTools.Support;
 using WhiteProjectTools.WhiteFilelistManager.Support.Structures;
 using static WhiteProjectTools.WhiteFilelistManager.Support.Structures.ManagerFlags;
@@ -106,11 +107,14 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                 }
             }
 
-            using (var infoWriter = new StreamWriter(Path.Combine(outUnpackedFilelistDir, "#info.txt"), true))
-            {
-                var fileCount = mergedFileCodesAndPaths.Keys.Count;
-                var chunkCount = chunkDict.Keys.Count;
+            var infoTxtFile = Path.Combine(outUnpackedFilelistDir, "#info.txt");
+            SharedMethods.IfFileExistsDel(infoTxtFile);
 
+            var fileCount = mergedFileCodesAndPaths.Keys.Count;
+            var chunkCount = chunkDict.Keys.Count;
+
+            using (var infoWriter = new StreamWriter(infoTxtFile, true))
+            {
                 if (gameID == GameID.xiii2 || gameID == GameID.xiiilr)
                 {
                     infoWriter.WriteLine($"encrypted: false");
@@ -121,13 +125,36 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             }
 
             var gameCode = gameID == GameID.xiii ? WhiteBinTools_Core.Support.Enumerators.GameCode.ff131 : WhiteBinTools_Core.Support.Enumerators.GameCode.ff132;
-            WhiteBinTools_Core.Repack.RepackTypeD.RepackFilelist(gameCode, outUnpackedFilelistDir, false);
+            RepackTypeD.RepackFilelist(gameCode, outUnpackedFilelistDir, false);
 
             if (shouldEncrypt)
             {
-                MessageBox.Show("Encryption unimplemented!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ulong seedA = 0;
+                ulong seedB = 0;
+
+                using (var md5 = System.Security.Cryptography.MD5.Create())
+                {
+                    var hashBuffer = md5.ComputeHash(File.ReadAllBytes(outFilelistFile));
+                    seedA = BitConverter.ToUInt64(hashBuffer, 0);
+                    seedB = BitConverter.ToUInt64(hashBuffer, 8);
+                }
+
+                SharedMethods.IfFileExistsDel(infoTxtFile);
+
+                using (var updatedInfoWriter = new StreamWriter(infoTxtFile, true))
+                {
+                    updatedInfoWriter.WriteLine("encrypted: true");
+                    updatedInfoWriter.WriteLine($"seedA: {seedA}");
+                    updatedInfoWriter.WriteLine($"seedB: {seedB}");
+                    updatedInfoWriter.WriteLine("encryptionTag(DO_NOT_CHANGE): 501232760");
+                    updatedInfoWriter.WriteLine($"fileCount: {fileCount}");
+                    updatedInfoWriter.WriteLine($"chunkCount: {chunkCount}");
+                }
+
+                SharedMethods.IfFileExistsDel(outFilelistFile);
             }
 
+            RepackTypeD.RepackFilelist(gameCode, outUnpackedFilelistDir, false);
             SharedMethods.IfDirExistsDel(outUnpackedFilelistDir);
         }
 
