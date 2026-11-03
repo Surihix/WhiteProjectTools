@@ -15,7 +15,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             var idBasedPathsDict = DeserializeIDBasedPaths(dirToGeneratePaths);
             var fileCodeOutputCollected = GeneratePathsForDir(adjustedPathsData, idBasedPathsDict, gameID);
 
-            var mergedFileCodesAndPaths = MergeFileCodesAndPaths(fileCodeOutputCollected, adjustedPathsData, gameID);
+            var mergedFileCodesAndPathsDict = MergeFileCodesAndPaths(fileCodeOutputCollected, adjustedPathsData, gameID);
 
             var outJsonFile = Path.Combine(Path.GetDirectoryName(dirToGeneratePaths), $"{Path.GetFileName(dirToGeneratePaths)}.json");
 
@@ -24,11 +24,11 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                 using (var jsonWriter = new Utf8JsonWriter(jsonStream, new JsonWriterOptions { Indented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
                 {
                     jsonWriter.WriteStartObject();
-                    jsonWriter.WriteNumber("fileCount", mergedFileCodesAndPaths.Count);
+                    jsonWriter.WriteNumber("fileCount", mergedFileCodesAndPathsDict.Count);
 
                     jsonWriter.WriteStartArray("data");
 
-                    foreach (var mergedFileCodesAndPath in mergedFileCodesAndPaths)
+                    foreach (var mergedFileCodesAndPath in mergedFileCodesAndPathsDict)
                     {
                         jsonWriter.WriteStartObject();
                         jsonWriter.WriteNumber("fileCode", mergedFileCodesAndPath.Value.FileCode);
@@ -61,14 +61,14 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             var idBasedPathsDict = DeserializeIDBasedPaths(dirToGeneratePaths);
             var fileCodeOutputCollected = GeneratePathsForDir(adjustedPathsData, idBasedPathsDict, gameID);
 
-            var mergedFileCodesAndPaths = MergeFileCodesAndPaths(fileCodeOutputCollected, adjustedPathsData, gameID);
+            var mergedFileCodesAndPathsDict = MergeFileCodesAndPaths(fileCodeOutputCollected, adjustedPathsData, gameID);
 
             var outTxtFile = Path.Combine(Path.GetDirectoryName(dirToGeneratePaths), $"{Path.GetFileName(dirToGeneratePaths)}.txt");
             SharedMethods.IfFileExistsDel(outTxtFile);
 
             using (var txtWriter = new StreamWriter(outTxtFile, true))
             {
-                foreach (var mergedFileCodesAndPath in mergedFileCodesAndPaths)
+                foreach (var mergedFileCodesAndPath in mergedFileCodesAndPathsDict)
                 {
                     txtWriter.Write(mergedFileCodesAndPath.Value.FileCode);
 
@@ -80,6 +80,19 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                     txtWriter.WriteLine($"0:0:0:{mergedFileCodesAndPath.Key}");
                 }
             }
+        }
+
+        public static void GenerateFilelistForDir(string dirToGeneratePaths, GameID gameID, bool shouldEncrypt)
+        {
+            var adjustedPathsData = PathGenMethods.AdjustPathsForBatchMode(dirToGeneratePaths);
+            LoadZoneIDMappingDict(adjustedPathsData, gameID);
+
+            var idBasedPathsDict = DeserializeIDBasedPaths(dirToGeneratePaths);
+            var fileCodeOutputCollected = GeneratePathsForDir(adjustedPathsData, idBasedPathsDict, gameID);
+
+            var mergedFileCodesAndPathsDict = MergeFileCodesAndPaths(fileCodeOutputCollected, adjustedPathsData, gameID);
+
+            PathGenFilelistHelper.BuildFilelist(mergedFileCodesAndPathsDict, dirToGeneratePaths, gameID, shouldEncrypt);
         }
 
         private static void LoadZoneIDMappingDict(string[] adjustedPaths, GameID gameID)

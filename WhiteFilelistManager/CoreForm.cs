@@ -717,7 +717,6 @@ namespace WhiteProjectTools.WhiteFilelistManager
             var gameID = GetID();
             EnableDisableGUI(false);
             StartProgressbar();
-            HandleWhiteBinToolsLogger(true);
 
             var outputType = isJson == true ? "JSON" : "TXT";
 
@@ -753,7 +752,6 @@ namespace WhiteProjectTools.WhiteFilelistManager
                             MessageBox.Show($"Generated {outputType} for the specified directory", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                             AppStatusLabel.Text = $"Finished generating {outputType} for the directory!";
                             EnableDisableGUI(true);
-                            HandleWhiteBinToolsLogger(false);
                             StopProgressbar();
                         });
                     }
@@ -764,7 +762,6 @@ namespace WhiteProjectTools.WhiteFilelistManager
                             MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
                             AppStatusLabel.Text = $"Failed to generate {outputType} for the directory!";
                             EnableDisableGUI(true);
-                            HandleWhiteBinToolsLogger(false);
                             StopProgressbar();
                         });
                     }
@@ -806,7 +803,72 @@ namespace WhiteProjectTools.WhiteFilelistManager
 
         private void GenFilelistBtn_Click(object sender, EventArgs e)
         {
+            var directorySelect = new FolderBrowserDialog()
+            {
+                Description = "Select a directory",
+                UseDescriptionForTitle = true,
+                AutoUpgradeEnabled = true
+            };
 
+            if (directorySelect.ShowDialog() == DialogResult.OK)
+            {
+                AppStatusLabel.Text = "Generating filelist for directory....";
+
+                var gameID = GetID();
+                var shouldEncrypt = false;
+
+                if (gameID == GameID.xiii2 || gameID == GameID.xiiilr)
+                {
+                    var shouldEncryptResult = MessageBox.Show("Encrypt the generated filelist?", "Encryption", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    shouldEncrypt = shouldEncryptResult == DialogResult.Yes;                   
+                }
+
+                EnableDisableGUI(false);
+                StartProgressbar();
+                HandleWhiteBinToolsLogger(true);
+
+                Task.Run(() =>
+                {
+                    var taskErrorException = new TaskErrorException();
+                    var hasGenerated = false;
+
+                    try
+                    {
+                        PathGenBatch.GenerateFilelistForDir(directorySelect.SelectedPath, gameID, shouldEncrypt);
+                        hasGenerated = true;
+                    }
+                    catch (Exception errorOrEx)
+                    {
+                        taskErrorException = SharedMethods.GetTaskErrorException(errorOrEx);
+                        hasGenerated = false;
+                    }
+                    finally
+                    {
+                        if (hasGenerated)
+                        {
+                            BeginInvoke(() =>
+                            {
+                                MessageBox.Show($"Generated filelist for the specified directory", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                AppStatusLabel.Text = $"Finished generating filelist for the directory!";
+                                EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
+                                StopProgressbar();
+                            });
+                        }
+                        else
+                        {
+                            BeginInvoke(() =>
+                            {
+                                MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                AppStatusLabel.Text = $"Failed to generate filelist for the directory!";
+                                EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
+                                StopProgressbar();
+                            });
+                        }
+                    }
+                });
+            }
         }
 
         private void PatchToFilelistBtn_Click(object sender, EventArgs e)

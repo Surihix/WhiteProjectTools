@@ -469,6 +469,7 @@
             // 
             FilelistManagerProgressBar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             FilelistManagerProgressBar.Location = new Point(12, 585);
+            FilelistManagerProgressBar.MarqueeAnimationSpeed = 5;
             FilelistManagerProgressBar.Name = "FilelistManagerProgressBar";
             FilelistManagerProgressBar.Size = new Size(933, 23);
             FilelistManagerProgressBar.TabIndex = 3;
@@ -477,12 +478,12 @@
             // 
             FilelistTreeViewMenuStrip.Items.AddRange(new ToolStripItem[] { CopyPathOption });
             FilelistTreeViewMenuStrip.Name = "FilelistTreeViewMenuStrip";
-            FilelistTreeViewMenuStrip.Size = new Size(181, 48);
+            FilelistTreeViewMenuStrip.Size = new Size(139, 26);
             // 
             // CopyPathOption
             // 
             CopyPathOption.Name = "CopyPathOption";
-            CopyPathOption.Size = new Size(180, 22);
+            CopyPathOption.Size = new Size(138, 22);
             CopyPathOption.Text = "Copy Path...";
             CopyPathOption.Click += CopyPathOption_Click;
             // 

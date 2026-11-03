@@ -115,5 +115,12 @@
         public static readonly string ZoneZPath = "zone/z";
         public static readonly string ZoneFilelistPath = "zone/filelist_z";
         #endregion
+
+        public static readonly int MaxFilelistChunkLimit = 8250;
+
+        public static readonly string[] UncompressedExtensions = new string[2]
+        {
+            ".bik", ".scd"
+        };
     }
 }

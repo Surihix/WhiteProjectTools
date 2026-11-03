@@ -191,6 +191,7 @@
             // ArchiveManagerProgressBar
             // 
             ArchiveManagerProgressBar.Location = new Point(12, 418);
+            ArchiveManagerProgressBar.MarqueeAnimationSpeed = 5;
             ArchiveManagerProgressBar.Name = "ArchiveManagerProgressBar";
             ArchiveManagerProgressBar.Size = new Size(751, 23);
             ArchiveManagerProgressBar.TabIndex = 11;
