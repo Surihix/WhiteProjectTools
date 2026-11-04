@@ -773,7 +773,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
         {
             var directorySelect = new FolderBrowserDialog()
             {
-                Description = "Select a directory",
+                Description = "Select a directory containing valid files",
                 UseDescriptionForTitle = true,
                 AutoUpgradeEnabled = true
             };
@@ -789,7 +789,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
         {
             var directorySelect = new FolderBrowserDialog()
             {
-                Description = "Select a directory",
+                Description = "Select a directory containing valid files",
                 UseDescriptionForTitle = true,
                 AutoUpgradeEnabled = true
             };
@@ -805,7 +805,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
         {
             var directorySelect = new FolderBrowserDialog()
             {
-                Description = "Select a directory",
+                Description = "Select a directory containing valid files",
                 UseDescriptionForTitle = true,
                 AutoUpgradeEnabled = true
             };
@@ -820,7 +820,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                 if (gameID == GameID.xiii2 || gameID == GameID.xiiilr)
                 {
                     var shouldEncryptResult = MessageBox.Show("Encrypt the generated filelist?", "Encryption", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                    shouldEncrypt = shouldEncryptResult == DialogResult.Yes;                   
+                    shouldEncrypt = shouldEncryptResult == DialogResult.Yes;
                 }
 
                 EnableDisableGUI(false);
@@ -873,7 +873,86 @@ namespace WhiteProjectTools.WhiteFilelistManager
 
         private void PatchToFilelistBtn_Click(object sender, EventArgs e)
         {
+            var filelistSelectOFD = new OpenFileDialog()
+            {
+                Filter = "Filelist file (*.bin)|*.bin",
+                AutoUpgradeEnabled = true,
+                Title = "Select a Filelist file"
+            };
 
+            var hasSelectedBoth = false;
+            var filelistFile = string.Empty;
+            var directorySelected = string.Empty;
+
+            if (filelistSelectOFD.ShowDialog() == DialogResult.OK)
+            {
+                var directorySelect = new FolderBrowserDialog()
+                {
+                    Description = "Select a directory containing valid files",
+                    UseDescriptionForTitle = true,
+                    AutoUpgradeEnabled = true
+                };
+
+                if (directorySelect.ShowDialog() == DialogResult.OK)
+                {
+                    filelistFile = filelistSelectOFD.FileName;
+                    directorySelected = directorySelect.SelectedPath;
+                    hasSelectedBoth = true;
+                }
+            }
+
+            if (hasSelectedBoth)
+            {
+                var shouldBckup = BackupPrompt();
+                AppStatusLabel.Text = "Patching filelist....";
+
+                var gameID = GetID();
+                EnableDisableGUI(false);
+                StartProgressbar();
+                HandleWhiteBinToolsLogger(true);
+
+                Task.Run(() =>
+                {
+                    var taskErrorException = new TaskErrorException();
+                    var hasPatched = false;
+
+                    try
+                    {
+                        PathGenBatch.PatchFilelist(directorySelected, gameID, filelistFile, shouldBckup);
+                        hasPatched = true;
+                    }
+                    catch (Exception errorOrEx)
+                    {
+                        taskErrorException = SharedMethods.GetTaskErrorException(errorOrEx);
+                        hasPatched = false;
+                    }
+                    finally
+                    {
+                        if (hasPatched)
+                        {
+                            BeginInvoke(() =>
+                            {
+                                MessageBox.Show("Selected filelist has been patched with new file paths", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                AppStatusLabel.Text = "Patched filelist!";
+                                EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
+                                StopProgressbar();
+                            });
+                        }
+                        else
+                        {
+                            BeginInvoke(() =>
+                            {
+                                MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                AppStatusLabel.Text = "Failed to patch filelist!";
+                                EnableDisableGUI(true);
+                                HandleWhiteBinToolsLogger(false);
+                                StopProgressbar();
+                            });
+                        }
+                    }
+                });
+            }
         }
         #endregion
     }
