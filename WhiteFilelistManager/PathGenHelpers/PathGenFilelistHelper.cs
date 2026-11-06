@@ -95,6 +95,126 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                 }
             }
 
+            FinalizeFilelist(chunkDict, outUnpackedFilelistDir, mergedFileCodesAndPathsDict.Keys.Count, gameID, shouldEncrypt, outFilelistFile);
+        }
+
+        public static void PatchBuildFilelist(string filelistFileToPatch, string dirToGeneratePaths, Dictionary<string, FileCodeOutput> mergedFileCodesAndPathsDict, GameID gameID)
+        {
+            var gameCode = gameID == GameID.xiii ? WhiteBinTools_Core.Support.Enumerators.GameCode.ff131 : WhiteBinTools_Core.Support.Enumerators.GameCode.ff132;
+            UnpackTypeD.UnpackFilelist(gameCode, filelistFileToPatch);
+
+            var outUnpackedFilelistDir = Path.Combine(Path.GetDirectoryName(filelistFileToPatch), $"_{Path.GetFileName(filelistFileToPatch)}");
+
+            var infoTxtFile = Path.Combine(outUnpackedFilelistDir, "#info.txt");
+            var fileCount = 0;
+            var chunkCount = 0;
+
+            var shouldEncrypt = false;
+
+            using (var infoReader = new StreamReader(infoTxtFile))
+            {
+                if (gameID == GameID.xiii2 || gameID == GameID.xiiilr)
+                {
+                    var encryptedState = infoReader.ReadLine();
+
+                    if (encryptedState == "encrypted: false")
+                    {
+                        shouldEncrypt = true;
+                        _ = infoReader.ReadLine();
+                        _ = infoReader.ReadLine();
+                    }
+
+                    fileCount = int.Parse(infoReader.ReadLine().Split(':')[1].Trim());
+                    chunkCount = int.Parse(infoReader.ReadLine().Split(':')[1].Trim());
+                }
+            }
+
+            var baseFilelistCodesAndPathsList = new List<FileCodeOutputAndInfoObject>();
+
+            for (int i = 0; i < chunkCount; i++)
+            {
+                var chunkFile = Path.Combine(outUnpackedFilelistDir, $"Chunk_{i}");
+
+                using (var chunkReader = new StreamReader(chunkFile))
+                {
+                    while (!chunkReader.EndOfStream)
+                    {
+                        var fileInfoReadData = chunkReader.ReadLine().Split('|');
+
+                        var fileInfoString = string.Empty;
+                        var fileCodeOutput = new FileCodeOutput();
+
+                        if (gameID == GameID.xiii)
+                        {
+                            fileCodeOutput.FileCode = uint.Parse(fileInfoReadData[0]);
+                            fileInfoString = fileInfoReadData[1];
+                        }
+                        else
+                        {
+                            fileCodeOutput.FileCode = uint.Parse(fileInfoReadData[0]);
+                            fileCodeOutput.FileTypeID = byte.Parse(fileInfoReadData[1]);
+                            fileInfoString = fileInfoReadData[2];
+                        }
+
+                        baseFilelistCodesAndPathsList.Add(new FileCodeOutputAndInfoObject() { FileInfo = fileInfoString, FileCodeOutput = fileCodeOutput });
+                    }
+                }
+            }
+
+            var mergedFileCodesAndInfoList = new List<FileCodeOutputAndInfoObject>();
+
+            foreach (var codeAndPath in mergedFileCodesAndPathsDict)
+            {
+                mergedFileCodesAndInfoList.Add(new FileCodeOutputAndInfoObject() { FileInfo = codeAndPath.Key, FileCodeOutput = codeAndPath.Value });
+            }
+
+            var finalizedCodesAndPathsList = new List<FileCodeOutputAndInfoObject>();
+
+            if (gameID == GameID.xiii)
+            {
+                finalizedCodesAndPathsList = SortCodesAndPathsXIII(baseFilelistCodesAndPathsList, mergedFileCodesAndPathsDict);
+            }
+            else
+            {
+                finalizedCodesAndPathsList = SortCodesAndPathsXIII2LR(baseFilelistCodesAndPathsList, mergedFileCodesAndPathsDict);
+            }
+
+            var currentChunkSize = 0;
+            var chunkCounter = 0;
+            var chunkDict = new Dictionary<int, List<string>>();
+
+            foreach (var mergedFileCodeAndPath in mergedFileCodesAndInfoList)
+            {
+                var currentFileInfo = mergedFileCodeAndPath.FileInfo;
+                currentChunkSize += Encoding.UTF8.GetByteCount(currentFileInfo + "\0");
+
+                if (currentChunkSize > PathGenConstants.MaxFilelistChunkLimit)
+                {
+                    chunkCounter++;
+                    currentChunkSize = 0;
+                }
+
+                if (!chunkDict.ContainsKey(chunkCounter))
+                {
+                    chunkDict.Add(chunkCounter, new List<string>());
+                }
+
+                if (gameID == GameID.xiii)
+                {
+                    chunkDict[chunkCounter].Add($"{mergedFileCodeAndPath.FileCodeOutput.FileCode}|{currentFileInfo}");
+                }
+
+                if (gameID == GameID.xiii2 || gameID == GameID.xiiilr)
+                {
+                    chunkDict[chunkCounter].Add($"{mergedFileCodeAndPath.FileCodeOutput.FileCode}|{mergedFileCodeAndPath.FileCodeOutput.FileTypeID}|{currentFileInfo}");
+                }
+            }
+
+            FinalizeFilelist(chunkDict, outUnpackedFilelistDir, mergedFileCodesAndInfoList.Count, gameID, shouldEncrypt, filelistFileToPatch);
+        }
+
+        private static void FinalizeFilelist(Dictionary<int, List<string>> chunkDict, string outUnpackedFilelistDir, int fileCount, GameID gameID, bool shouldEncrypt, string outFilelistFile)
+        {
             foreach (var chunk in chunkDict)
             {
                 var chunkData = chunk.Value;
@@ -111,7 +231,6 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             var infoTxtFile = Path.Combine(outUnpackedFilelistDir, "#info.txt");
             SharedMethods.IfFileExistsDel(infoTxtFile);
 
-            var fileCount = mergedFileCodesAndPathsDict.Keys.Count;
             var chunkCount = chunkDict.Keys.Count;
 
             using (var infoWriter = new StreamWriter(infoTxtFile, true))
@@ -159,74 +278,42 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             SharedMethods.IfDirExistsDel(outUnpackedFilelistDir);
         }
 
-        public static void PatchBuildFilelist(string filelistFileToPatch, string dirToGeneratePaths, Dictionary<string, FileCodeOutput> mergedFileCodesAndPathsDict, GameID gameID)
+
+        private static List<FileCodeOutputAndInfoObject> SortCodesAndPathsXIII(List<FileCodeOutputAndInfoObject> baseFilelistCodesAndPathsList, Dictionary<string, FileCodeOutput> mergedFileCodesAndPathsDict)
         {
-            var gameCode = gameID == GameID.xiii ? WhiteBinTools_Core.Support.Enumerators.GameCode.ff131 : WhiteBinTools_Core.Support.Enumerators.GameCode.ff132;
-            UnpackTypeD.UnpackFilelist(gameCode, filelistFileToPatch);
+            var finalizedCodesAndPathsList = new List<FileCodeOutputAndInfoObject>();
+            finalizedCodesAndPathsList.AddRange(baseFilelistCodesAndPathsList);
 
-            var unpackedFilelistDir = Path.Combine(Path.GetDirectoryName(filelistFileToPatch), $"_{Path.GetFileName(filelistFileToPatch)}");
-
-            var infoTxtFile = Path.Combine(unpackedFilelistDir, "#info.txt");
-            var fileCount = 0;
-            var chunkCount = 0;
-
-            using (var infoReader = new StreamReader(infoTxtFile))
+            foreach (var mergedFileCodesAndPath in mergedFileCodesAndPathsDict)
             {
-                if (gameID == GameID.xiii2 || gameID == GameID.xiiilr)
-                {
-                    var encryptedState = infoReader.ReadLine();
-
-                    if (encryptedState == "encrypted: false")
-                    {
-                        _ = infoReader.ReadLine();
-                        _ = infoReader.ReadLine();
-                    }
-
-                    fileCount = int.Parse(infoReader.ReadLine().Split(':')[1].Trim());
-                    chunkCount = int.Parse(infoReader.ReadLine().Split(':')[1].Trim());
-                }
+                finalizedCodesAndPathsList.Add(new FileCodeOutputAndInfoObject() { FileInfo = mergedFileCodesAndPath.Key, FileCodeOutput = mergedFileCodesAndPath.Value });
             }
 
-            var filelistCodesAndPathsList = new List<(string, FileCodeOutput)>();
+            var totalFiles = finalizedCodesAndPathsList.Count;
 
-            for (int i = 0; i < chunkCount; i++)
+            for (int i = 0; i < totalFiles; i++)
             {
-                var chunkFile = Path.Combine(unpackedFilelistDir, $"Chunk_{i}");
+                FileCodeOutputAndInfoObject a;
 
-                using (var chunkReader = new StreamReader(chunkFile))
+                for (int j = i; j < finalizedCodesAndPathsList.Count; j++)
                 {
-                    while (!chunkReader.EndOfStream)
+                    if (baseFilelistCodesAndPathsList[j].FileCodeOutput.FileCode < baseFilelistCodesAndPathsList[i].FileCodeOutput.FileCode)
                     {
-                        var fileInfoReadData = chunkReader.ReadLine().Split('|');
-
-                        var fileInfoString = string.Empty;
-                        var fileCodeOutput = new FileCodeOutput();
-
-                        if (gameID == GameID.xiii)
-                        {
-                            fileCodeOutput.FileCode = uint.Parse(fileInfoReadData[0]);
-                            fileInfoString = fileInfoReadData[1];
-                        }
-                        else
-                        {
-                            fileCodeOutput.FileCode = uint.Parse(fileInfoReadData[0]);
-                            fileCodeOutput.FileTypeID = byte.Parse(fileInfoReadData[1]);
-                            fileInfoString = fileInfoReadData[2];
-                        }
-
-                        filelistCodesAndPathsList.Add((fileInfoString, fileCodeOutput));
+                        a = baseFilelistCodesAndPathsList[i];
+                        baseFilelistCodesAndPathsList[i] = baseFilelistCodesAndPathsList[j];
+                        baseFilelistCodesAndPathsList[j] = a;
                     }
                 }
             }
 
-            var mergedFilelistCodesAndPathsList = new List<(string, FileCodeOutput)>();
+            return finalizedCodesAndPathsList;
+        }
 
-            foreach (var codeAndPath in mergedFileCodesAndPathsDict)
-            {
-                mergedFilelistCodesAndPathsList.Add((codeAndPath.Key, codeAndPath.Value));
-            }
+        private static List<FileCodeOutputAndInfoObject> SortCodesAndPathsXIII2LR(List<FileCodeOutputAndInfoObject> baseFilelistCodesAndPathsList, Dictionary<string, FileCodeOutput> mergedFileCodesAndPathsDict)
+        {
+            var finalizedCodesAndPathsList = new List<FileCodeOutputAndInfoObject>();
 
-            SharedMethods.IfDirExistsDel(unpackedFilelistDir);
+            return finalizedCodesAndPathsList;
         }
 
         private static long AdjustValueForPadding(long valToAdjust, long paddingVal)
