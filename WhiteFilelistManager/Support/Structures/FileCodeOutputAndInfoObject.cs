@@ -2,7 +2,7 @@
 {
     internal class FileCodeOutputAndInfoObject
     {
-        public string FileInfo;
         public FileCodeOutput FileCodeOutput;
+        public string FileInfo;
     }
 }
