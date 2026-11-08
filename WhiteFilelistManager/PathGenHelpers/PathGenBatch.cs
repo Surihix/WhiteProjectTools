@@ -97,7 +97,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             var idBasedPathsDict = DeserializeIDBasedPaths(dirToGeneratePaths);
             var fileCodeOutputCollected = GeneratePathsForDir(adjustedPathsData, idBasedPathsDict, gameID);
 
-            var mergedFileCodesAndPathsDict = MergeFileCodesAndPaths(fileCodeOutputCollected, adjustedPathsData, gameID);
+            var mergedFileCodesAndPathsDict = MergeFileCodesAndInfo(fileCodeOutputCollected, adjustedPathsData, gameID);
 
             return mergedFileCodesAndPathsDict;
         }
@@ -175,28 +175,28 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             return fileCodeOutputCollected;
         }
 
-        private static Dictionary<string, FileCodeOutput> MergeFileCodesAndPaths(FileCodeOutput[] fileCodeOutputCollected, string[] adjustedPaths, GameID gameID)
+        private static Dictionary<string, FileCodeOutput> MergeFileCodesAndInfo(FileCodeOutput[] fileCodeOutputCollected, string[] adjustedPaths, GameID gameID)
         {
-            var fileCodeAndPathsDict = new Dictionary<string, FileCodeOutput>();
+            var fileCodeAndInfoDict = new Dictionary<string, FileCodeOutput>();
 
             for (int i = 0; i < fileCodeOutputCollected.Length; i++)
             {
-                fileCodeAndPathsDict.Add(adjustedPaths[i], fileCodeOutputCollected[i]);
+                fileCodeAndInfoDict.Add(adjustedPaths[i], fileCodeOutputCollected[i]);
             }
 
             if (gameID == GameID.xiii)
             {
-                return MergeXIIIFileCodeAndPaths(fileCodeOutputCollected, adjustedPaths, fileCodeAndPathsDict);
+                return MergeXIIIFileCodeAndInfo(fileCodeOutputCollected, adjustedPaths, fileCodeAndInfoDict);
             }
             else
             {
-                return MergeXIII2LRFileCodeAndPaths(fileCodeOutputCollected, adjustedPaths, fileCodeAndPathsDict);
+                return MergeXIII2LRFileCodeAndInfo(fileCodeOutputCollected, adjustedPaths, fileCodeAndInfoDict);
             }
         }
 
-        private static Dictionary<string, FileCodeOutput> MergeXIIIFileCodeAndPaths(FileCodeOutput[] fileCodeOutputCollected, string[] adjustedPaths, Dictionary<string, FileCodeOutput> fileCodeAndPathsDict)
+        private static Dictionary<string, FileCodeOutput> MergeXIIIFileCodeAndInfo(FileCodeOutput[] fileCodeOutputCollected, string[] adjustedPaths, Dictionary<string, FileCodeOutput> fileCodeAndInfoDict)
         {
-            var mergedFileCodeAndPathsDict = new Dictionary<string, FileCodeOutput>();
+            var mergedFileCodeAndInfoDict = new Dictionary<string, FileCodeOutput>();
 
             var totalFileCount = fileCodeOutputCollected.Length;
 
@@ -210,7 +210,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
             Array.Sort(fileCodes);
 
-            // Pass 2 (link fileCodes and paths)
+            // Pass 2 (link fileCodes and info)
             var fileCodesProcessed = new uint[totalFileCount];
             int index = 0;
 
@@ -225,21 +225,21 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
                         if (fileCodesProcessed.Contains(fileCode))
                         {
-                            foreach (var fileCodeAndPaths in fileCodeAndPathsDict)
+                            foreach (var fileCodeAndInfo in fileCodeAndInfoDict)
                             {
-                                var pathInDict = fileCodeAndPaths.Key;
-                                var codeInDict = fileCodeAndPaths.Value.FileCode;
+                                var pathInDict = fileCodeAndInfo.Key;
+                                var codeInDict = fileCodeAndInfo.Value.FileCode;
 
-                                if (fileCode == codeInDict && !mergedFileCodeAndPathsDict.ContainsKey(pathInDict))
+                                if (fileCode == codeInDict && !mergedFileCodeAndInfoDict.ContainsKey(pathInDict))
                                 {
-                                    currentCodeOutput = fileCodeAndPaths.Value;
+                                    currentCodeOutput = fileCodeAndInfo.Value;
                                     currentAdjustedPath = pathInDict;
                                     break;
                                 }
                             }
                         }
 
-                        mergedFileCodeAndPathsDict.Add(currentAdjustedPath, currentCodeOutput);
+                        mergedFileCodeAndInfoDict.Add(currentAdjustedPath, currentCodeOutput);
                         fileCodesProcessed[index] = fileCode;
                         index++;
                         break;
@@ -247,12 +247,12 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                 }
             }
 
-            return mergedFileCodeAndPathsDict;
+            return mergedFileCodeAndInfoDict;
         }
 
-        private static Dictionary<string, FileCodeOutput> MergeXIII2LRFileCodeAndPaths(FileCodeOutput[] fileCodeOutputCollected, string[] adjustedPaths, Dictionary<string, FileCodeOutput> fileCodeAndPathsDict)
+        private static Dictionary<string, FileCodeOutput> MergeXIII2LRFileCodeAndInfo(FileCodeOutput[] fileCodeOutputCollected, string[] adjustedPaths, Dictionary<string, FileCodeOutput> fileCodeAndInfoDict)
         {
-            var mergedFileCodeAndPathsDict = new Dictionary<string, FileCodeOutput>();
+            var mergedFileCodeAndInfoDict = new Dictionary<string, FileCodeOutput>();
 
             var totalFileCount = fileCodeOutputCollected.Length;
 
@@ -282,7 +282,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                 fileTypeIDsDict[fileTypeID].Sort();
             }
 
-            // Pass 3 (link fileTypeIDs, fileCodes and paths)
+            // Pass 3 (link fileTypeIDs, fileCodes and info)
             foreach (var fileTypeID in fileTypeIDs)
             {
                 var fileCodes = fileTypeIDsDict[fileTypeID];
@@ -301,22 +301,22 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
                             if (fileCodesProcessed.Contains(fileCode))
                             {
-                                foreach (var fileCodeAndPaths in fileCodeAndPathsDict)
+                                foreach (var fileCodeAndInfo in fileCodeAndInfoDict)
                                 {
-                                    var pathInDict = fileCodeAndPaths.Key;
-                                    var codeInDict = fileCodeAndPaths.Value.FileCode;
-                                    var typeInDict = fileCodeAndPaths.Value.FileTypeID;
+                                    var pathInDict = fileCodeAndInfo.Key;
+                                    var codeInDict = fileCodeAndInfo.Value.FileCode;
+                                    var typeInDict = fileCodeAndInfo.Value.FileTypeID;
 
-                                    if (fileCode == codeInDict && fileTypeID == typeInDict && !mergedFileCodeAndPathsDict.ContainsKey(pathInDict))
+                                    if (fileCode == codeInDict && fileTypeID == typeInDict && !mergedFileCodeAndInfoDict.ContainsKey(pathInDict))
                                     {
-                                        currentCodeOutput = fileCodeAndPaths.Value;
+                                        currentCodeOutput = fileCodeAndInfo.Value;
                                         currentAdjustedPath = pathInDict;
                                         break;
                                     }
                                 }
                             }
 
-                            mergedFileCodeAndPathsDict.Add(currentAdjustedPath, currentCodeOutput);
+                            mergedFileCodeAndInfoDict.Add(currentAdjustedPath, currentCodeOutput);
                             fileCodesProcessed[index] = fileCode;
                             index++;
                             break;
@@ -325,7 +325,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                 }
             }
 
-            return mergedFileCodeAndPathsDict;
+            return mergedFileCodeAndInfoDict;
         }
     }
 }

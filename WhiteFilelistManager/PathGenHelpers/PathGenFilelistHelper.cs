@@ -172,11 +172,11 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
             if (gameID == GameID.xiii)
             {
-                finalizedCodesAndInfoList = CombineCodesAndPathsXIII(baseFilelistCodesAndInfoList, fileCodesAndInfoToPatchList);
+                finalizedCodesAndInfoList = CombineXIIICodesAndPaths(baseFilelistCodesAndInfoList, fileCodesAndInfoToPatchList);
             }
             else
             {
-                finalizedCodesAndInfoList = CombineCodesAndPathsXIII2LR(baseFilelistCodesAndInfoList, fileCodesAndInfoToPatchList);
+                finalizedCodesAndInfoList = CombineXIII2LRCodesAndPaths(baseFilelistCodesAndInfoList, fileCodesAndInfoToPatchList);
             }
 
             var currentChunkSize = 0;
@@ -220,14 +220,14 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
             FinalizeFilelist(chunkDict, outUnpackedFilelistDir, finalizedCodesAndInfoList.Count, gameID, shouldEncrypt, filelistFileToPatch);
         }
 
-        private static List<FileCodeOutputAndInfoObject> CombineCodesAndPathsXIII(List<FileCodeOutputAndInfoObject> baseFilelistCodesAndInfoList, List<FileCodeOutputAndInfoObject> fileCodesAndInfoToPatchList)
+        private static List<FileCodeOutputAndInfoObject> CombineXIIICodesAndPaths(List<FileCodeOutputAndInfoObject> baseFilelistCodesAndInfoList, List<FileCodeOutputAndInfoObject> fileCodesAndInfoToPatchList)
         {
             var finalizedCodesAndInfoList = new List<FileCodeOutputAndInfoObject>();
 
             return finalizedCodesAndInfoList;
         }
 
-        private static List<FileCodeOutputAndInfoObject> CombineCodesAndPathsXIII2LR(List<FileCodeOutputAndInfoObject> baseFilelistCodesAndInfoList, List<FileCodeOutputAndInfoObject> fileCodesAndInfoToPatchList)
+        private static List<FileCodeOutputAndInfoObject> CombineXIII2LRCodesAndPaths(List<FileCodeOutputAndInfoObject> baseFilelistCodesAndInfoList, List<FileCodeOutputAndInfoObject> fileCodesAndInfoToPatchList)
         {
             var finalizedCodesAndInfoList = new List<FileCodeOutputAndInfoObject>();
 
