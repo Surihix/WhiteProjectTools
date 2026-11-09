@@ -137,11 +137,11 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                             continue;
                         }
 
-                        var vPath = lineReadData[1];
+                        var vPath = lineReadData[0];
 
-                        if (int.TryParse(vPath, out int id))
+                        if (int.TryParse(lineReadData[1], out int id))
                         {
-                            if (!idBasedPathsDict.ContainsKey(lineReadData[1]))
+                            if (!idBasedPathsDict.ContainsKey(lineReadData[0]))
                             {
                                 idBasedPathsDict.Add(vPath, id);
                             }

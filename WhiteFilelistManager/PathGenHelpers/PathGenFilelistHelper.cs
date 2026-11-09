@@ -123,17 +123,17 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                         _ = infoReader.ReadLine();
                         _ = infoReader.ReadLine();
                     }
-
-                    fileCount = int.Parse(infoReader.ReadLine().Split(':')[1].Trim());
-                    chunkCount = int.Parse(infoReader.ReadLine().Split(':')[1].Trim());
                 }
+
+                fileCount = int.Parse(infoReader.ReadLine().Split(':')[1].Trim());
+                chunkCount = int.Parse(infoReader.ReadLine().Split(':')[1].Trim());
             }
 
             var baseFilelistCodesAndInfoList = new List<FileCodeOutputAndInfoObject>();
 
             for (int i = 0; i < chunkCount; i++)
             {
-                var chunkFile = Path.Combine(outUnpackedFilelistDir, $"Chunk_{i}");
+                var chunkFile = Path.Combine(outUnpackedFilelistDir, $"Chunk_{i}.txt");
 
                 using (var chunkReader = new StreamReader(chunkFile))
                 {

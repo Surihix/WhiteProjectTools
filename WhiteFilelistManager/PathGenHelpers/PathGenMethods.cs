@@ -100,7 +100,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
                 var currentFilePath = filesInDir[i].FullName;
 
-                if (currentFilePath == "#id-based_paths.txt")
+                if (Path.GetFileName(currentFilePath) == "#id_based_paths.txt")
                 {
                     continue;
                 }

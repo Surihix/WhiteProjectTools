@@ -57,7 +57,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers.WhiteDirectories
             if (fileExtn == ".scd")
             {
                 soundFileID = fileID;
-                isValid = PathGenMethods.CheckDerivedNumber(soundDirID, 999);
+                isValid = PathGenMethods.CheckDerivedNumber(soundFileID, 999);
 
                 if (!isValid)
                 {
