@@ -932,7 +932,7 @@ namespace WhiteProjectTools.WhiteFilelistManager
                         {
                             BeginInvoke(() =>
                             {
-                                MessageBox.Show("Selected filelist has been patched with new file paths", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                MessageBox.Show("Selected filelist has been patched with new file paths.\nPlease rebuild the paried white_img archive file", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                                 AppStatusLabel.Text = "Patched filelist!";
                                 EnableDisableGUI(true);
                                 HandleWhiteBinToolsLogger(false);

@@ -86,7 +86,7 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                 File.Copy(filelistFileToPatch, $"{filelistFileToPatch}.bak");
             }
 
-            PathGenFilelistHelper.PatchBuildFilelist(filelistFileToPatch, dirToGeneratePaths, mergedFileCodesAndInfoDict, gameID);
+            PathGenFilelistHelper.PatchBuildFilelist(filelistFileToPatch, gameID, mergedFileCodesAndInfoDict, dirToGeneratePaths);
         }
 
         private static Dictionary<string, FileCodeOutput> BuildFileCodesAndInfo(string dirToGeneratePaths, GameID gameID)
@@ -200,7 +200,6 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
             var totalFileCount = fileCodeOutputCollected.Length;
 
-            // Pass 1 (sort fileCodes)
             var fileCodes = new uint[totalFileCount];
 
             for (int i = 0; i < totalFileCount; i++)
@@ -210,7 +209,6 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
             Array.Sort(fileCodes);
 
-            // Pass 2 (link fileCodes and info)
             var fileCodesProcessed = new uint[totalFileCount];
             int index = 0;
 
