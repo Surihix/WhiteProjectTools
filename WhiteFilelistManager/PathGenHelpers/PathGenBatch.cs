@@ -254,33 +254,30 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
             var totalFileCount = fileCodeOutputCollected.Length;
 
-            // Pass 1 (sort fileTypeIDs)
             var fileTypeIDsDict = new Dictionary<byte, List<uint>>();
             var fileTypeIDs = new List<byte>();
 
             for (int i = 0; i < totalFileCount; i++)
             {
-                var fileCodeOutput = fileCodeOutputCollected[i];
-                var currentFileTypeID = fileCodeOutput.FileTypeID;
+                var currentFileCode = fileCodeOutputCollected[i];
+                var currentFileTypeID = currentFileCode.FileTypeID;
 
                 if (!fileTypeIDsDict.ContainsKey(currentFileTypeID))
                 {
-                    fileTypeIDsDict.Add(fileCodeOutput.FileTypeID, new List<uint>());
+                    fileTypeIDsDict.Add(currentFileTypeID, new List<uint>());
                     fileTypeIDs.Add(currentFileTypeID);
                 }
 
-                fileTypeIDsDict[currentFileTypeID].Add(fileCodeOutput.FileCode);
+                fileTypeIDsDict[currentFileTypeID].Add(currentFileCode.FileCode);
             }
 
             fileTypeIDs.Sort();
 
-            // Pass 2 (sort fileCodes)
             foreach (var fileTypeID in fileTypeIDs)
             {
                 fileTypeIDsDict[fileTypeID].Sort();
             }
 
-            // Pass 3 (link fileTypeIDs, fileCodes and info)
             foreach (var fileTypeID in fileTypeIDs)
             {
                 var fileCodes = fileTypeIDsDict[fileTypeID];

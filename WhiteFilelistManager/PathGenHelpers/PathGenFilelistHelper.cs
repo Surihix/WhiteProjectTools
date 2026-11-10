@@ -116,9 +116,10 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
                 {
                     var encryptedState = infoReader.ReadLine();
 
-                    if (encryptedState == "encrypted: false")
+                    if (encryptedState == "encrypted: true")
                     {
                         shouldEncrypt = true;
+                        _ = infoReader.ReadLine();
                         _ = infoReader.ReadLine();
                         _ = infoReader.ReadLine();
                     }
@@ -239,25 +240,32 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
 
             var fileCodes = new List<uint>();
 
+            var collectedFileCodeAndInfo = new List<FileCodeOutputAndInfoObject>();
+
             foreach (var codeAndInfo in baseFilelistCodesAndInfoList)
             {
-                var currentCode = codeAndInfo.FileCodeOutput.FileCode;
+                var currentFileCode = codeAndInfo.FileCodeOutput.FileCode;
 
-                if (!fileCodes.Contains(currentCode))
+                if (!fileCodes.Contains(currentFileCode))
                 {
-                    fileCodes.Add(currentCode);
+                    fileCodes.Add(currentFileCode);
+                    collectedFileCodeAndInfo.Add(codeAndInfo);
                 }
             }
 
             foreach (var codeAndInfo in fileCodesAndInfoToPatchList)
             {
-                var currentCode = codeAndInfo.FileCodeOutput.FileCode;
-                fileCodes.Add(currentCode);
+                var currentFileCode = codeAndInfo.FileCodeOutput.FileCode;
+
+                if (!fileCodes.Contains(currentFileCode))
+                {
+                    fileCodes.Add(currentFileCode);
+                    collectedFileCodeAndInfo.Add(codeAndInfo);
+                }
             }
 
             fileCodes.Sort();
 
-            var collectedFileCodeAndInfo = new List<FileCodeOutputAndInfoObject>();
             collectedFileCodeAndInfo.AddRange(baseFilelistCodesAndInfoList);
             collectedFileCodeAndInfo.AddRange(fileCodesAndInfoToPatchList);
 
@@ -280,6 +288,72 @@ namespace WhiteProjectTools.WhiteFilelistManager.PathGenHelpers
         private static List<FileCodeOutputAndInfoObject> CombineXIII2LRCodesAndPaths(List<FileCodeOutputAndInfoObject> baseFilelistCodesAndInfoList, List<FileCodeOutputAndInfoObject> fileCodesAndInfoToPatchList)
         {
             var finalizedCodesAndInfoList = new List<FileCodeOutputAndInfoObject>();
+
+            var fileTypeIDsDict = new Dictionary<byte, List<uint>>();
+            var fileTypeIDs = new List<byte>();
+
+            var collectedFileCodeAndInfo = new List<FileCodeOutputAndInfoObject>();
+
+            foreach (var codeAndInfo in baseFilelistCodesAndInfoList)
+            {
+                var currentFileCode = codeAndInfo.FileCodeOutput.FileCode;
+                var currentFileTypeID = codeAndInfo.FileCodeOutput.FileTypeID;
+
+                if (!fileTypeIDsDict.ContainsKey(currentFileTypeID))
+                {
+                    fileTypeIDsDict.Add(currentFileTypeID, new List<uint>());
+                    fileTypeIDs.Add(currentFileTypeID);
+                }
+
+                if (!fileTypeIDsDict[currentFileTypeID].Contains(currentFileCode))
+                {
+                    fileTypeIDsDict[currentFileTypeID].Add(currentFileCode);
+                    collectedFileCodeAndInfo.Add(codeAndInfo);
+                }
+            }
+
+            foreach (var codeAndInfo in fileCodesAndInfoToPatchList)
+            {
+                var currentFileCode = codeAndInfo.FileCodeOutput.FileCode;
+                var currentFileTypeID = codeAndInfo.FileCodeOutput.FileTypeID;
+
+                if (!fileTypeIDsDict.ContainsKey(currentFileTypeID))
+                {
+                    fileTypeIDsDict.Add(currentFileTypeID, new List<uint>());
+                    fileTypeIDs.Add(currentFileTypeID);
+                }
+
+                if (!fileTypeIDsDict[currentFileTypeID].Contains(currentFileCode))
+                {
+                    fileTypeIDsDict[currentFileTypeID].Add(currentFileCode);
+                    collectedFileCodeAndInfo.Add(codeAndInfo);
+                }
+            }
+
+            fileTypeIDs.Sort();
+
+            foreach (var fileTypeID in fileTypeIDs)
+            {
+                fileTypeIDsDict[fileTypeID].Sort();
+            }
+
+            foreach (var fileTypeID in fileTypeIDs)
+            {
+                var fileCodes = fileTypeIDsDict[fileTypeID];
+
+                foreach (var fileCode in fileCodes)
+                {
+                    for (int j = 0; j < collectedFileCodeAndInfo.Count; j++)
+                    {
+                        var currentCodeOutput = collectedFileCodeAndInfo[j].FileCodeOutput;
+
+                        if (currentCodeOutput.FileCode == fileCode && currentCodeOutput.FileTypeID == fileTypeID)
+                        {
+                            finalizedCodesAndInfoList.Add(collectedFileCodeAndInfo[j]);
+                        }
+                    }
+                }
+            }
 
             return finalizedCodesAndInfoList;
         }
