@@ -64,6 +64,9 @@ namespace WhiteProjectTools.WhiteArchiveManager
             switch (gameID)
             {
                 case GameID.xiii:
+                    voSuffix = voiceover == Voiceover.english ? "u" : "c";
+                    break;
+
                 case GameID.xiii2:
                     if (archivePlatform == ArchivePlatform.x360)
                     {
