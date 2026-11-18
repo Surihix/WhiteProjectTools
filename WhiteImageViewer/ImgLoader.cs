@@ -9,32 +9,14 @@ namespace WhiteProjectTools.WhiteImageViewer
 {
     internal class ImgLoader
     {
-        public static DDSData LoadImageFile(byte[] imgHeaderBlockData, string imgHeaderBlockName, string imgbFile, string platformCode)
+        public static DDSData LoadImageFile(byte[] imgHeaderBlockData, string imgHeaderBlockName, string imgbFile)
         {
             var ddsData = new DDSData()
             {
                 Name = Path.GetFileNameWithoutExtension(imgHeaderBlockName)
             };
 
-            var platform = new IMGBFlags.Platforms();
-
-            switch (platformCode)
-            {
-                case "win32":
-                default:
-                    platform = IMGBFlags.Platforms.win32;
-                    break;
-
-                case "ps3":
-                    platform = IMGBFlags.Platforms.ps3;
-                    break;
-
-                case "x360":
-                    platform = IMGBFlags.Platforms.x360;
-                    break;
-            }
-
-            var ddsImgData = IMGBLoad.LoadIMGB(imgHeaderBlockData, imgHeaderBlockName, imgbFile, platform, false);
+            var ddsImgData = IMGBLoad.LoadIMGB(imgHeaderBlockData, imgHeaderBlockName, imgbFile, false);
 
             if (ddsImgData.Length == 0)
             {
@@ -379,13 +361,13 @@ namespace WhiteProjectTools.WhiteImageViewer
             return pngData;
         }
 
-        public static List<DDSData> LoadImageDataBatch(List<ImageHeaderBlockData> imgHeaderBlocks, string imgbFile, string platformCode)
+        public static List<DDSData> LoadImageDataBatch(List<ImageHeaderBlockData> imgHeaderBlocks, string imgbFile)
         {
             var ddsDataList = new List<DDSData>();
 
             for (int i = 0; i < imgHeaderBlocks.Count; i++)
             {
-                var ddsData = LoadImageFile(imgHeaderBlocks[i].Data, imgHeaderBlocks[i].Name, imgbFile, platformCode);
+                var ddsData = LoadImageFile(imgHeaderBlocks[i].Data, imgHeaderBlocks[i].Name, imgbFile);
                 ddsDataList.Add(ddsData);
             }
 

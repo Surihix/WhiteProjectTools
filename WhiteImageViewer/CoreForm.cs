@@ -140,7 +140,7 @@ namespace WhiteProjectTools.WhiteImageViewer
             }
         }
 
-        private void LoadUngroupedImage(byte[] headerBlockData, string headerBlockName, string platformCode)
+        private void LoadUngroupedImage(byte[] headerBlockData, string headerBlockName)
         {
             ClearViewer();
             LogStatus("Loading image file....");
@@ -155,7 +155,7 @@ namespace WhiteProjectTools.WhiteImageViewer
 
                 try
                 {
-                    var ddsData = ImgLoader.LoadImageFile(headerBlockData, headerBlockName, IMGBSelectOFD.FileName, platformCode);
+                    var ddsData = ImgLoader.LoadImageFile(headerBlockData, headerBlockName, IMGBSelectOFD.FileName);
                     hasLoaded = true;
 
                     BeginInvoke(new Action(() =>
@@ -220,14 +220,6 @@ namespace WhiteProjectTools.WhiteImageViewer
             AutoUpgradeEnabled = true
         };
 
-        private static string SetPlatformCode()
-        {
-            var compatForm = new CompatForm();
-            compatForm.ShowDialog();
-
-            return compatForm.PlatformCode;
-        }
-
         #region Open TXB/TXBH_IMGB
         private void OpenTXBIMGBOption_Click(object sender, EventArgs e)
         {
@@ -250,8 +242,7 @@ namespace WhiteProjectTools.WhiteImageViewer
 
             if (hasSelectedBoth)
             {
-                var platformCode = SetPlatformCode();
-                LoadUngroupedImage(File.ReadAllBytes(txbSelectOFD.FileName), Path.GetFileName(txbSelectOFD.FileName), platformCode);
+                LoadUngroupedImage(File.ReadAllBytes(txbSelectOFD.FileName), Path.GetFileName(txbSelectOFD.FileName));
             }
         }
         #endregion
@@ -278,8 +269,7 @@ namespace WhiteProjectTools.WhiteImageViewer
 
             if (hasSelectedBoth)
             {
-                var platformCode = SetPlatformCode();
-                LoadUngroupedImage(File.ReadAllBytes(vtexSelectOFD.FileName), Path.GetFileName(vtexSelectOFD.FileName), platformCode);
+                LoadUngroupedImage(File.ReadAllBytes(vtexSelectOFD.FileName), Path.GetFileName(vtexSelectOFD.FileName));
             }
         }
         #endregion
@@ -306,8 +296,6 @@ namespace WhiteProjectTools.WhiteImageViewer
 
             if (hasSelectedBoth)
             {
-                var platformCode = SetPlatformCode();
-
                 ClearViewer();
                 LogStatus("Loading image file(s) from TRB_IMGB....");
 
@@ -322,7 +310,7 @@ namespace WhiteProjectTools.WhiteImageViewer
                     try
                     {
                         var imgHeaderBlocks = TRBHelpers.GetImgHeaderBlocks(trbSelectOFD.FileName);
-                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName, platformCode);
+                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName);
                         hasLoaded = true;
 
                         BeginInvoke(new Action(() =>
@@ -384,8 +372,6 @@ namespace WhiteProjectTools.WhiteImageViewer
 
             if (hasSelectedBoth)
             {
-                var platformCode = SetPlatformCode();
-
                 ClearViewer();
                 LogStatus("Loading image file(s) from XGR_IMGB....");
 
@@ -400,7 +386,7 @@ namespace WhiteProjectTools.WhiteImageViewer
                     try
                     {
                         var imgHeaderBlocks = WPDHelpers.GetImgHeaderBlocks(xgrSelectOFD.FileName);
-                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName, platformCode);
+                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName);
                         hasLoaded = true;
 
                         BeginInvoke(new Action(() =>
@@ -462,8 +448,6 @@ namespace WhiteProjectTools.WhiteImageViewer
 
             if (hasSelectedBoth)
             {
-                var platformCode = SetPlatformCode();
-
                 ClearViewer();
                 LogStatus("Loading image file(s) from XFV_IMGB....");
 
@@ -478,7 +462,7 @@ namespace WhiteProjectTools.WhiteImageViewer
                     try
                     {
                         var imgHeaderBlocks = WPDHelpers.GetImgHeaderBlocks(xfvSelectOFD.FileName);
-                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName, platformCode);
+                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName);
                         hasLoaded = true;
 
                         BeginInvoke(new Action(() =>
@@ -526,9 +510,8 @@ namespace WhiteProjectTools.WhiteImageViewer
                 var imgbLoadForm = new IMGBLoadForm(IMGBSelectOFD.FileName);
                 imgbLoadForm.ShowDialog();
                 var headerBlockData = imgbLoadForm.HeaderBlockData;
-                var platform = imgbLoadForm.Platform;
 
-                LoadUngroupedImage(headerBlockData, Path.GetFileName(IMGBSelectOFD.FileName), platform);
+                LoadUngroupedImage(headerBlockData, Path.GetFileName(IMGBSelectOFD.FileName));
             }
         }
         #endregion

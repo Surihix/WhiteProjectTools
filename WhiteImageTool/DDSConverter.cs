@@ -59,7 +59,7 @@ namespace WhiteProjectTools.WhiteImageTool
                 }
             }
 
-            IMGBRepack2.RepackIMGBType2(headerBlockFile, converterOptions.IMGBPath, ddsDir, IMGBlibrary_Core.Support.IMGBFlags.Platforms.win32);
+            IMGBRepack2.RepackIMGBType2(headerBlockFile, converterOptions.IMGBPath, ddsDir);
 
             if (converterOptions.BlockType == ConverterFlags.BlockType.VTEX)
             {
