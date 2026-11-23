@@ -233,6 +233,7 @@ namespace WhiteProjectTools.WhiteImageViewer
                         dcmpPixelsData = BC3Decoder.DecompressPixels(processArray, ddsDataProc.Height, ddsDataProc.Width);
                         break;
 
+                    case DDSFlags.Format.R8:
                     case DDSFlags.Format.R8G8B8A8:
                         dcmpPixelsData = processArray;
                         break;
