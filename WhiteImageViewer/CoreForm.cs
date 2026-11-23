@@ -248,7 +248,56 @@ namespace WhiteProjectTools.WhiteImageViewer
 
             if (hasSelectedBoth)
             {
-                LoadUngroupedImage(File.ReadAllBytes(binSelectOFD.FileName), Path.GetFileName(binSelectOFD.FileName));
+                ClearViewer();
+                LogStatus("Loading image file(s) from BIN_IMGB....");
+
+                EnableDisableGUI(false);
+                StartProgressbar();
+
+                Task.Run(() =>
+                {
+                    var taskErrorException = new TaskErrorException();
+                    var hasLoaded = false;
+
+                    try
+                    {
+                        var imgHeaderBlocks = WPDHelpers.GetImgHeaderBlocks(binSelectOFD.FileName);
+                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName);
+                        hasLoaded = true;
+
+                        BeginInvoke(new Action(() =>
+                        {
+                            LoadGroupedImage(ddsDataList, binSelectOFD.FileName);
+                        }));
+                    }
+                    catch (Exception errorOrEx)
+                    {
+                        taskErrorException = SharedMethods.GetTaskErrorException(errorOrEx);
+                        hasLoaded = false;
+                    }
+                    finally
+                    {
+                        if (hasLoaded)
+                        {
+                            BeginInvoke(() =>
+                            {
+                                LogStatus("Finished loading image file(s) from BIN_IMGB!");
+                                EnableDisableGUI(true);
+                                StopProgressbar();
+                            });
+                        }
+                        else
+                        {
+                            BeginInvoke(() =>
+                            {
+                                MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                LogStatus("Failed to load image file(s) from BIN_IMGB!");
+                                EnableDisableGUI(true);
+                                StopProgressbar();
+                            });
+                        }
+                    }
+                });
             }
         }
         #endregion
@@ -557,7 +606,56 @@ namespace WhiteProjectTools.WhiteImageViewer
 
             if (hasSelectedBoth)
             {
-                LoadUngroupedImage(File.ReadAllBytes(xwbSelectOFD.FileName), Path.GetFileName(xwbSelectOFD.FileName));
+                ClearViewer();
+                LogStatus("Loading image file(s) from XWB_IMGB....");
+
+                EnableDisableGUI(false);
+                StartProgressbar();
+
+                Task.Run(() =>
+                {
+                    var taskErrorException = new TaskErrorException();
+                    var hasLoaded = false;
+
+                    try
+                    {
+                        var imgHeaderBlocks = WPDHelpers.GetImgHeaderBlocks(xwbSelectOFD.FileName);
+                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName);
+                        hasLoaded = true;
+
+                        BeginInvoke(new Action(() =>
+                        {
+                            LoadGroupedImage(ddsDataList, xwbSelectOFD.FileName);
+                        }));
+                    }
+                    catch (Exception errorOrEx)
+                    {
+                        taskErrorException = SharedMethods.GetTaskErrorException(errorOrEx);
+                        hasLoaded = false;
+                    }
+                    finally
+                    {
+                        if (hasLoaded)
+                        {
+                            BeginInvoke(() =>
+                            {
+                                LogStatus("Finished loading image file(s) from XWB_IMGB!");
+                                EnableDisableGUI(true);
+                                StopProgressbar();
+                            });
+                        }
+                        else
+                        {
+                            BeginInvoke(() =>
+                            {
+                                MessageBox.Show(taskErrorException.ErrorMsg, taskErrorException.Kind, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                                LogStatus("Failed to load image file(s) from XWB_IMGB!");
+                                EnableDisableGUI(true);
+                                StopProgressbar();
+                            });
+                        }
+                    }
+                });
             }
         }
         #endregion
