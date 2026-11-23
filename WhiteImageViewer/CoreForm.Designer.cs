@@ -37,11 +37,13 @@
             TypeStatusLabel = new ToolStripStatusLabel();
             MenuStrip = new MenuStrip();
             FileToolStripMenuItem = new ToolStripMenuItem();
+            OpenBINIMGBOption = new ToolStripMenuItem();
             OpenTXBIMGBOption = new ToolStripMenuItem();
             OpenVTEXIMGBOption = new ToolStripMenuItem();
             OpenTRBIMGBoption = new ToolStripMenuItem();
             OpenXGRIMGBOption = new ToolStripMenuItem();
             OpenXFVIMGBOption = new ToolStripMenuItem();
+            OpenXWBIMGBOption = new ToolStripMenuItem();
             OpenIMGBOption = new ToolStripMenuItem();
             ClearViewerOption = new ToolStripMenuItem();
             PreviewLabel = new Label();
@@ -137,10 +139,17 @@
             // 
             // FileToolStripMenuItem
             // 
-            FileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { OpenTXBIMGBOption, OpenVTEXIMGBOption, OpenTRBIMGBoption, OpenXGRIMGBOption, OpenXFVIMGBOption, OpenIMGBOption, ClearViewerOption });
+            FileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { OpenBINIMGBOption, OpenTXBIMGBOption, OpenVTEXIMGBOption, OpenTRBIMGBoption, OpenXGRIMGBOption, OpenXFVIMGBOption, OpenXWBIMGBOption, OpenIMGBOption, ClearViewerOption });
             FileToolStripMenuItem.Name = "FileToolStripMenuItem";
             FileToolStripMenuItem.Size = new Size(37, 20);
             FileToolStripMenuItem.Text = "File";
+            // 
+            // OpenBINIMGBOption
+            // 
+            OpenBINIMGBOption.Name = "OpenBINIMGBOption";
+            OpenBINIMGBOption.Size = new Size(205, 22);
+            OpenBINIMGBOption.Text = "Open BIN_IMGB...";
+            OpenBINIMGBOption.Click += OpenBINIMGBOption_Click;
             // 
             // OpenTXBIMGBOption
             // 
@@ -176,6 +185,13 @@
             OpenXFVIMGBOption.Size = new Size(205, 22);
             OpenXFVIMGBOption.Text = "Open XFV_IMGB...";
             OpenXFVIMGBOption.Click += OpenXFVIMGBOption_Click;
+            // 
+            // OpenXWBIMGBOption
+            // 
+            OpenXWBIMGBOption.Name = "OpenXWBIMGBOption";
+            OpenXWBIMGBOption.Size = new Size(205, 22);
+            OpenXWBIMGBOption.Text = "Open XWB_IMGB...";
+            OpenXWBIMGBOption.Click += OpenXWBIMGBOption_Click;
             // 
             // OpenIMGBOption
             // 
@@ -425,5 +441,7 @@
         private TextBox ImgGroupTxtBox;
         private TextBox ImgNameTxtBox;
         private ToolStripMenuItem OpenIMGBOption;
+        private ToolStripMenuItem OpenBINIMGBOption;
+        private ToolStripMenuItem OpenXWBIMGBOption;
     }
 }

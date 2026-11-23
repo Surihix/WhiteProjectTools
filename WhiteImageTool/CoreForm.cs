@@ -1,4 +1,5 @@
-﻿using WhiteProjectTools.Support;
+﻿using IMGBlibrary_Core.Support;
+using WhiteProjectTools.Support;
 using WhiteProjectTools.Support.Structures;
 using WhiteProjectTools.WhiteImageTool.Support.Structures;
 
@@ -365,6 +366,8 @@ namespace WhiteProjectTools.WhiteImageTool
                 try
                 {
                     DDSConverter.ConverterMain(ddsDataLoaded, converterOptions);
+                    IMGBLibraryHandler.EndCurrentLibrarySession();
+
                     hasConverted = true;
                 }
                 catch (Exception errorOrEx)

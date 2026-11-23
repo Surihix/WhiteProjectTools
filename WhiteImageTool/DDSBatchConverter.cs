@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using IMGBlibrary_Core.Support;
+using System.Text.Json;
 using WhiteProjectTools.Support;
 using WhiteProjectTools.WhiteImageTool.Support.Structures;
 
@@ -71,6 +72,8 @@ namespace WhiteProjectTools.WhiteImageTool
                 File.Move(headerBlockFile, Path.Combine(batchBuiltDir, Path.GetFileName(headerBlockFile)));
             }
 
+            IMGBLibraryHandler.EndCurrentLibrarySession();
+
             if (hasBatchIMGB)
             {
                 File.Move(Path.Combine(imgDir, Path.GetFileName(imgDir) + ".imgb"), Path.Combine(batchBuiltDir, Path.GetFileName(imgDir) + ".imgb"));
@@ -120,6 +123,8 @@ namespace WhiteProjectTools.WhiteImageTool
                 var headerBlockFile = Path.Combine(imgDir, converterOption.OutFileName + "." + converterOption.BlockType.ToString().ToLower());
                 File.Move(headerBlockFile, Path.Combine(batchBuiltDir, Path.GetFileName(headerBlockFile)));
             }
+
+            IMGBLibraryHandler.EndCurrentLibrarySession();
 
             if (hasBatchIMGB)
             {

@@ -1,4 +1,5 @@
 ﻿using IMGBlibrary_Core.Load;
+using IMGBlibrary_Core.Support;
 using MiniDDSLibrary;
 using System.Drawing.Imaging;
 using WhiteProjectTools.Support;
@@ -15,7 +16,7 @@ namespace WhiteProjectTools.WhiteImageViewer
                 Name = Path.GetFileNameWithoutExtension(imgHeaderBlockName)
             };
 
-            var ddsImgData = IMGBLoad.LoadIMGB(imgHeaderBlockData, imgHeaderBlockName, imgbFile, false);
+            var ddsImgData = IMGBLoad.LoadIMGB(imgHeaderBlockData, imgHeaderBlockName, File.ReadAllBytes(imgbFile), false);
 
             if (ddsImgData.Length == 0)
             {
@@ -391,6 +392,8 @@ namespace WhiteProjectTools.WhiteImageViewer
                 var ddsData = LoadImageFile(imgHeaderBlocks[i].Data, imgHeaderBlocks[i].Name, imgbFile);
                 ddsDataList.Add(ddsData);
             }
+
+            IMGBLibraryHandler.EndCurrentLibrarySession();
 
             return ddsDataList;
         }

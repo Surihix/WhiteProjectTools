@@ -1,3 +1,4 @@
+using IMGBlibrary_Core.Support;
 using WhiteProjectTools.Support;
 using WhiteProjectTools.Support.Structures;
 using WhiteProjectTools.WhiteImageViewer.Support.Structures;
@@ -159,6 +160,8 @@ namespace WhiteProjectTools.WhiteImageViewer
                 try
                 {
                     var ddsData = ImgLoader.LoadImageFile(headerBlockData, headerBlockName, IMGBSelectOFD.FileName);
+                    IMGBLibraryHandler.EndCurrentLibrarySession();
+
                     hasLoaded = true;
 
                     BeginInvoke(new Action(() =>
@@ -222,6 +225,33 @@ namespace WhiteProjectTools.WhiteImageViewer
             Filter = "IMGB files (*.imgb)|*.imgb",
             AutoUpgradeEnabled = true
         };
+
+        #region Open BIN_IMGB
+        private void OpenBINIMGBOption_Click(object sender, EventArgs e)
+        {
+            var hasSelectedBoth = false;
+
+            var binSelectOFD = new OpenFileDialog()
+            {
+                Title = "Select BIN file",
+                Filter = "BIN files (*.bin)|*.bin",
+                AutoUpgradeEnabled = true
+            };
+
+            if (binSelectOFD.ShowDialog() == DialogResult.OK)
+            {
+                if (IMGBSelectOFD.ShowDialog() == DialogResult.OK)
+                {
+                    hasSelectedBoth = true;
+                }
+            }
+
+            if (hasSelectedBoth)
+            {
+                LoadUngroupedImage(File.ReadAllBytes(binSelectOFD.FileName), Path.GetFileName(binSelectOFD.FileName));
+            }
+        }
+        #endregion
 
         #region Open TXB/TXBH_IMGB
         private void OpenTXBIMGBOption_Click(object sender, EventArgs e)
@@ -501,6 +531,33 @@ namespace WhiteProjectTools.WhiteImageViewer
                         }
                     }
                 });
+            }
+        }
+        #endregion
+
+        #region Open XWB_IMGB
+        private void OpenXWBIMGBOption_Click(object sender, EventArgs e)
+        {
+            var hasSelectedBoth = false;
+
+            var xwbSelectOFD = new OpenFileDialog()
+            {
+                Title = "Select XWB file",
+                Filter = "XWB files (*.xwb)|*.xwb",
+                AutoUpgradeEnabled = true
+            };
+
+            if (xwbSelectOFD.ShowDialog() == DialogResult.OK)
+            {
+                if (IMGBSelectOFD.ShowDialog() == DialogResult.OK)
+                {
+                    hasSelectedBoth = true;
+                }
+            }
+
+            if (hasSelectedBoth)
+            {
+                LoadUngroupedImage(File.ReadAllBytes(xwbSelectOFD.FileName), Path.GetFileName(xwbSelectOFD.FileName));
             }
         }
         #endregion
