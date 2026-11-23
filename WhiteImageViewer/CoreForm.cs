@@ -119,8 +119,11 @@ namespace WhiteProjectTools.WhiteImageViewer
                     break;
 
                 case DDSFlags.Format.R8G8B8A8:
-                case DDSFlags.Format.R8G8B8A8_Mips:
                     FormatStatusLabel.Text = "Format : R8G8B8A8";
+                    break;
+
+                case DDSFlags.Format.R8:
+                    FormatStatusLabel.Text = "Format : R8";
                     break;
             }
 

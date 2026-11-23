@@ -40,6 +40,11 @@
             TypeStatusLabel = new ToolStripStatusLabel();
             ImgTabControl = new TabControl();
             SingleModeTabPage = new TabPage();
+            GTEXOptionsGrpBox = new GroupBox();
+            R8G8B8A8TypeLabel = new Label();
+            R8G8B8A8TypeComboBox = new ComboBox();
+            GTEXVerLabel = new Label();
+            GTEXVerNumUpDown = new NumericUpDown();
             FaceTotalLabel = new Label();
             FaceIndexLabel = new Label();
             NextFaceBtn = new Button();
@@ -49,8 +54,6 @@
             IMGBPackTypeGrpBox = new GroupBox();
             ExistingIMGBRadioBtn = new RadioButton();
             NewIMGBRadioBtn = new RadioButton();
-            GTEXVerNumUpDown = new NumericUpDown();
-            GTEXVerLabel = new Label();
             BlockTypeGrpBox = new GroupBox();
             VFXTypeRadioBtn = new RadioButton();
             GenTypeRadioBtn = new RadioButton();
@@ -63,6 +66,9 @@
             ConvtImgBatchBtn = new Button();
             BatchConvtSettingsGrpBox = new GroupBox();
             GlobalSettingsGrpBox = new GroupBox();
+            GTEXOptionsBatchGrpBox = new GroupBox();
+            R8G8B8A8TypeBatchLabel = new Label();
+            R8G8B8A8TypeBatchComboBox = new ComboBox();
             GTEXVerBatchLabel = new Label();
             GTEXVerBatchNumUpDown = new NumericUpDown();
             IMGBPackTypeBatchGrpBox = new GroupBox();
@@ -81,14 +87,16 @@
             StatusStrip.SuspendLayout();
             ImgTabControl.SuspendLayout();
             SingleModeTabPage.SuspendLayout();
-            IMGBPackTypeGrpBox.SuspendLayout();
+            GTEXOptionsGrpBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)GTEXVerNumUpDown).BeginInit();
+            IMGBPackTypeGrpBox.SuspendLayout();
             BlockTypeGrpBox.SuspendLayout();
             ImgPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)ImgBox).BeginInit();
             BatchModeTabPage.SuspendLayout();
             BatchConvtSettingsGrpBox.SuspendLayout();
             GlobalSettingsGrpBox.SuspendLayout();
+            GTEXOptionsBatchGrpBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)GTEXVerBatchNumUpDown).BeginInit();
             IMGBPackTypeBatchGrpBox.SuspendLayout();
             BlockTypeBatchGrpBox.SuspendLayout();
@@ -192,6 +200,7 @@
             // 
             // SingleModeTabPage
             // 
+            SingleModeTabPage.Controls.Add(GTEXOptionsGrpBox);
             SingleModeTabPage.Controls.Add(FaceTotalLabel);
             SingleModeTabPage.Controls.Add(FaceIndexLabel);
             SingleModeTabPage.Controls.Add(NextFaceBtn);
@@ -199,8 +208,6 @@
             SingleModeTabPage.Controls.Add(FaceIndexTxtLabel);
             SingleModeTabPage.Controls.Add(ConvtImgBtn);
             SingleModeTabPage.Controls.Add(IMGBPackTypeGrpBox);
-            SingleModeTabPage.Controls.Add(GTEXVerNumUpDown);
-            SingleModeTabPage.Controls.Add(GTEXVerLabel);
             SingleModeTabPage.Controls.Add(BlockTypeGrpBox);
             SingleModeTabPage.Controls.Add(ImgNameLabel);
             SingleModeTabPage.Controls.Add(ImgNameTxtBox);
@@ -213,6 +220,57 @@
             SingleModeTabPage.TabIndex = 0;
             SingleModeTabPage.Text = "Single Mode";
             SingleModeTabPage.UseVisualStyleBackColor = true;
+            // 
+            // GTEXOptionsGrpBox
+            // 
+            GTEXOptionsGrpBox.Controls.Add(R8G8B8A8TypeLabel);
+            GTEXOptionsGrpBox.Controls.Add(R8G8B8A8TypeComboBox);
+            GTEXOptionsGrpBox.Controls.Add(GTEXVerLabel);
+            GTEXOptionsGrpBox.Controls.Add(GTEXVerNumUpDown);
+            GTEXOptionsGrpBox.Location = new Point(687, 365);
+            GTEXOptionsGrpBox.Name = "GTEXOptionsGrpBox";
+            GTEXOptionsGrpBox.Size = new Size(204, 143);
+            GTEXOptionsGrpBox.TabIndex = 14;
+            GTEXOptionsGrpBox.TabStop = false;
+            GTEXOptionsGrpBox.Text = "GTEX Options :";
+            // 
+            // R8G8B8A8TypeLabel
+            // 
+            R8G8B8A8TypeLabel.AutoSize = true;
+            R8G8B8A8TypeLabel.Location = new Point(54, 86);
+            R8G8B8A8TypeLabel.Name = "R8G8B8A8TypeLabel";
+            R8G8B8A8TypeLabel.Size = new Size(95, 15);
+            R8G8B8A8TypeLabel.TabIndex = 11;
+            R8G8B8A8TypeLabel.Text = "R8G8B8A8 Type :";
+            // 
+            // R8G8B8A8TypeComboBox
+            // 
+            R8G8B8A8TypeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            R8G8B8A8TypeComboBox.FormattingEnabled = true;
+            R8G8B8A8TypeComboBox.Items.AddRange(new object[] { "Default", "Type3" });
+            R8G8B8A8TypeComboBox.Location = new Point(49, 104);
+            R8G8B8A8TypeComboBox.Name = "R8G8B8A8TypeComboBox";
+            R8G8B8A8TypeComboBox.Size = new Size(106, 23);
+            R8G8B8A8TypeComboBox.TabIndex = 10;
+            // 
+            // GTEXVerLabel
+            // 
+            GTEXVerLabel.AutoSize = true;
+            GTEXVerLabel.Location = new Point(57, 29);
+            GTEXVerLabel.Name = "GTEXVerLabel";
+            GTEXVerLabel.Size = new Size(82, 15);
+            GTEXVerLabel.TabIndex = 5;
+            GTEXVerLabel.Text = "GTEX version :";
+            // 
+            // GTEXVerNumUpDown
+            // 
+            GTEXVerNumUpDown.Location = new Point(57, 47);
+            GTEXVerNumUpDown.Maximum = new decimal(new int[] { 3, 0, 0, 0 });
+            GTEXVerNumUpDown.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            GTEXVerNumUpDown.Name = "GTEXVerNumUpDown";
+            GTEXVerNumUpDown.Size = new Size(83, 23);
+            GTEXVerNumUpDown.TabIndex = 6;
+            GTEXVerNumUpDown.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // FaceTotalLabel
             // 
@@ -265,7 +323,7 @@
             // 
             // ConvtImgBtn
             // 
-            ConvtImgBtn.Location = new Point(715, 520);
+            ConvtImgBtn.Location = new Point(715, 596);
             ConvtImgBtn.Name = "ConvtImgBtn";
             ConvtImgBtn.Size = new Size(148, 40);
             ConvtImgBtn.TabIndex = 8;
@@ -277,7 +335,7 @@
             // 
             IMGBPackTypeGrpBox.Controls.Add(ExistingIMGBRadioBtn);
             IMGBPackTypeGrpBox.Controls.Add(NewIMGBRadioBtn);
-            IMGBPackTypeGrpBox.Location = new Point(687, 365);
+            IMGBPackTypeGrpBox.Location = new Point(687, 265);
             IMGBPackTypeGrpBox.Name = "IMGBPackTypeGrpBox";
             IMGBPackTypeGrpBox.Size = new Size(204, 83);
             IMGBPackTypeGrpBox.TabIndex = 7;
@@ -306,25 +364,6 @@
             NewIMGBRadioBtn.TabStop = true;
             NewIMGBRadioBtn.Text = "Create new IMGB";
             NewIMGBRadioBtn.UseVisualStyleBackColor = true;
-            // 
-            // GTEXVerNumUpDown
-            // 
-            GTEXVerNumUpDown.Location = new Point(741, 288);
-            GTEXVerNumUpDown.Maximum = new decimal(new int[] { 3, 0, 0, 0 });
-            GTEXVerNumUpDown.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            GTEXVerNumUpDown.Name = "GTEXVerNumUpDown";
-            GTEXVerNumUpDown.Size = new Size(83, 23);
-            GTEXVerNumUpDown.TabIndex = 6;
-            GTEXVerNumUpDown.Value = new decimal(new int[] { 1, 0, 0, 0 });
-            // 
-            // GTEXVerLabel
-            // 
-            GTEXVerLabel.AutoSize = true;
-            GTEXVerLabel.Location = new Point(741, 270);
-            GTEXVerLabel.Name = "GTEXVerLabel";
-            GTEXVerLabel.Size = new Size(82, 15);
-            GTEXVerLabel.TabIndex = 5;
-            GTEXVerLabel.Text = "GTEX version :";
             // 
             // BlockTypeGrpBox
             // 
@@ -373,6 +412,7 @@
             // 
             ImgNameTxtBox.Location = new Point(687, 52);
             ImgNameTxtBox.Name = "ImgNameTxtBox";
+            ImgNameTxtBox.ReadOnly = true;
             ImgNameTxtBox.Size = new Size(204, 23);
             ImgNameTxtBox.TabIndex = 2;
             // 
@@ -435,28 +475,59 @@
             BatchConvtSettingsGrpBox.Controls.Add(UseGlobalSettingsRadioBtn);
             BatchConvtSettingsGrpBox.Location = new Point(30, 275);
             BatchConvtSettingsGrpBox.Name = "BatchConvtSettingsGrpBox";
-            BatchConvtSettingsGrpBox.Size = new Size(847, 180);
+            BatchConvtSettingsGrpBox.Size = new Size(847, 250);
             BatchConvtSettingsGrpBox.TabIndex = 3;
             BatchConvtSettingsGrpBox.TabStop = false;
             BatchConvtSettingsGrpBox.Text = "Batch Conversion settings :";
             // 
             // GlobalSettingsGrpBox
             // 
-            GlobalSettingsGrpBox.Controls.Add(GTEXVerBatchLabel);
-            GlobalSettingsGrpBox.Controls.Add(GTEXVerBatchNumUpDown);
+            GlobalSettingsGrpBox.Controls.Add(GTEXOptionsBatchGrpBox);
             GlobalSettingsGrpBox.Controls.Add(IMGBPackTypeBatchGrpBox);
             GlobalSettingsGrpBox.Controls.Add(BlockTypeBatchGrpBox);
-            GlobalSettingsGrpBox.Location = new Point(208, 23);
+            GlobalSettingsGrpBox.Location = new Point(349, 22);
             GlobalSettingsGrpBox.Name = "GlobalSettingsGrpBox";
-            GlobalSettingsGrpBox.Size = new Size(623, 137);
+            GlobalSettingsGrpBox.Size = new Size(483, 208);
             GlobalSettingsGrpBox.TabIndex = 2;
             GlobalSettingsGrpBox.TabStop = false;
             GlobalSettingsGrpBox.Text = "Global settings :";
             // 
+            // GTEXOptionsBatchGrpBox
+            // 
+            GTEXOptionsBatchGrpBox.Controls.Add(R8G8B8A8TypeBatchLabel);
+            GTEXOptionsBatchGrpBox.Controls.Add(R8G8B8A8TypeBatchComboBox);
+            GTEXOptionsBatchGrpBox.Controls.Add(GTEXVerBatchLabel);
+            GTEXOptionsBatchGrpBox.Controls.Add(GTEXVerBatchNumUpDown);
+            GTEXOptionsBatchGrpBox.Location = new Point(16, 128);
+            GTEXOptionsBatchGrpBox.Name = "GTEXOptionsBatchGrpBox";
+            GTEXOptionsBatchGrpBox.Size = new Size(450, 65);
+            GTEXOptionsBatchGrpBox.TabIndex = 6;
+            GTEXOptionsBatchGrpBox.TabStop = false;
+            GTEXOptionsBatchGrpBox.Text = "GTEX Options :";
+            // 
+            // R8G8B8A8TypeBatchLabel
+            // 
+            R8G8B8A8TypeBatchLabel.AutoSize = true;
+            R8G8B8A8TypeBatchLabel.Location = new Point(218, 30);
+            R8G8B8A8TypeBatchLabel.Name = "R8G8B8A8TypeBatchLabel";
+            R8G8B8A8TypeBatchLabel.Size = new Size(95, 15);
+            R8G8B8A8TypeBatchLabel.TabIndex = 9;
+            R8G8B8A8TypeBatchLabel.Text = "R8G8B8A8 Type :";
+            // 
+            // R8G8B8A8TypeBatchComboBox
+            // 
+            R8G8B8A8TypeBatchComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            R8G8B8A8TypeBatchComboBox.FormattingEnabled = true;
+            R8G8B8A8TypeBatchComboBox.Items.AddRange(new object[] { "Default", "Type 3", "Type 5" });
+            R8G8B8A8TypeBatchComboBox.Location = new Point(319, 27);
+            R8G8B8A8TypeBatchComboBox.Name = "R8G8B8A8TypeBatchComboBox";
+            R8G8B8A8TypeBatchComboBox.Size = new Size(106, 23);
+            R8G8B8A8TypeBatchComboBox.TabIndex = 8;
+            // 
             // GTEXVerBatchLabel
             // 
             GTEXVerBatchLabel.AutoSize = true;
-            GTEXVerBatchLabel.Location = new Point(269, 42);
+            GTEXVerBatchLabel.Location = new Point(6, 30);
             GTEXVerBatchLabel.Name = "GTEXVerBatchLabel";
             GTEXVerBatchLabel.Size = new Size(82, 15);
             GTEXVerBatchLabel.TabIndex = 7;
@@ -464,7 +535,7 @@
             // 
             // GTEXVerBatchNumUpDown
             // 
-            GTEXVerBatchNumUpDown.Location = new Point(269, 60);
+            GTEXVerBatchNumUpDown.Location = new Point(94, 28);
             GTEXVerBatchNumUpDown.Maximum = new decimal(new int[] { 3, 0, 0, 0 });
             GTEXVerBatchNumUpDown.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             GTEXVerBatchNumUpDown.Name = "GTEXVerBatchNumUpDown";
@@ -476,7 +547,7 @@
             // 
             IMGBPackTypeBatchGrpBox.Controls.Add(NewIMGBBatchRadioBtn);
             IMGBPackTypeBatchGrpBox.Controls.Add(SingleIMGBBatchRadioBtn);
-            IMGBPackTypeBatchGrpBox.Location = new Point(404, 38);
+            IMGBPackTypeBatchGrpBox.Location = new Point(262, 39);
             IMGBPackTypeBatchGrpBox.Name = "IMGBPackTypeBatchGrpBox";
             IMGBPackTypeBatchGrpBox.Size = new Size(204, 83);
             IMGBPackTypeBatchGrpBox.TabIndex = 5;
@@ -618,9 +689,11 @@
             ImgTabControl.ResumeLayout(false);
             SingleModeTabPage.ResumeLayout(false);
             SingleModeTabPage.PerformLayout();
+            GTEXOptionsGrpBox.ResumeLayout(false);
+            GTEXOptionsGrpBox.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)GTEXVerNumUpDown).EndInit();
             IMGBPackTypeGrpBox.ResumeLayout(false);
             IMGBPackTypeGrpBox.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)GTEXVerNumUpDown).EndInit();
             BlockTypeGrpBox.ResumeLayout(false);
             BlockTypeGrpBox.PerformLayout();
             ImgPanel.ResumeLayout(false);
@@ -630,7 +703,8 @@
             BatchConvtSettingsGrpBox.ResumeLayout(false);
             BatchConvtSettingsGrpBox.PerformLayout();
             GlobalSettingsGrpBox.ResumeLayout(false);
-            GlobalSettingsGrpBox.PerformLayout();
+            GTEXOptionsBatchGrpBox.ResumeLayout(false);
+            GTEXOptionsBatchGrpBox.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)GTEXVerBatchNumUpDown).EndInit();
             IMGBPackTypeBatchGrpBox.ResumeLayout(false);
             IMGBPackTypeBatchGrpBox.PerformLayout();
@@ -691,5 +765,11 @@
         private ToolStripMenuItem ClearImgOption;
         private Button ConvtImgBatchBtn;
         private ProgressBar ImgToolProgressBar;
+        private ComboBox R8G8B8A8TypeBatchComboBox;
+        private GroupBox GTEXOptionsBatchGrpBox;
+        private Label R8G8B8A8TypeBatchLabel;
+        private GroupBox GTEXOptionsGrpBox;
+        private Label R8G8B8A8TypeLabel;
+        private ComboBox R8G8B8A8TypeComboBox;
     }
 }

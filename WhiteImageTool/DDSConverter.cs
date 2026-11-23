@@ -175,12 +175,19 @@ namespace WhiteProjectTools.WhiteImageTool
                         gtexWriter.Write((byte)26);
                         break;
 
-                    case DDSFlags.Format.R8G8B8A8_Mips:
-                        gtexWriter.Write((byte)3);
+                    case DDSFlags.Format.R8G8B8A8:
+                        if (converterOptions.R8G8B8A8Type == "Type3")
+                        {
+                            gtexWriter.Write((byte)3);
+                        }
+                        else
+                        {
+                            gtexWriter.Write((byte)4);
+                        }                   
                         break;
 
-                    case DDSFlags.Format.R8G8B8A8:
-                        gtexWriter.Write((byte)4);
+                    case DDSFlags.Format.R8:
+                        gtexWriter.Write((byte)5);
                         break;
                 }
 

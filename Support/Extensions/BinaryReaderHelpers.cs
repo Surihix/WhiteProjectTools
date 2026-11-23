@@ -199,7 +199,7 @@ public static class BinaryReaderHelpers
                 byteList.Add(currentValue);
             }
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             return byteList;
         }

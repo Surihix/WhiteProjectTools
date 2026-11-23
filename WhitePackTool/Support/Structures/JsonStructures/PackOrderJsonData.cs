@@ -2,6 +2,6 @@
 {
     internal class PackOrderJsonData
     {
-        public string[]? PackedFiles { get; set; }
+        public string[] PackedFiles { get; set; }
     }
 }

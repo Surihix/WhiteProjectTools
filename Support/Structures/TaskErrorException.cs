@@ -2,7 +2,7 @@
 {
     internal class TaskErrorException
     {
-        public string? ErrorMsg;
-        public string? Kind;
+        public string ErrorMsg;
+        public string Kind;
     }
 }

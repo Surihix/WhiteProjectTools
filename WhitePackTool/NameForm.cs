@@ -2,7 +2,7 @@
 {
     public partial class NameForm : Form
     {
-        public string? PackName;
+        public string PackName;
 
         public NameForm()
         {

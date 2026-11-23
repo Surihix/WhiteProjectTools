@@ -25,6 +25,8 @@ namespace WhiteProjectTools.WhiteImageTool
             NextFaceBtn.Enabled = false;
             SelectedImgFaceIndex = 0;
             MaxImgFaceIndex = 0;
+            R8G8B8A8TypeComboBox.SelectedIndex = 0;
+            R8G8B8A8TypeBatchComboBox.SelectedIndex = 0;
             LoadedDDSData = new();
         }
 
@@ -46,6 +48,7 @@ namespace WhiteProjectTools.WhiteImageTool
         {
             InitializeComponent();
             ClearImage();
+            ImgNameTxtBox.BackColor = SystemColors.Window;
             LogStatus("Tool Opened!");
         }
 
@@ -113,8 +116,11 @@ namespace WhiteProjectTools.WhiteImageTool
                     FormatStatusLabel.Text = "Format : DXT5";
                     break;
 
+                case DDSFlags.Format.R8:
+                    FormatStatusLabel.Text = "Format : R8";
+                    break;
+
                 case DDSFlags.Format.R8G8B8A8:
-                case DDSFlags.Format.R8G8B8A8_Mips:
                     FormatStatusLabel.Text = "Format : R8G8B8A8";
                     break;
             }
@@ -347,7 +353,8 @@ namespace WhiteProjectTools.WhiteImageTool
                 IMGBPath = imgbPath,
                 BlockType = GenTypeRadioBtn.Checked == true ? ConverterFlags.BlockType.TXB : ConverterFlags.BlockType.VTEX,
                 IsNewIMGB = NewIMGBRadioBtn.Checked,
-                GTEXVersion = (byte)GTEXVerNumUpDown.Value
+                GTEXVersion = (byte)GTEXVerNumUpDown.Value,
+                R8G8B8A8Type = R8G8B8A8TypeComboBox.SelectedItem.ToString(),
             };
 
             var taskErrorException = new TaskErrorException();
@@ -469,7 +476,8 @@ namespace WhiteProjectTools.WhiteImageTool
                         {
                             BlockType = GenTypeBatchRadioBtn.Checked == true ? ConverterFlags.BlockType.TXB : ConverterFlags.BlockType.VTEX,
                             GTEXVersion = (byte)GTEXVerBatchNumUpDown.Value,
-                            IsNewIMGB = NewIMGBRadioBtn.Checked
+                            IsNewIMGB = NewIMGBRadioBtn.Checked,
+                            R8G8B8A8Type = R8G8B8A8TypeBatchComboBox.SelectedItem.ToString(),
                         };
 
                         DDSBatchConverter.ConvertWithGlobalSettings(imgDir, batchModeGlobalSettings);

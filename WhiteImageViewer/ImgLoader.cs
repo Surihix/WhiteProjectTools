@@ -1,5 +1,4 @@
 ﻿using IMGBlibrary_Core.Load;
-using IMGBlibrary_Core.Support;
 using MiniDDSLibrary;
 using System.Drawing.Imaging;
 using WhiteProjectTools.Support;
@@ -60,7 +59,14 @@ namespace WhiteProjectTools.WhiteImageViewer
                         break;
 
                     default:
-                        ddsData.Format = ddsData.MipCount == 1 ? DDSFlags.Format.R8G8B8A8 : DDSFlags.Format.R8G8B8A8_Mips;
+                        if (ddsReader.ReadByte() == 8)
+                        {
+                            ddsData.Format = DDSFlags.Format.R8;
+                        }
+                        else
+                        {
+                            ddsData.Format = DDSFlags.Format.R8G8B8A8;
+                        }
                         break;
                 }
 
@@ -127,8 +133,8 @@ namespace WhiteProjectTools.WhiteImageViewer
                     dcmpPixelsData = BC3Decoder.DecompressPixels(ddsData.CmpPixelsData, ddsData.Height, ddsData.Width);
                     break;
 
+                case DDSFlags.Format.R8:
                 case DDSFlags.Format.R8G8B8A8:
-                case DDSFlags.Format.R8G8B8A8_Mips:
                     dcmpPixelsData = ddsData.CmpPixelsData;
                     break;
             }
@@ -176,8 +182,8 @@ namespace WhiteProjectTools.WhiteImageViewer
                                 dcmpPixelsData = BC3Decoder.DecompressPixels(processArray, ddsDataProc.Height, ddsDataProc.Width);
                                 break;
 
+                            case DDSFlags.Format.R8:
                             case DDSFlags.Format.R8G8B8A8:
-                            case DDSFlags.Format.R8G8B8A8_Mips:
                                 dcmpPixelsData = processArray;
                                 break;
                         }
@@ -227,7 +233,6 @@ namespace WhiteProjectTools.WhiteImageViewer
                         break;
 
                     case DDSFlags.Format.R8G8B8A8:
-                    case DDSFlags.Format.R8G8B8A8_Mips:
                         dcmpPixelsData = processArray;
                         break;
                 }
@@ -244,8 +249,11 @@ namespace WhiteProjectTools.WhiteImageViewer
 
             switch (ddsDataProc.Format)
             {
+                case DDSFlags.Format.R8:
+                    mipSize = (int)ddsDataProc.Height * (int)ddsDataProc.Width;
+                    break;
+
                 case DDSFlags.Format.R8G8B8A8:
-                case DDSFlags.Format.R8G8B8A8_Mips:
                     mipSize = (int)ddsDataProc.Height * (int)ddsDataProc.Width * 4;
                     break;
 
@@ -270,19 +278,6 @@ namespace WhiteProjectTools.WhiteImageViewer
         {
             switch (ddsDataProc.Format)
             {
-                case DDSFlags.Format.R8G8B8A8:
-                case DDSFlags.Format.R8G8B8A8_Mips:
-                    if (ddsDataProc.Height != 1)
-                    {
-                        ddsDataProc.Height /= 2;
-                    }
-
-                    if (ddsDataProc.Width != 1)
-                    {
-                        ddsDataProc.Width /= 2;
-                    }
-                    break;
-
                 case DDSFlags.Format.BC1:
                 case DDSFlags.Format.BC2:
                 case DDSFlags.Format.BC3:
@@ -298,6 +293,19 @@ namespace WhiteProjectTools.WhiteImageViewer
                     if (ddsDataProc.Width < 4)
                     {
                         ddsDataProc.Width = 4;
+                    }
+                    break;
+
+                case DDSFlags.Format.R8:
+                case DDSFlags.Format.R8G8B8A8:
+                    if (ddsDataProc.Height != 1)
+                    {
+                        ddsDataProc.Height /= 2;
+                    }
+
+                    if (ddsDataProc.Width != 1)
+                    {
+                        ddsDataProc.Width /= 2;
                     }
                     break;
             }
@@ -327,21 +335,34 @@ namespace WhiteProjectTools.WhiteImageViewer
                                 for (int x = 0; x < ddsData.Width; x++)
                                 {
                                     currentPixel = (y * (int)ddsData.Width) + x;
-                                    pixelReader.BaseStream.Position = currentPixel * 4;
 
-                                    if (ddsData.Format == DDSFlags.Format.R8G8B8A8 || ddsData.Format == DDSFlags.Format.R8G8B8A8_Mips)
+                                    switch (ddsData.Format)
                                     {
-                                        blue = pixelReader.ReadByte();
-                                        green = pixelReader.ReadByte();
-                                        red = pixelReader.ReadByte();
-                                        alpha = pixelReader.ReadByte();
-                                    }
-                                    else
-                                    {
-                                        red = pixelReader.ReadByte();
-                                        green = pixelReader.ReadByte();
-                                        blue = pixelReader.ReadByte();
-                                        alpha = pixelReader.ReadByte();
+                                        case DDSFlags.Format.R8G8B8A8:
+                                            pixelReader.BaseStream.Position = currentPixel * 4;
+                                            blue = pixelReader.ReadByte();
+                                            green = pixelReader.ReadByte();
+                                            red = pixelReader.ReadByte();
+                                            alpha = pixelReader.ReadByte();
+                                            break;
+
+                                        case DDSFlags.Format.R8:
+                                            pixelReader.BaseStream.Position = currentPixel;
+                                            var rgbaCol = pixelReader.ReadByte();
+                                            blue = rgbaCol;
+                                            green = rgbaCol;
+                                            red = rgbaCol;
+                                            alpha = rgbaCol;
+                                            break;
+
+                                        default:
+                                            pixelReader.BaseStream.Position = currentPixel * 4;
+                                            red = pixelReader.ReadByte();
+                                            green = pixelReader.ReadByte();
+                                            blue = pixelReader.ReadByte();
+                                            alpha = pixelReader.ReadByte();
+                                            break;
+
                                     }
 
                                     pixelColor = Color.FromArgb(alpha, red, green, blue);

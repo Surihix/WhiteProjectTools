@@ -56,6 +56,7 @@ namespace WhiteProjectTools.WhiteImageTool
                     BlockType = blockType,
                     GTEXVersion = imageInfo.ConvertOptions.GTEXVersion,
                     IsNewIMGB = imageInfo.ConvertOptions.IsSingleIMGB != true,
+                    R8G8B8A8Type = imageInfo.ConvertOptions.R8G8B8A8Type
                 };
 
                 if (imageInfo.ConvertOptions.IsSingleIMGB)
@@ -104,7 +105,8 @@ namespace WhiteProjectTools.WhiteImageTool
                     OutFileName = ddsDataLoaded.Name.Replace("_cbmap", "").Replace("_volume", ""),
                     BlockType = batchGlobalSettings.BlockType,
                     GTEXVersion = batchGlobalSettings.GTEXVersion,
-                    IsNewIMGB = batchGlobalSettings.IsNewIMGB
+                    IsNewIMGB = batchGlobalSettings.IsNewIMGB,
+                    R8G8B8A8Type = batchGlobalSettings.R8G8B8A8Type
                 };
 
                 if (!batchGlobalSettings.IsNewIMGB)

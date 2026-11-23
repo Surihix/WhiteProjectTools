@@ -15,7 +15,7 @@
             BC2,
             BC3,
             R8G8B8A8,
-            R8G8B8A8_Mips
+            R8
         }
     }
 }

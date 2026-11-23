@@ -4,7 +4,6 @@ namespace WhiteProjectTools.WhiteImageViewer.Support.Structures
 {
     internal class DDSData
     {
-        public string Path;
         public string Name;
         public SurfaceType SurfaceType;
         public uint Width;
