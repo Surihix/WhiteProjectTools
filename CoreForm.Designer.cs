@@ -131,7 +131,7 @@
             OpenPackToolBtn.Location = new Point(250, 37);
             OpenPackToolBtn.Name = "OpenPackToolBtn";
             OpenPackToolBtn.Size = new Size(189, 68);
-            OpenPackToolBtn.TabIndex = 2;
+            OpenPackToolBtn.TabIndex = 1;
             OpenPackToolBtn.Text = "Open Pack Tool";
             OpenPackToolBtn.UseVisualStyleBackColor = true;
             OpenPackToolBtn.Click += OpenPackToolBtn_Click;
@@ -143,7 +143,7 @@
             OpenImgViewerBtn.Location = new Point(38, 123);
             OpenImgViewerBtn.Name = "OpenImgViewerBtn";
             OpenImgViewerBtn.Size = new Size(189, 68);
-            OpenImgViewerBtn.TabIndex = 1;
+            OpenImgViewerBtn.TabIndex = 2;
             OpenImgViewerBtn.Text = "Open Image Viewer";
             OpenImgViewerBtn.UseVisualStyleBackColor = true;
             OpenImgViewerBtn.Click += OpenImgViewerBtn_Click;
@@ -194,7 +194,7 @@
             StatusTxtBox.ReadOnly = true;
             StatusTxtBox.ScrollBars = ScrollBars.Vertical;
             StatusTxtBox.Size = new Size(923, 139);
-            StatusTxtBox.TabIndex = 6;
+            StatusTxtBox.TabIndex = 4;
             // 
             // ClearStatusLinkLabel
             // 
@@ -202,7 +202,7 @@
             ClearStatusLinkLabel.Location = new Point(866, 392);
             ClearStatusLinkLabel.Name = "ClearStatusLinkLabel";
             ClearStatusLinkLabel.Size = new Size(69, 21);
-            ClearStatusLinkLabel.TabIndex = 7;
+            ClearStatusLinkLabel.TabIndex = 6;
             ClearStatusLinkLabel.TabStop = true;
             ClearStatusLinkLabel.Text = "Clear Status";
             ClearStatusLinkLabel.UseCompatibleTextRendering = true;
