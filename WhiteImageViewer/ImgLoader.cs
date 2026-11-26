@@ -20,7 +20,7 @@ namespace WhiteProjectTools.WhiteImageViewer
 
             if (ddsImgData.Length == 0)
             {
-                SharedMethods.ErrorInTask("Failed to load image!");
+                SharedMethods.ErrorInTask($"Failed to load image {ddsData.Name}!");
             }
 
             ddsData.ImageFileData = ddsImgData;
