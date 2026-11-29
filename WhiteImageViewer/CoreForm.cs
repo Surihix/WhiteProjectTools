@@ -57,6 +57,7 @@ namespace WhiteProjectTools.WhiteImageViewer
             InitializeComponent();
             ClearViewer();
             ImgNameTxtBox.BackColor = SystemColors.Window;
+            ImgGroupTxtBox.BackColor = SystemColors.Window;
             LogStatus("Viewer Launched!");
         }
 
