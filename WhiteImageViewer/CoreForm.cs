@@ -18,6 +18,7 @@ namespace WhiteProjectTools.WhiteImageViewer
         private void ClearViewer()
         {
             ImgBox.Image = null;
+            ImgBox.BackColor = SystemColors.Window;
             DimensionStatusLabel.Text = "W x H : 0 x 0";
             MipsStatusLabel.Text = "Mips : 0";
             FormatStatusLabel.Text = "Format : None";
@@ -55,7 +56,6 @@ namespace WhiteProjectTools.WhiteImageViewer
         {
             InitializeComponent();
             ClearViewer();
-            ImgGroupTxtBox.BackColor = SystemColors.Window;
             ImgNameTxtBox.BackColor = SystemColors.Window;
             LogStatus("Viewer Launched!");
         }
@@ -92,6 +92,15 @@ namespace WhiteProjectTools.WhiteImageViewer
                 else
                 {
                     ImgBox.SizeMode = PictureBoxSizeMode.CenterImage;
+                }
+
+                if (CurrentLoadedDDSData.SurfaceType == DDSFlags.SurfaceType.Cubemap)
+                {
+                    ImgBox.BackColor = SystemColors.ControlText;
+                }
+                else
+                {
+                    ImgBox.BackColor = SystemColors.Window;
                 }
 
                 ImgBox.Image = Image.FromStream(pngStream);
@@ -697,9 +706,9 @@ namespace WhiteProjectTools.WhiteImageViewer
                     case 1:
                         var imgType = LoadedDDSDataList[SelectedImgIndex].SurfaceType;
 
-                        if (imgType == DDSFlags.SurfaceType.Cubemap || imgType == DDSFlags.SurfaceType.Volumemap)
+                        if (imgType == DDSFlags.SurfaceType.Volumemap)
                         {
-                            MessageBox.Show("The loaded image is part of a Cubemap or Volumemap image.\nOnly the currently visible face will be saved as a png file!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show("The loaded image is part of a Volumemap image.\nOnly the currently visible face will be saved as a png file!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         }
 
                         ImgBox.Image.Save(saveImgDialog.FileName, System.Drawing.Imaging.ImageFormat.Png);

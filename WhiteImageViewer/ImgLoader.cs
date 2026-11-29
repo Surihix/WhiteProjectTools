@@ -147,6 +147,8 @@ namespace WhiteProjectTools.WhiteImageViewer
         {
             ddsData.DcmpPixelsPngDataList = new List<byte[]>();
 
+            var dcmpPixelsDataList = new List<byte[]>();
+
             var copyIndex = 0;
 
             for (int i = 0; i < 6; i++)
@@ -189,12 +191,20 @@ namespace WhiteProjectTools.WhiteImageViewer
                                 break;
                         }
 
-                        ddsData.DcmpPixelsPngDataList.Add(GetPNGData(dcmpPixelsData, ddsData));
+                        dcmpPixelsDataList.Add(dcmpPixelsData);
                     }
 
                     copyIndex += currentMipSize;
                     NextMipHeightWidth(ddsDataProc);
                 }
+            }
+
+            if (dcmpPixelsDataList.Count > 1)
+            {
+                ddsData.DcmpPixelsPngDataList = new List<byte[]>()
+                {
+                    GetCubemapPNGData(ddsData, dcmpPixelsDataList)
+                };
             }
         }
 
@@ -364,7 +374,6 @@ namespace WhiteProjectTools.WhiteImageViewer
                                             blue = pixelReader.ReadByte();
                                             alpha = pixelReader.ReadByte();
                                             break;
-
                                     }
 
                                     pixelColor = Color.FromArgb(alpha, red, green, blue);
@@ -382,6 +391,170 @@ namespace WhiteProjectTools.WhiteImageViewer
             }
 
             return pngData;
+        }
+
+        private static byte[] GetCubemapPNGData(DDSData ddsData, List<byte[]> pngDataList)
+        {
+            var cubemapPngData = Array.Empty<byte>();
+
+            Color pixelColor;
+
+            var baseCanvasWidth = ddsData.Width * 4;
+            var baseCanvasHeight = ddsData.Height * 3;
+
+            using (var finalImg = new Bitmap((int)baseCanvasWidth, (int)baseCanvasHeight))
+            {
+                using (var pngStream = new MemoryStream())
+                {
+                    // Base Canvas
+                    for (int y = 0; y < baseCanvasHeight; y++)
+                    {
+                        for (int x = 0; x < baseCanvasWidth; x++)
+                        {
+                            pixelColor = Color.FromArgb(0, 0, 0);
+                            finalImg.SetPixel(x, y, pixelColor);
+                        }
+                    }
+
+                    var faceIndex = 0;
+
+                    for (int y = 0; y < baseCanvasHeight; y++)
+                    {
+                        if (faceIndex == 6)
+                        {
+                            break;
+                        }
+
+                        for (int x = 0; x < baseCanvasWidth; x++)
+                        {
+                            if (faceIndex == 6)
+                            {
+                                break;
+                            }
+
+                            var xOffset = 0;
+                            var yOffset = 0;
+                            var dcmpPixelsData = pngDataList[faceIndex];
+
+                            using (var pixelReader = new BinaryReader(new MemoryStream(dcmpPixelsData)))
+                            {
+                                switch (faceIndex)
+                                {
+                                    case 0: // center 3
+                                        xOffset = (int)(baseCanvasWidth / 2);
+                                        yOffset = (int)(baseCanvasHeight / 3);
+                                        x = xOffset;
+                                        y = yOffset;
+                                        DrawCubemapFace(ddsData, x, xOffset, pixelReader, finalImg, y);
+                                        break;
+
+                                    case 1: // center 1
+                                        xOffset = 0;
+                                        yOffset = (int)(baseCanvasHeight / 3);
+                                        y = yOffset;
+                                        x = xOffset;
+                                        DrawCubemapFace(ddsData, x, xOffset, pixelReader, finalImg, y);
+                                        break;
+
+                                    case 2: // top
+                                        xOffset = (int)(baseCanvasWidth / 4);
+                                        yOffset = 0;
+                                        x = xOffset;
+                                        y = yOffset;
+                                        DrawCubemapFace(ddsData, x, xOffset, pixelReader, finalImg, y);
+                                        break;
+
+                                    case 3: // bottom
+                                        xOffset = (int)(baseCanvasWidth / 4);
+                                        yOffset = (int)(baseCanvasWidth / 2);
+                                        x = xOffset;
+                                        y = yOffset;
+                                        DrawCubemapFace(ddsData, x, xOffset, pixelReader, finalImg, y);
+                                        break;
+
+                                    case 4: // center 2
+                                        xOffset = (int)(baseCanvasWidth / 4);
+                                        yOffset = (int)(baseCanvasHeight / 3);
+                                        x = xOffset;
+                                        y = yOffset;
+                                        DrawCubemapFace(ddsData, x, xOffset, pixelReader, finalImg, y);
+                                        break;
+
+                                    case 5: // center 4
+                                        xOffset = (int)(baseCanvasWidth - ddsData.Width);
+                                        yOffset = (int)(baseCanvasHeight / 3);
+                                        x = xOffset;
+                                        y = yOffset;
+                                        DrawCubemapFace(ddsData, x, xOffset, pixelReader, finalImg, y);
+                                        break;
+                                }
+                              
+                                faceIndex++;
+                            }
+                        }
+                    }
+
+                    finalImg.Save(pngStream, ImageFormat.Png);
+
+                    _ = pngStream.Position = 0;
+                    cubemapPngData = pngStream.ToArray();
+                }
+            }
+
+            return cubemapPngData;
+        }
+
+        private static void DrawCubemapFace(DDSData ddsData, int x, int xOffset, BinaryReader pixelReader, Bitmap finalImg, int y)
+        {
+            int currentPixel;
+            byte red;
+            byte green;
+            byte blue;
+            byte alpha;
+            Color pixelColor;
+
+            for (int j = 0; j < ddsData.Height; j++)
+            {
+                x = xOffset;
+
+                for (int k = 0; k < ddsData.Width; k++)
+                {
+                    currentPixel = (j * (int)ddsData.Width) + k;
+
+                    switch (ddsData.Format)
+                    {
+                        case DDSFlags.Format.R8G8B8A8:
+                            pixelReader.BaseStream.Position = currentPixel * 4;
+                            blue = pixelReader.ReadByte();
+                            green = pixelReader.ReadByte();
+                            red = pixelReader.ReadByte();
+                            alpha = pixelReader.ReadByte();
+                            break;
+
+                        case DDSFlags.Format.R8:
+                            pixelReader.BaseStream.Position = currentPixel;
+                            var rgbaCol = pixelReader.ReadByte();
+                            blue = rgbaCol;
+                            green = rgbaCol;
+                            red = rgbaCol;
+                            alpha = rgbaCol;
+                            break;
+
+                        default:
+                            pixelReader.BaseStream.Position = currentPixel * 4;
+                            red = pixelReader.ReadByte();
+                            green = pixelReader.ReadByte();
+                            blue = pixelReader.ReadByte();
+                            alpha = pixelReader.ReadByte();
+                            break;
+                    }
+
+                    pixelColor = Color.FromArgb(alpha, red, green, blue);
+                    finalImg.SetPixel(x, y, pixelColor);
+                    x++;
+                }
+                y++;
+            }
         }
 
         public static List<DDSData> LoadImageDataBatch(List<ImageHeaderBlockData> imgHeaderBlocks, string imgbFile)
