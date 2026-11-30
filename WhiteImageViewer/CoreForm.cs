@@ -768,7 +768,7 @@ namespace WhiteProjectTools.WhiteImageViewer
 
                         if (imgType == DDSFlags.SurfaceType.Cubemap)
                         {
-                            MessageBox.Show("The loaded image is a manually stitched Cubemap image.\nThe saved png file will be this stitched image and use it only for viewing purpose!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show("The loaded image is a manually stitched Cubemap image and the saved png file will be this stitched image.\nUse this file only for viewing purpose!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         }
 
                         if (imgType == DDSFlags.SurfaceType.Volumemap)
