@@ -14,7 +14,6 @@
             TypeComboBox.SelectedIndex = 0;
             WidthNumUpDown.Value = 16;
             HeightNumUpDown.Value = 16;
-            Platform = "win32";
         }
 
         private void AssignSettings()
@@ -22,7 +21,22 @@
             using (var headerWriter = new BinaryWriter(new MemoryStream(HeaderBlockData)))
             {
                 headerWriter.Write(System.Text.Encoding.ASCII.GetBytes("GTEX"));
-                _ = headerWriter.BaseStream.Position += 2;
+                headerWriter.Write((byte)3);
+
+                switch (PlatformComboBox.SelectedIndex)
+                {
+                    case 0:
+                        headerWriter.Write((byte)1);
+                        break;
+
+                    case 1:
+                        headerWriter.Write((byte)2);
+                        break;
+
+                    case 2:
+                        headerWriter.Write((byte)3);
+                        break;
+                }
 
                 switch (FormatComboBox.SelectedIndex)
                 {
@@ -39,12 +53,16 @@
                         break;
 
                     case 3:
-                        headerWriter.Write((byte)3);
+                        headerWriter.Write((byte)4);
+                        break;
+
+                    case 4:
+                        headerWriter.Write((byte)5);
                         break;
                 }
 
                 headerWriter.Write((byte)1);
-                _ = headerWriter.BaseStream.Position += 1;
+                headerWriter.Write((byte)2);
 
                 switch (TypeComboBox.SelectedIndex)
                 {
@@ -53,11 +71,7 @@
                         break;
 
                     case 1:
-                        headerWriter.Write((byte)1);
-                        break;
-
-                    case 2:
-                        headerWriter.Write((byte)2);
+                        headerWriter.Write((byte)4);
                         break;
                 }
 
@@ -67,24 +81,8 @@
                 headerWriter.WriteBytesUInt32(24, true);
 
                 _ = headerWriter.BaseStream.Position += 4;
-
                 headerWriter.WriteBytesUInt32(0, true);
                 headerWriter.WriteBytesUInt32(MipSize, true);
-            }
-
-            switch (PlatformComboBox.SelectedIndex)
-            {
-                case 0:
-                    Platform = "win32";
-                    break;
-
-                case 1:
-                    Platform = "ps3";
-                    break;
-
-                case 2:
-                    Platform = "x360";
-                    break;
             }
         }
 

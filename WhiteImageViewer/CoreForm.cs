@@ -7,6 +7,8 @@ namespace WhiteProjectTools.WhiteImageViewer
 {
     public partial class CoreForm : Form
     {
+        private static string GroupedIMGBFile = string.Empty;
+
         private static readonly List<DDSData> LoadedDDSDataList = new();
         private static DDSData CurrentLoadedDDSData = new();
 
@@ -14,6 +16,7 @@ namespace WhiteProjectTools.WhiteImageViewer
 
         private static int SelectedFaceIndex = 0;
         private static int MaxImgFaceIndex = 0;
+
 
         private void ClearViewer()
         {
@@ -23,6 +26,7 @@ namespace WhiteProjectTools.WhiteImageViewer
             MipsStatusLabel.Text = "Mips : 0";
             FormatStatusLabel.Text = "Format : None";
             TypeStatusLabel.Text = "Type : None";
+            GroupedIMGBFile = string.Empty;
             LoadedDDSDataList.Clear();
             ImgListBox.Items.Clear();
             ImgNameTxtBox.Text = "Image Name";
@@ -112,7 +116,10 @@ namespace WhiteProjectTools.WhiteImageViewer
         private void UpdateInfoDataOnLoad()
         {
             ImgNameTxtBox.Text = $"{CurrentLoadedDDSData.Name}.dds";
-            DimensionStatusLabel.Text = $"W x H : {CurrentLoadedDDSData.Width.ToString()} x {CurrentLoadedDDSData.Height.ToString()}";
+
+            var appendFace = CurrentLoadedDDSData.SurfaceType == DDSFlags.SurfaceType.Cubemap ? " (Face)" : "";
+            DimensionStatusLabel.Text = $"W x H : {CurrentLoadedDDSData.Width.ToString()} x {CurrentLoadedDDSData.Height.ToString()}{appendFace}";
+
             MipsStatusLabel.Text = $"Mips : {CurrentLoadedDDSData.MipCount.ToString()}";
 
             switch (CurrentLoadedDDSData.Format)
@@ -215,6 +222,25 @@ namespace WhiteProjectTools.WhiteImageViewer
             });
         }
 
+        private bool LoadGroupedIMGBFile(string groupedFile, string groupedFileType)
+        {
+            var isPresent = false;
+
+            GroupedIMGBFile = Path.Combine(Path.GetDirectoryName(groupedFile), $"{Path.GetFileNameWithoutExtension(groupedFile)}.imgb");
+
+            if (File.Exists(GroupedIMGBFile))
+            {
+                isPresent = true;
+            }
+            else
+            {
+                MessageBox.Show($"Paried IMGB file '{Path.GetFileName(GroupedIMGBFile)}' does not exist!\nPlease ensure that the IMGB file is present next to the selected {groupedFileType} file", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                GroupedIMGBFile = string.Empty;
+            }
+
+            return isPresent;
+        }
+
         private void LoadGroupedImage(List<DDSData> ddsDataList, string groupedFileName)
         {
             foreach (var ddsData in ddsDataList)
@@ -239,7 +265,7 @@ namespace WhiteProjectTools.WhiteImageViewer
         #region Open BIN_IMGB
         private void OpenBINIMGBOption_Click(object sender, EventArgs e)
         {
-            var hasSelectedBoth = false;
+            var hasLoadedBoth = false;
 
             var binSelectOFD = new OpenFileDialog()
             {
@@ -248,15 +274,20 @@ namespace WhiteProjectTools.WhiteImageViewer
                 AutoUpgradeEnabled = true
             };
 
+            var groupedIMGBFile = string.Empty;
+
             if (binSelectOFD.ShowDialog() == DialogResult.OK)
             {
-                if (IMGBSelectOFD.ShowDialog() == DialogResult.OK)
+                var hasLoadedIMGB = LoadGroupedIMGBFile(binSelectOFD.FileName, "bin");
+
+                if (hasLoadedIMGB)
                 {
-                    hasSelectedBoth = true;
+                    groupedIMGBFile = GroupedIMGBFile;
+                    hasLoadedBoth = true;
                 }
             }
 
-            if (hasSelectedBoth)
+            if (hasLoadedBoth)
             {
                 ClearViewer();
                 LogStatus("Loading image file(s) from BIN_IMGB....");
@@ -272,7 +303,7 @@ namespace WhiteProjectTools.WhiteImageViewer
                     try
                     {
                         var imgHeaderBlocks = WPDHelpers.GetImgHeaderBlocks(binSelectOFD.FileName);
-                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName);
+                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, groupedIMGBFile);
                         hasLoaded = true;
 
                         BeginInvoke(new Action(() =>
@@ -369,7 +400,7 @@ namespace WhiteProjectTools.WhiteImageViewer
         #region Open TRB_IMGB
         private void OpenTRBIMGBoption_Click(object sender, EventArgs e)
         {
-            var hasSelectedBoth = false;
+            var hasLoadedBoth = false;
 
             var trbSelectOFD = new OpenFileDialog()
             {
@@ -378,15 +409,20 @@ namespace WhiteProjectTools.WhiteImageViewer
                 AutoUpgradeEnabled = true
             };
 
+            var groupedIMGBFile = string.Empty;
+
             if (trbSelectOFD.ShowDialog() == DialogResult.OK)
             {
-                if (IMGBSelectOFD.ShowDialog() == DialogResult.OK)
+                var hasLoadedIMGB = LoadGroupedIMGBFile(trbSelectOFD.FileName, "trb");
+
+                if (hasLoadedIMGB)
                 {
-                    hasSelectedBoth = true;
+                    groupedIMGBFile = GroupedIMGBFile;
+                    hasLoadedBoth = true;
                 }
             }
 
-            if (hasSelectedBoth)
+            if (hasLoadedBoth)
             {
                 ClearViewer();
                 LogStatus("Loading image file(s) from TRB_IMGB....");
@@ -402,7 +438,7 @@ namespace WhiteProjectTools.WhiteImageViewer
                     try
                     {
                         var imgHeaderBlocks = TRBHelpers.GetImgHeaderBlocks(trbSelectOFD.FileName);
-                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName);
+                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, groupedIMGBFile);
                         hasLoaded = true;
 
                         BeginInvoke(new Action(() =>
@@ -445,7 +481,7 @@ namespace WhiteProjectTools.WhiteImageViewer
         #region Open XGR_IMGB
         private void OpenXGRIMGBOption_Click(object sender, EventArgs e)
         {
-            var hasSelectedBoth = false;
+            var hasLoadedBoth = false;
 
             var xgrSelectOFD = new OpenFileDialog()
             {
@@ -454,15 +490,20 @@ namespace WhiteProjectTools.WhiteImageViewer
                 AutoUpgradeEnabled = true
             };
 
+            var groupedIMGBFile = string.Empty;
+
             if (xgrSelectOFD.ShowDialog() == DialogResult.OK)
             {
-                if (IMGBSelectOFD.ShowDialog() == DialogResult.OK)
+                var hasLoadedIMGB = LoadGroupedIMGBFile(xgrSelectOFD.FileName, "xgr");
+
+                if (hasLoadedIMGB)
                 {
-                    hasSelectedBoth = true;
+                    groupedIMGBFile = GroupedIMGBFile;
+                    hasLoadedBoth = true;
                 }
             }
 
-            if (hasSelectedBoth)
+            if (hasLoadedBoth)
             {
                 ClearViewer();
                 LogStatus("Loading image file(s) from XGR_IMGB....");
@@ -478,7 +519,7 @@ namespace WhiteProjectTools.WhiteImageViewer
                     try
                     {
                         var imgHeaderBlocks = WPDHelpers.GetImgHeaderBlocks(xgrSelectOFD.FileName);
-                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName);
+                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, groupedIMGBFile);
                         hasLoaded = true;
 
                         BeginInvoke(new Action(() =>
@@ -521,7 +562,7 @@ namespace WhiteProjectTools.WhiteImageViewer
         #region Open XFV_IMGB
         private void OpenXFVIMGBOption_Click(object sender, EventArgs e)
         {
-            var hasSelectedBoth = false;
+            var hasLoadedBoth = false;
 
             var xfvSelectOFD = new OpenFileDialog()
             {
@@ -530,15 +571,20 @@ namespace WhiteProjectTools.WhiteImageViewer
                 AutoUpgradeEnabled = true
             };
 
+            var groupedIMGBFile = string.Empty;
+
             if (xfvSelectOFD.ShowDialog() == DialogResult.OK)
             {
-                if (IMGBSelectOFD.ShowDialog() == DialogResult.OK)
+                var hasLoadedIMGB = LoadGroupedIMGBFile(xfvSelectOFD.FileName, "xfv");
+
+                if (hasLoadedIMGB)
                 {
-                    hasSelectedBoth = true;
+                    groupedIMGBFile = GroupedIMGBFile;
+                    hasLoadedBoth = true;
                 }
             }
 
-            if (hasSelectedBoth)
+            if (hasLoadedBoth)
             {
                 ClearViewer();
                 LogStatus("Loading image file(s) from XFV_IMGB....");
@@ -554,7 +600,7 @@ namespace WhiteProjectTools.WhiteImageViewer
                     try
                     {
                         var imgHeaderBlocks = WPDHelpers.GetImgHeaderBlocks(xfvSelectOFD.FileName);
-                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName);
+                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, groupedIMGBFile);
                         hasLoaded = true;
 
                         BeginInvoke(new Action(() =>
@@ -597,7 +643,7 @@ namespace WhiteProjectTools.WhiteImageViewer
         #region Open XWB_IMGB
         private void OpenXWBIMGBOption_Click(object sender, EventArgs e)
         {
-            var hasSelectedBoth = false;
+            var hasLoadedBoth = false;
 
             var xwbSelectOFD = new OpenFileDialog()
             {
@@ -605,16 +651,21 @@ namespace WhiteProjectTools.WhiteImageViewer
                 Filter = "XWB files (*.xwb)|*.xwb",
                 AutoUpgradeEnabled = true
             };
+            
+            var groupedIMGBFile = string.Empty;
 
             if (xwbSelectOFD.ShowDialog() == DialogResult.OK)
             {
-                if (IMGBSelectOFD.ShowDialog() == DialogResult.OK)
+                var hasLoadedIMGB = LoadGroupedIMGBFile(xwbSelectOFD.FileName, "xwb");
+
+                if (hasLoadedIMGB)
                 {
-                    hasSelectedBoth = true;
+                    groupedIMGBFile = GroupedIMGBFile;
+                    hasLoadedBoth = true;
                 }
             }
 
-            if (hasSelectedBoth)
+            if (hasLoadedBoth)
             {
                 ClearViewer();
                 LogStatus("Loading image file(s) from XWB_IMGB....");
@@ -630,7 +681,7 @@ namespace WhiteProjectTools.WhiteImageViewer
                     try
                     {
                         var imgHeaderBlocks = WPDHelpers.GetImgHeaderBlocks(xwbSelectOFD.FileName);
-                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, IMGBSelectOFD.FileName);
+                        var ddsDataList = ImgLoader.LoadImageDataBatch(imgHeaderBlocks, groupedIMGBFile);
                         hasLoaded = true;
 
                         BeginInvoke(new Action(() =>
@@ -679,6 +730,14 @@ namespace WhiteProjectTools.WhiteImageViewer
                 imgbLoadForm.ShowDialog();
                 var headerBlockData = imgbLoadForm.HeaderBlockData;
 
+                var saveData = MessageBox.Show("Would you like to save the info to a txbh file?", "Save Info?", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (saveData == DialogResult.OK)
+                {
+                    var headerBlockFile = Path.Combine(Path.GetDirectoryName(IMGBSelectOFD.FileName), $"{Path.GetFileNameWithoutExtension(IMGBSelectOFD.FileName)}.txbh");
+                    File.WriteAllBytes(headerBlockFile, headerBlockData);
+                }
+
                 LoadUngroupedImage(headerBlockData, Path.GetFileName(IMGBSelectOFD.FileName));
             }
         }
@@ -706,6 +765,11 @@ namespace WhiteProjectTools.WhiteImageViewer
                 {
                     case 1:
                         var imgType = LoadedDDSDataList[SelectedImgIndex].SurfaceType;
+
+                        if (imgType == DDSFlags.SurfaceType.Cubemap)
+                        {
+                            MessageBox.Show("The loaded image is a manually stitched Cubemap image.\nThe saved png file will be this stitched image and use it only for viewing purpose!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
 
                         if (imgType == DDSFlags.SurfaceType.Volumemap)
                         {

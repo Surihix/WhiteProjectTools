@@ -56,7 +56,7 @@
             // 
             FormatComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             FormatComboBox.FormattingEnabled = true;
-            FormatComboBox.Items.AddRange(new object[] { "DXT1", "DXT3", "DXT5", "R8G8B8A8" });
+            FormatComboBox.Items.AddRange(new object[] { "DXT1", "DXT3", "DXT5", "R8G8B8A8", "R8" });
             FormatComboBox.Location = new Point(12, 80);
             FormatComboBox.Name = "FormatComboBox";
             FormatComboBox.Size = new Size(121, 23);
@@ -75,7 +75,7 @@
             // 
             TypeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             TypeComboBox.FormattingEnabled = true;
-            TypeComboBox.Items.AddRange(new object[] { "Classic", "Cubemap", "Volumemap" });
+            TypeComboBox.Items.AddRange(new object[] { "Classic", "Classic_Swizzled" });
             TypeComboBox.Location = new Point(12, 133);
             TypeComboBox.Name = "TypeComboBox";
             TypeComboBox.Size = new Size(121, 23);
