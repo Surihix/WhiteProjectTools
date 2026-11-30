@@ -732,7 +732,7 @@ namespace WhiteProjectTools.WhiteImageViewer
 
                 var saveData = MessageBox.Show("Would you like to save the info to a txbh file?", "Save Info?", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
-                if (saveData == DialogResult.OK)
+                if (saveData == DialogResult.Yes)
                 {
                     var headerBlockFile = Path.Combine(Path.GetDirectoryName(IMGBSelectOFD.FileName), $"{Path.GetFileNameWithoutExtension(IMGBSelectOFD.FileName)}.txbh");
                     File.WriteAllBytes(headerBlockFile, headerBlockData);
