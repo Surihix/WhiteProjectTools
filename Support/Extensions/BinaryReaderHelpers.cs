@@ -21,7 +21,6 @@ public static class BinaryReaderHelpers
         return BitConverter.ToInt16(readValueBuffer, 0);
     }
 
-
     /// <summary>
     /// Reads a 2-byte Unsigned integer from the current stream 
     /// and advances the position of the stream by two bytes.
@@ -37,7 +36,6 @@ public static class BinaryReaderHelpers
 
         return BitConverter.ToUInt16(readValueBuffer, 0);
     }
-
 
     /// <summary>
     /// Reads a 4-byte Signed integer from the current stream 
@@ -55,7 +53,6 @@ public static class BinaryReaderHelpers
         return BitConverter.ToInt32(readValueBuffer, 0);
     }
 
-
     /// <summary>
     /// Reads a 4-byte Unsigned integer from the current stream 
     /// and advances the position of the stream by four bytes.
@@ -71,7 +68,6 @@ public static class BinaryReaderHelpers
 
         return BitConverter.ToUInt32(readValueBuffer, 0);
     }
-
 
     /// <summary>
     /// Reads a 8-byte Signed integer from the current stream 
@@ -89,7 +85,6 @@ public static class BinaryReaderHelpers
         return BitConverter.ToInt64(readValueBuffer, 0);
     }
 
-
     /// <summary>
     /// Reads a 8-byte Unsigned integer from the current stream and advances the position 
     /// of the stream by eight bytes.
@@ -105,7 +100,6 @@ public static class BinaryReaderHelpers
 
         return BitConverter.ToUInt64(readValueBuffer, 0);
     }
-
 
     /// <summary>
     /// Reads a 4-byte floating point value from the current stream and advances the
@@ -123,7 +117,6 @@ public static class BinaryReaderHelpers
         return BitConverter.ToSingle(readValueBuffer, 0);
     }
 
-
     /// <summary>
     /// Reads an 8-byte floating point value from the current stream and advances the
     /// current position of the stream by eight bytes.
@@ -139,7 +132,6 @@ public static class BinaryReaderHelpers
 
         return BitConverter.ToDouble(readValueBuffer, 0);
     }
-
 
     /// <summary>
     /// Reads the specified number of bytes from the current stream and builds a string. then it advances the
@@ -158,7 +150,6 @@ public static class BinaryReaderHelpers
         return Encoding.UTF8.GetString(readValueBuffer).Replace("\0", "");
     }
 
-
     /// <summary>
     /// Reads bytes until a null byte is encountered and builds a string 
     /// with the bytes read from the current stream. 
@@ -171,11 +162,21 @@ public static class BinaryReaderHelpers
     public static string ReadStringTillNull(this BinaryReader reader)
     {
         var sb = new StringBuilder();
-        char chars;
-        while ((chars = reader.ReadChar()) != default)
+        var readLength = reader.BaseStream.Length - reader.BaseStream.Position;
+        for (int i = 0; i < readLength; i++)
         {
-            sb.Append(chars);
+            var chara = reader.ReadChar();
+
+            if (chara == default)
+            {
+                break;
+            }
+            else
+            {
+                sb.Append(chara);
+            }
         }
+
         return sb.ToString();
     }
 
@@ -190,18 +191,19 @@ public static class BinaryReaderHelpers
     public static List<byte> ReadBytesTillNull(this BinaryReader reader)
     {
         var byteList = new List<byte>();
-
-        try
+        var readLength = reader.BaseStream.Length - reader.BaseStream.Position;
+        for (int i = 0; i < readLength; i++)
         {
-            byte currentValue;
-            while ((currentValue = reader.ReadByte()) != default)
+            var currentValue = reader.ReadByte();
+
+            if (currentValue == default)
+            {
+                break;
+            }
+            else
             {
                 byteList.Add(currentValue);
             }
-        }
-        catch (Exception)
-        {
-            return byteList;
         }
 
         return byteList;
