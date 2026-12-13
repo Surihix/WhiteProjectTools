@@ -682,6 +682,7 @@
             MaximizeBox = false;
             Name = "CoreForm";
             Text = "WhiteImageTool";
+            FormClosing += CoreForm_FormClosing;
             MenuStrip.ResumeLayout(false);
             MenuStrip.PerformLayout();
             StatusStrip.ResumeLayout(false);

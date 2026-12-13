@@ -378,5 +378,10 @@ namespace WhiteProjectTools.WhiteArchiveManager
         {
             StatusTxtBox.Clear();
         }
+
+        private void CoreForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            HandleWhiteBinToolsLogger(false);
+        }
     }
 }

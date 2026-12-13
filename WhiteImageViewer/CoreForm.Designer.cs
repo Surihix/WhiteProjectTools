@@ -393,6 +393,7 @@
             MaximizeBox = false;
             Name = "CoreForm";
             Text = "WhiteImageViewer";
+            FormClosing += CoreForm_FormClosing;
             StatusStrip.ResumeLayout(false);
             StatusStrip.PerformLayout();
             MenuStrip.ResumeLayout(false);

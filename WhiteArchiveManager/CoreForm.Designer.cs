@@ -292,6 +292,7 @@
             MaximizeBox = false;
             Name = "CoreForm";
             Text = "WhiteArchiveManager";
+            FormClosing += CoreForm_FormClosing;
             GameGrpBox.ResumeLayout(false);
             GameGrpBox.PerformLayout();
             PlatformGrpBox.ResumeLayout(false);

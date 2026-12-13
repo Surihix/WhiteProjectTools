@@ -222,7 +222,7 @@ namespace WhiteProjectTools.WhiteImageViewer
             });
         }
 
-        private bool LoadGroupedIMGBFile(string groupedFile, string groupedFileType)
+        private static bool LoadGroupedIMGBFile(string groupedFile, string groupedFileType)
         {
             var isPresent = false;
 
@@ -651,7 +651,7 @@ namespace WhiteProjectTools.WhiteImageViewer
                 Filter = "XWB files (*.xwb)|*.xwb",
                 AutoUpgradeEnabled = true
             };
-            
+
             var groupedIMGBFile = string.Empty;
 
             if (xwbSelectOFD.ShowDialog() == DialogResult.OK)
@@ -895,5 +895,10 @@ namespace WhiteProjectTools.WhiteImageViewer
             }
         }
         #endregion
+
+        private void CoreForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            IMGBLibraryHandler.EndCurrentLibrarySession();
+        }
     }
 }

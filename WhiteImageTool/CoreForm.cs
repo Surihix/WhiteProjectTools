@@ -518,5 +518,11 @@ namespace WhiteProjectTools.WhiteImageTool
             });
         }
         #endregion
+
+
+        private void CoreForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            IMGBLibraryHandler.EndCurrentLibrarySession();
+        }
     }
 }

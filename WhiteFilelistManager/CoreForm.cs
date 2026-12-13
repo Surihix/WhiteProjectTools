@@ -955,5 +955,11 @@ namespace WhiteProjectTools.WhiteFilelistManager
             }
         }
         #endregion
+
+
+        private void CoreForm_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            HandleWhiteBinToolsLogger(false);
+        }
     }
 }
