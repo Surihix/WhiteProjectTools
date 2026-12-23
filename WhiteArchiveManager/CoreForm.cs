@@ -95,11 +95,11 @@ namespace WhiteProjectTools.WhiteArchiveManager
             }
         }
 
-        private bool LRAsianRegionCheck()
+        private bool JapanRegionCheck()
         {
             var isJpnRegionFiles = false;
 
-            if (XIIILRRadioBtn.Checked && JpnVoRadioBtn.Checked)
+            if (XIIIRadioBtn.Checked || XIIILRRadioBtn.Checked && JpnVoRadioBtn.Checked)
             {
                 var dialogResult = MessageBox.Show("Set compatibility for Japan region files?", "Compatibility", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                 isJpnRegionFiles = dialogResult == DialogResult.Yes;
@@ -122,7 +122,7 @@ namespace WhiteProjectTools.WhiteArchiveManager
                 var gameID = GetID();
                 var voiceOver = GetVoiceover();
                 var archivePlatform = GetArchivePlatform();
-                var isJpnRegionFiles = LRAsianRegionCheck();
+                var isJpnRegionFiles = JapanRegionCheck();
 
                 LoggingMethods.LogStatus("");
                 EnableDisableGUI(false);
