@@ -14,7 +14,7 @@
 	
   <PropertyGroup>
 	  <PostBuildEvent>
-		  xcopy "$(SolutionDir)WhiteFilelistManager\ZoneIDMapping.txt" "$(TargetDir)" /F /Y
+		  xcopy "$(SolutionDir)src\WhiteFilelistManager\ZoneIDMapping.txt" "$(TargetDir)" /F /Y
 	  </PostBuildEvent>
 	  <Copyright>Copyright © Surihix 2026</Copyright>
   </PropertyGroup>

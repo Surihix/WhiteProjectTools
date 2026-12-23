@@ -1,0 +1,11 @@
+[submodule "MiniDDSLibraryStuff"]
+	path = MiniDDSLibraryStuff
+	url = https://github.com/Surihix/MiniDDSLibraryStuff.git
+
+[submodule "IMGBlibrary_Core"]
+	path = IMGBlibrary_Core
+	url = https://github.com/Surihix/IMGBlibrary_Core.git
+
+[submodule "WhiteBinTools_Core_dll"]
+	path = WhiteBinTools_Core_dll
+	url = https://github.com/Surihix/WhiteBinTools_Core_dll.git
