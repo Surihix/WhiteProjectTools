@@ -1,7 +1,7 @@
 ﻿using IMGBlibrary_Core.Load;
 using IMGBlibrary_Core.Support;
-using MiniDDSLibrary;
 using System.Drawing.Imaging;
+using WhiteProjectTools.MiniDDSLibrary;
 using WhiteProjectTools.Support;
 using WhiteProjectTools.WhiteImageViewer.Support.Structures;
 
@@ -488,7 +488,7 @@ namespace WhiteProjectTools.WhiteImageViewer
                                         DrawCubemapFace(ddsData, x, xOffset, pixelReader, finalImg, y);
                                         break;
                                 }
-                              
+
                                 faceIndex++;
                             }
                         }

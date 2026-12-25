@@ -1,5 +1,5 @@
-﻿using MiniDDSLibrary;
-using System.Drawing.Imaging;
+﻿using System.Drawing.Imaging;
+using WhiteProjectTools.MiniDDSLibrary;
 using WhiteProjectTools.Support;
 using WhiteProjectTools.WhiteImageTool.Support.Structures;
 
