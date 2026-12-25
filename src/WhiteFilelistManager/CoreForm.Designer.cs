@@ -497,6 +497,7 @@
             Controls.Add(CoreTabControl);
             Controls.Add(GameGrpBox);
             Name = "CoreForm";
+            ShowIcon = false;
             Text = "WhiteFilelistManager";
             FormClosing += CoreForm_FormClosing;
             GameGrpBox.ResumeLayout(false);

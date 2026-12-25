@@ -163,6 +163,7 @@
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             Name = "IMGBLoadForm";
+            ShowIcon = false;
             Text = "IMGB Load Options";
             FormClosing += IMGBLoadForm_FormClosing;
             ((System.ComponentModel.ISupportInitialize)WidthNumUpDown).EndInit();

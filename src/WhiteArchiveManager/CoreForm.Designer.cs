@@ -147,7 +147,7 @@
             // 
             // UnpackGameDataBtn
             // 
-            UnpackGameDataBtn.Font = new Font("Segoe UI", 9.75F);
+            UnpackGameDataBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point);
             UnpackGameDataBtn.Location = new Point(140, 98);
             UnpackGameDataBtn.Name = "UnpackGameDataBtn";
             UnpackGameDataBtn.Size = new Size(205, 41);
@@ -168,7 +168,7 @@
             // StatusTxtBox
             // 
             StatusTxtBox.BackColor = SystemColors.Window;
-            StatusTxtBox.Font = new Font("Segoe UI", 9.75F);
+            StatusTxtBox.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point);
             StatusTxtBox.Location = new Point(12, 277);
             StatusTxtBox.Multiline = true;
             StatusTxtBox.Name = "StatusTxtBox";
@@ -179,7 +179,7 @@
             // 
             // BuildArchiveBtn
             // 
-            BuildArchiveBtn.Font = new Font("Segoe UI", 9.75F);
+            BuildArchiveBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point);
             BuildArchiveBtn.Location = new Point(23, 85);
             BuildArchiveBtn.Name = "BuildArchiveBtn";
             BuildArchiveBtn.Size = new Size(205, 41);
@@ -267,7 +267,7 @@
             // 
             // UnpkArchiveBtn
             // 
-            UnpkArchiveBtn.Font = new Font("Segoe UI", 9.75F);
+            UnpkArchiveBtn.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point);
             UnpkArchiveBtn.Location = new Point(23, 38);
             UnpkArchiveBtn.Name = "UnpkArchiveBtn";
             UnpkArchiveBtn.Size = new Size(205, 41);
@@ -291,6 +291,7 @@
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             Name = "CoreForm";
+            ShowIcon = false;
             Text = "WhiteArchiveManager";
             FormClosing += CoreForm_FormClosing;
             GameGrpBox.ResumeLayout(false);

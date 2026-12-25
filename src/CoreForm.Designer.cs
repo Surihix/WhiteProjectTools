@@ -51,7 +51,7 @@
             // OpenImgToolBtn
             // 
             OpenImgToolBtn.FlatStyle = FlatStyle.System;
-            OpenImgToolBtn.Font = new Font("Segoe UI", 12F);
+            OpenImgToolBtn.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             OpenImgToolBtn.Location = new Point(38, 37);
             OpenImgToolBtn.Name = "OpenImgToolBtn";
             OpenImgToolBtn.Size = new Size(189, 68);
@@ -83,7 +83,7 @@
             // StatusLabel
             // 
             StatusLabel.AutoSize = true;
-            StatusLabel.Font = new Font("Segoe UI", 9.75F);
+            StatusLabel.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point);
             StatusLabel.Location = new Point(12, 392);
             StatusLabel.Name = "StatusLabel";
             StatusLabel.Size = new Size(50, 17);
@@ -104,7 +104,7 @@
             ToolsViewersGrpBox.Controls.Add(OpenPackToolBtn);
             ToolsViewersGrpBox.Controls.Add(OpenImgViewerBtn);
             ToolsViewersGrpBox.Controls.Add(OpenImgToolBtn);
-            ToolsViewersGrpBox.Font = new Font("Segoe UI", 9.75F);
+            ToolsViewersGrpBox.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point);
             ToolsViewersGrpBox.Location = new Point(12, 148);
             ToolsViewersGrpBox.Name = "ToolsViewersGrpBox";
             ToolsViewersGrpBox.Size = new Size(484, 212);
@@ -115,7 +115,7 @@
             // OpenPackViewerBtn
             // 
             OpenPackViewerBtn.FlatStyle = FlatStyle.System;
-            OpenPackViewerBtn.Font = new Font("Segoe UI", 12F);
+            OpenPackViewerBtn.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             OpenPackViewerBtn.Location = new Point(250, 123);
             OpenPackViewerBtn.Name = "OpenPackViewerBtn";
             OpenPackViewerBtn.Size = new Size(189, 68);
@@ -127,7 +127,7 @@
             // OpenPackToolBtn
             // 
             OpenPackToolBtn.FlatStyle = FlatStyle.System;
-            OpenPackToolBtn.Font = new Font("Segoe UI", 12F);
+            OpenPackToolBtn.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             OpenPackToolBtn.Location = new Point(250, 37);
             OpenPackToolBtn.Name = "OpenPackToolBtn";
             OpenPackToolBtn.Size = new Size(189, 68);
@@ -139,7 +139,7 @@
             // OpenImgViewerBtn
             // 
             OpenImgViewerBtn.FlatStyle = FlatStyle.System;
-            OpenImgViewerBtn.Font = new Font("Segoe UI", 12F);
+            OpenImgViewerBtn.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             OpenImgViewerBtn.Location = new Point(38, 123);
             OpenImgViewerBtn.Name = "OpenImgViewerBtn";
             OpenImgViewerBtn.Size = new Size(189, 68);
@@ -152,7 +152,7 @@
             // 
             ManagersGrpBox.Controls.Add(OpenFilelistManagerBtn);
             ManagersGrpBox.Controls.Add(OpenArchiveManagerBtn);
-            ManagersGrpBox.Font = new Font("Segoe UI", 9.75F);
+            ManagersGrpBox.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point);
             ManagersGrpBox.Location = new Point(521, 148);
             ManagersGrpBox.Name = "ManagersGrpBox";
             ManagersGrpBox.Size = new Size(414, 212);
@@ -163,7 +163,7 @@
             // OpenFilelistManagerBtn
             // 
             OpenFilelistManagerBtn.FlatStyle = FlatStyle.System;
-            OpenFilelistManagerBtn.Font = new Font("Segoe UI", 12F);
+            OpenFilelistManagerBtn.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             OpenFilelistManagerBtn.Location = new Point(104, 120);
             OpenFilelistManagerBtn.Name = "OpenFilelistManagerBtn";
             OpenFilelistManagerBtn.Size = new Size(206, 60);
@@ -175,7 +175,7 @@
             // OpenArchiveManagerBtn
             // 
             OpenArchiveManagerBtn.FlatStyle = FlatStyle.System;
-            OpenArchiveManagerBtn.Font = new Font("Segoe UI", 12F);
+            OpenArchiveManagerBtn.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point);
             OpenArchiveManagerBtn.Location = new Point(104, 42);
             OpenArchiveManagerBtn.Name = "OpenArchiveManagerBtn";
             OpenArchiveManagerBtn.Size = new Size(206, 60);
@@ -187,7 +187,7 @@
             // StatusTxtBox
             // 
             StatusTxtBox.BackColor = SystemColors.Window;
-            StatusTxtBox.Font = new Font("Segoe UI", 9.75F);
+            StatusTxtBox.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point);
             StatusTxtBox.Location = new Point(12, 412);
             StatusTxtBox.Multiline = true;
             StatusTxtBox.Name = "StatusTxtBox";
@@ -224,6 +224,7 @@
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             Name = "CoreForm";
+            ShowIcon = false;
             Text = "WhiteProjectTools";
             ((System.ComponentModel.ISupportInitialize)ImgBox).EndInit();
             ImgBoxPanel.ResumeLayout(false);

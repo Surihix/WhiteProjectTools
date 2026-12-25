@@ -681,6 +681,7 @@
             MainMenuStrip = MenuStrip;
             MaximizeBox = false;
             Name = "CoreForm";
+            ShowIcon = false;
             Text = "WhiteImageTool";
             FormClosing += CoreForm_FormClosing;
             MenuStrip.ResumeLayout(false);

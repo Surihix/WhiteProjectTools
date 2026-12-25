@@ -163,6 +163,7 @@
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             Name = "CoreForm";
+            ShowIcon = false;
             Text = "WhitePackTool";
             PackOrderGrpBox.ResumeLayout(false);
             PackOrderGrpBox.PerformLayout();

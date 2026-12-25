@@ -392,6 +392,7 @@
             MainMenuStrip = MenuStrip;
             MaximizeBox = false;
             Name = "CoreForm";
+            ShowIcon = false;
             Text = "WhiteImageViewer";
             FormClosing += CoreForm_FormClosing;
             StatusStrip.ResumeLayout(false);

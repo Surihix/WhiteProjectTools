@@ -70,6 +70,7 @@
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             Name = "NameForm";
+            ShowIcon = false;
             StartPosition = FormStartPosition.CenterParent;
             Text = "Set Pack Name";
             ResumeLayout(false);
