@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CoreForm));
             DirTxtBox = new TextBox();
             DirSelectLabel = new Label();
             BrowseDirBtn = new Button();
@@ -161,9 +162,9 @@
             Controls.Add(DirSelectLabel);
             Controls.Add(DirTxtBox);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MaximizeBox = false;
             Name = "CoreForm";
-            ShowIcon = false;
             Text = "WhitePackTool";
             PackOrderGrpBox.ResumeLayout(false);
             PackOrderGrpBox.PerformLayout();

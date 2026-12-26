@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CoreForm));
             OpenImgToolBtn = new Button();
             ImgBox = new PictureBox();
             VersionLabel = new Label();
@@ -222,9 +223,9 @@
             Controls.Add(StatusLabel);
             Controls.Add(VersionLabel);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MaximizeBox = false;
             Name = "CoreForm";
-            ShowIcon = false;
             Text = "WhiteProjectTools";
             ((System.ComponentModel.ISupportInitialize)ImgBox).EndInit();
             ImgBoxPanel.ResumeLayout(false);

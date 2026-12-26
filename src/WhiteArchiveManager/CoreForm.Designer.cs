@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CoreForm));
             GameGrpBox = new GroupBox();
             XIIILRRadioBtn = new RadioButton();
             XIII2RadioBtn = new RadioButton();
@@ -289,9 +290,9 @@
             Controls.Add(StatusLabel);
             Controls.Add(GameGrpBox);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MaximizeBox = false;
             Name = "CoreForm";
-            ShowIcon = false;
             Text = "WhiteArchiveManager";
             FormClosing += CoreForm_FormClosing;
             GameGrpBox.ResumeLayout(false);

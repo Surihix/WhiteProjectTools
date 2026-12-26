@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CoreForm));
             StatusStrip = new StatusStrip();
             StatusStripLabel = new ToolStripStatusLabel();
             MenuStrip = new MenuStrip();
@@ -83,21 +84,21 @@
             // LoadWPDOption
             // 
             LoadWPDOption.Name = "LoadWPDOption";
-            LoadWPDOption.Size = new Size(172, 22);
+            LoadWPDOption.Size = new Size(180, 22);
             LoadWPDOption.Text = "Load WPD file...";
             LoadWPDOption.Click += LoadWPDOption_Click;
             // 
             // UnpackLoadedFileOption
             // 
             UnpackLoadedFileOption.Name = "UnpackLoadedFileOption";
-            UnpackLoadedFileOption.Size = new Size(172, 22);
+            UnpackLoadedFileOption.Size = new Size(180, 22);
             UnpackLoadedFileOption.Text = "Unpack loaded file";
             UnpackLoadedFileOption.Click += UnpackLoadedFileOption_Click;
             // 
             // UnloadWPDOption
             // 
             UnloadWPDOption.Name = "UnloadWPDOption";
-            UnloadWPDOption.Size = new Size(172, 22);
+            UnloadWPDOption.Size = new Size(180, 22);
             UnloadWPDOption.Text = "Unload WPD file";
             UnloadWPDOption.Click += UnloadWPDOption_Click;
             // 
@@ -163,10 +164,10 @@
             Controls.Add(StatusStrip);
             Controls.Add(MenuStrip);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MainMenuStrip = MenuStrip;
             MaximizeBox = false;
             Name = "CoreForm";
-            ShowIcon = false;
             Text = "WhitePackViewer";
             StatusStrip.ResumeLayout(false);
             StatusStrip.PerformLayout();

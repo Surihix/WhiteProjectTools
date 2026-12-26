@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(NameForm));
             PackNameTxtBox = new TextBox();
             PackNameOKBtn = new Button();
             PaackNameLabel = new Label();
@@ -68,9 +69,9 @@
             Controls.Add(PackNameOKBtn);
             Controls.Add(PackNameTxtBox);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MaximizeBox = false;
             Name = "NameForm";
-            ShowIcon = false;
             StartPosition = FormStartPosition.CenterParent;
             Text = "Set Pack Name";
             ResumeLayout(false);

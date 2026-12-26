@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CoreForm));
             StatusStrip = new StatusStrip();
             StatusStripLabel = new ToolStripStatusLabel();
             DimensionStatusLabel = new ToolStripStatusLabel();
@@ -389,10 +390,10 @@
             Controls.Add(StatusStrip);
             Controls.Add(MenuStrip);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MainMenuStrip = MenuStrip;
             MaximizeBox = false;
             Name = "CoreForm";
-            ShowIcon = false;
             Text = "WhiteImageViewer";
             FormClosing += CoreForm_FormClosing;
             StatusStrip.ResumeLayout(false);

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(IMGBLoadForm));
             FormatLabel = new Label();
             FormatComboBox = new ComboBox();
             TypeLabel = new Label();
@@ -161,9 +162,9 @@
             Controls.Add(FormatComboBox);
             Controls.Add(FormatLabel);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MaximizeBox = false;
             Name = "IMGBLoadForm";
-            ShowIcon = false;
             Text = "IMGB Load Options";
             FormClosing += IMGBLoadForm_FormClosing;
             ((System.ComponentModel.ISupportInitialize)WidthNumUpDown).EndInit();

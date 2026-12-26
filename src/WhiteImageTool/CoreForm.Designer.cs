@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CoreForm));
             MenuStrip = new MenuStrip();
             FileOption = new ToolStripMenuItem();
             OpenImgOption = new ToolStripMenuItem();
@@ -678,10 +679,10 @@
             Controls.Add(StatusStrip);
             Controls.Add(MenuStrip);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
             MainMenuStrip = MenuStrip;
             MaximizeBox = false;
             Name = "CoreForm";
-            ShowIcon = false;
             Text = "WhiteImageTool";
             FormClosing += CoreForm_FormClosing;
             MenuStrip.ResumeLayout(false);

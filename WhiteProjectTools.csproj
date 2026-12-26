@@ -17,11 +17,23 @@
 		  xcopy "$(SolutionDir)src\WhiteFilelistManager\ZoneIDMapping.txt" "$(TargetDir)" /F /Y
 	  </PostBuildEvent>
 	  <Copyright>Copyright © Surihix 2026</Copyright>
+	  <ApplicationIcon>Resources\app_icon.ico</ApplicationIcon>
   </PropertyGroup>
+	
+  <ItemGroup>
+    <Content Include="Resources\app_icon.ico" />
+  </ItemGroup>
 	
   <ItemGroup>
     <ProjectReference Include="..\dll libraries\IMGBlibrary_Core\IMGBlibrary_Core.csproj" />
     <ProjectReference Include="..\dll libraries\WhiteBinTools_Core_dll\WhiteBinTools_Core_dll.csproj" />
+  </ItemGroup>
+	
+  <ItemGroup>
+    <None Update="Resources\app_icon.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
   </ItemGroup>
 	
 </Project>
