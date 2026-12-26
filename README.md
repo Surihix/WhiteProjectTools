@@ -6,8 +6,7 @@ A program containing tools, for handling different types of file formats from th
 - #### WhitePackViewer
 
 <br>
-For usage, refer to the Documentation page given [here](Documentation.md).
-<br>
+For usage, refer to this [page](AppUsage.md).
  
 <br>![Image Text](app-img_repo.png)
 <br><br>
