@@ -80,10 +80,13 @@ Json schema example:
 ```
 
 ## Image Viewer
+Adding soon------
 
 ## Pack Viewer
+Adding soon------
 
 ## Archive Manager
+Adding soon------
 
 ## Filelist Manager
 **Important:** The *Select Game:* options determines how this tool's options functions. make sure to select the right game from this option before using any of the functions.
