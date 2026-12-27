@@ -1,8 +1,18 @@
 # App usage
 
 ## Image Tool
+![Image Text](images/image_tool.png)
 
-Supported `batch_mode.json` property values:
+This tool lets you create image files that in a format, that is compatible with the trilogy. you can choose to pack the image files into one single IMGB file (useful for XGR/XFV/XWB pack format), or just have them be separate IMGB files. after the conversion, you will get a header block file, which would contain the necessary info of the image data that is packed inside the IMGB file.
+
+Supported DDS pixel formats:
+- DXT1 or BC1
+- DXT3 or BC2
+- DXT5 or BC5
+- R8G8B8A8 or Uncompressed DDS
+- R8 or Single channel DDS
+
+**Batch Mode** lets you handle multiple image files and you can use a single set of conversion options or define how the tool will handle each image, in a `batch_mode.json` file. the following property values are supported:
 <br>
 - `blockType`: txb or vtex
   
@@ -66,6 +76,9 @@ Json schema example:
 ```
 
 ## Pack Tool
+![Image Text](images/pack_tool.png)
+
+This tool lets you create a WPD type mini archive of files inside a folder. the packing order (or the order by which each file is packed) is sequential by default and if you want a specific order, then you can define how each file is ordered, in a json file. make sure to keep the JSON file outside the folder that you are packing so that the tool does not pick that up as a potential file to pack. 
 
 Json schema example:
 ```json
@@ -80,15 +93,25 @@ Json schema example:
 ```
 
 ## Image Viewer
-Adding soon------
+![Image Text](images/image_viewer.png)
+
+This tool lets you view image files, that are stored inside the different WPD type mini archives with a paired IMGB file, from TRB files with its paired IMGB file, from different header block files and IMGB file, and directly load from a IMGB file with user defined image info. the paired IMGB file, must be present next to the WPD or TRB type archive file.
 
 ## Pack Viewer
-Adding soon------
+![Image Text](images/pack_viewer.png)
+
+This tool lets you view the WPD type mini archive as well helps in generating JSON
 
 ## Archive Manager
-Adding soon------
+![Image Text](images/archive_manager.png)
+
+This tool lets you unpack or build the 'white' archive files as well as unpack the gamedata out of these archives. 
+
+Do note that for the PS3 versions, you would have to decrypt the `ps3.sdat` white archives present in the sys folders, with the rpcs3 emulator's **Decrypt PS3 Binaries** option. after using this option, you would get a separate decrypted file and you would have to rename that to the correct white archive naming convention expected by this tool. for instance if the sdat filename was `white_scru.ps3.sdat`, then you would have to rename the decrypted file to `white_scru.ps3.bin`.
 
 ## Filelist Manager
+![Image Text](images/filelist_manager.png)
+
 **Important:** The *Select Game:* options determines how this tool's options functions. make sure to select the right game from this option before using any of the functions.
 
 ### Filelist tools
