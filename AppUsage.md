@@ -100,7 +100,7 @@ This tool lets you view image files, that are stored inside the different WPD ty
 ## Pack Viewer
 ![Image Text](images/pack_viewer.png)
 
-This tool lets you view the WPD type mini archive as well helps in generating JSON
+This tool lets you view the WPD type mini archive as well as helps in generating JSON or TXT file containing the order of the pack file.
 
 ## Archive Manager
 ![Image Text](images/archive_manager.png)
