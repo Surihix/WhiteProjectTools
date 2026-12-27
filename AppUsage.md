@@ -263,9 +263,7 @@ sound/pack/2069/snls140add04.win32.scd|26
 
 - Its highly recommended to first try and get used to the **Single Mode** tab's options. once you are familiar enough with this process, you can then use the **Batch Mode** tab's options.
 
-- For paths that require an id, you can use a number that is somewhat closer to the max limit specified in the Number Input window, which you will get as soon as you try generating path data for such types of paths.
-
-- For paths that are zone based, if your new path is adding a new zone into the game, then you have to specify your new zone's id in the input window when prompted.
+- For paths that are zone based, if your new path is adding a new zone into the game, then you have to specify your new zone's id and internal zone id, in the `ZoneIDMapping.txt` file.
 
 - The path data has to be pasted in the JSON or Chunk_## text file according to the filecode sequence. (this will be the first number after the `|` character, if you had used the ***Generate TXT Output*** option)
 <br>For example let's say your generated path data has a filecode value of `152900` and there is a filecode and path data in the JSON or Chunk_## text file, that has a filecode value of `152800`. your newly generated path data would have to be after the `152800` path data.
